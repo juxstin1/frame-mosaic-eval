@@ -1,0 +1,55 @@
+diff --git a/runner/matched_768.py b/runner/matched_768.py
+index 075f4b3..0b7d7f6 100644
+--- a/runner/matched_768.py
++++ b/runner/matched_768.py
+@@ -59,10 +59,10 @@ DEVIATIONS = {alias: ["temperature omitted (current Claude models reject samplin
+                       "answer schema is {\"answer\": integer}: a bare integer schema ran on in digits "
+                       "to the cap on 147/150 calls (results/claude_matched768_haiku_v1)"]
+               for alias in CLAUDE}
+-DEVIATIONS["opus55"] += ["thinking cannot be disabled; adaptive thinking at effort low",
+-                         "output cap 4096 instead of 32 so thinking is not cut off"]
++DEVIATIONS["opus55"] += ["thinking cannot be disabled; runs only in the thinking round (effort high)"]
+ SYSTEM = "Respond with a single integer only. Do not explain or show working."
+-THINKING_MODELS = ("glmflash", "gemma26", "nemotron", "qwen38")
++THINKING_MODELS = ("glmflash", "gemma26", "nemotron", "qwen38", "opus55")
++THINKING_OPTIONS = {"opus55": {"output_config": {"effort": "high"}}}  # everything else: reasoning_effort high
+ THINKING_SYSTEM = "Reason internally as needed. Return only a single integer as the final answer."
+ THINKING_PROTOCOL = "matched768_thinking4096_v1"
+ PROTOCOL = "matched768_integer_schema_v1"
+@@ -114,7 +114,7 @@ def run_model(alias, key, folder, local_url, thinking=False, answer_object=False
+     claude = alias in CLAUDE
+     cap = 4096 if thinking else OUTPUT_CAP.get(alias, 32)
+     system = THINKING_SYSTEM if thinking else SYSTEM
+-    options = {"reasoning_effort": "high"} if thinking else MODEL_OPTIONS.get(alias, {})
++    options = THINKING_OPTIONS.get(alias, {"reasoning_effort": "high"}) if thinking else MODEL_OPTIONS.get(alias, {})
+     response_format = CLAUDE_FORMAT if claude else OBJECT_FORMAT if answer_object else FORMAT
+     client = claude_client(key) if claude else None
+     endpoint = (local_url.rstrip("/") + "/v1/chat/completions" if alias == "gemma"
+@@ -124,8 +124,7 @@ def run_model(alias, key, folder, local_url, thinking=False, answer_object=False
+             png, answer, meta, question = make_case(task, n, labels, seq)
+             image = base64.b64encode(png).decode()
+             if claude:
+-                options = MODEL_OPTIONS[alias]
+-                body = {"model": model, "max_tokens": cap, "system": SYSTEM, "messages": [
++                body = {"model": model, "max_tokens": cap, "system": system, "messages": [
+                     {"role": "user", "content": [
+                         {"type": "image", "source": {"type": "base64", "media_type": "image/png", "data": image}},
+                         {"type": "text", "text": question}]}],
+@@ -266,6 +265,8 @@ def main():
+     selected = list(dict.fromkeys(args.models))
+     if args.answer_object and (args.thinking_on or any(m in CLAUDE or m == "gemma" for m in selected)):
+         parser.error("--answer-object is a separate hosted direct-answer control; cannot combine with thinking or Claude/local models")
++    if "opus55" in selected and not args.thinking_on:
++        parser.error("opus55 cannot turn thinking off; run it with --thinking-on")
+     if args.thinking_on and any(m not in THINKING_MODELS for m in selected):
+         parser.error("--thinking-on supports only: " + ", ".join(THINKING_MODELS))
+     hosted = [m for m in selected if m != "gemma" and m not in CLAUDE]
+@@ -313,7 +314,7 @@ def main():
+     manifest = {"protocol": OBJECT_PROTOCOL if args.answer_object else THINKING_PROTOCOL if args.thinking_on else PROTOCOL,
+                 "response_format": OBJECT_FORMAT if args.answer_object else FORMAT,
+                 "models": {m: MODELS[m] for m in selected}, "system_prompt": THINKING_SYSTEM if args.thinking_on else SYSTEM,
+-                "request_options": {m: {"reasoning_effort": "high"} if args.thinking_on else MODEL_OPTIONS.get(m, {}) for m in selected},
++                "request_options": {m: THINKING_OPTIONS.get(m, {"reasoning_effort": "high"}) if args.thinking_on else MODEL_OPTIONS.get(m, {}) for m in selected},
+                 "smoke_per_model": 0, "sweep_per_model": 150, "seed": 0,
+                 "tasks": ["moving_dot", "tile_probe", "count_events"], "n": [4, 9, 16, 36, 64],
+                 "seqs": list(range(5)), "labels": [False, True], "output_cap": 4096 if args.thinking_on else 32,
