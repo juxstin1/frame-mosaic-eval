@@ -1,0 +1,153 @@
+"""Offline analysis of a round-2 layout run (frame borders x frame labels on fresh scenes).
+
+Run: python -B -m analysis.round2_layout results/round2_layout_v1
+Writes <results dir>/round2_layout_summary.json. No model calls, no network.
+
+The hypotheses and tests below are fixed before any round-2 result exists
+(docs/round2_plan.md has the reasoning):
+- H1, primary: with frame labels on, tile borders cut the share of right-edge items answered
+  wrong (answer object in the right third of its frame, moving_dot and tile_probe). Test:
+  exact McNemar on scene-paired outcomes (borders off vs on), pooled over models, plus a sign
+  test over scenes as a check that does not treat models as independent.
+- H2: frame labels still help once borders are on. Per model, exact McNemar on label-off vs
+  label-on with borders on, Holm across models.
+- H3: accuracy by grid size (16, 25, 36, 49, 64), per model and setting, to place the drop.
+- Borders overall: per model, exact McNemar on borders off vs on within each label setting,
+  Holm across models.
+Grading is the strict object decode of runner/matched_768.py, recomputed here from raw output;
+cutoffs and invalid output count as wrong and stay in every denominator.
+"""
+import json
+import sys
+from collections import defaultdict
+from pathlib import Path
+
+from analysis.round2_review import holm, mcnemar, strict_value
+from runner.round2 import ARMS, cases, manifest_path
+
+RIGHT_EDGE = 0.67  # object centre in the right third of its own frame
+SIZES = ARMS["layout"]["n"]
+
+
+def case_key(row):
+    return row["task"], row["n"], row["labels"], row["borders"], row["seq_index"]
+
+
+def load(results_dir, arm="layout"):
+    """Return ({alias: {case: record}}, manifest {case: row}, problems list)."""
+    results_dir = Path(results_dir)
+    manifest = {case_key(r): r for r in map(json.loads, manifest_path(arm).read_text().splitlines())}
+    runs, problems = defaultdict(dict), []
+    for sub in sorted(results_dir.glob("bd*")):
+        for path in sorted(sub.glob("*_sweep.jsonl")):
+            alias = path.name[: -len("_sweep.jsonl")]
+            for line in path.read_text(encoding="utf-8").splitlines():
+                rec = json.loads(line)
+                key = (rec["task"], rec["n"], rec["labels"], rec["condition"]["borders"], rec["seq_index"])
+                expected = manifest.get(key)
+                if expected is None or rec["image_sha256"] != expected["image_sha256"]:
+                    problems.append({"model": alias, "case": key, "issue": "image or case not in manifest"})
+                    continue
+                runs[alias][key] = rec
+    for alias, recs in runs.items():
+        missing = len(manifest) - len(recs)
+        if missing:
+            problems.append({"model": alias, "issue": f"{missing} of {len(manifest)} cases missing"})
+    return dict(runs), manifest, problems
+
+
+def correct(rec, truth):
+    """Strict object decode; errors, cutoffs and invalid output are wrong."""
+    if rec is None or "error" in rec or rec.get("finish_reason") != "stop":
+        return False
+    return strict_value(rec.get("raw_answer", ""), True) == truth
+
+
+def paired(recs, manifest, a_filter, b_filter, pair_key):
+    """Discordant counts between condition a and condition b on the same scene."""
+    a, b = {}, {}
+    for key, row in manifest.items():
+        ok = correct(recs.get(key), row["truth"])
+        if a_filter(row):
+            a[pair_key(row)] = ok
+        if b_filter(row):
+            b[pair_key(row)] = ok
+    shared = a.keys() & b.keys()
+    gain = sum(b[k] and not a[k] for k in shared)
+    loss = sum(a[k] and not b[k] for k in shared)
+    return {"pairs": len(shared), "a_correct": sum(a[k] for k in shared),
+            "b_correct": sum(b[k] for k in shared), "gain": gain, "loss": loss, "p": mcnemar(gain, loss)}
+
+
+def right_edge(row):
+    return row["object_xy"] is not None and row["object_xy"][0] > RIGHT_EDGE
+
+
+def summarize(runs, manifest):
+    out = {"models": sorted(runs), "cells": {}, "borders_effect": {}, "labels_with_borders": {},
+           "by_size": {}, "h1_right_edge_labels_on": {}}
+    scene = lambda r: (r["task"], r["n"], r["seq_index"], r["labels"])
+    scene_b = lambda r: (r["task"], r["n"], r["seq_index"], r["borders"])
+    for alias in out["models"]:
+        recs = runs[alias]
+        out["cells"][alias] = {
+            f"ts{int(lab)}bd{int(bd)}": sum(correct(recs.get(k), r["truth"]) for k, r in manifest.items()
+                                            if r["labels"] == lab and r["borders"] == bd)
+            for lab in (False, True) for bd in (False, True)}
+        out["borders_effect"][alias] = {
+            f"labels_{'on' if lab else 'off'}": paired(recs, manifest,
+                                                       lambda r, lab=lab: r["labels"] == lab and not r["borders"],
+                                                       lambda r, lab=lab: r["labels"] == lab and r["borders"], scene)
+            for lab in (False, True)}
+        out["labels_with_borders"][alias] = paired(recs, manifest, lambda r: r["borders"] and not r["labels"],
+                                                   lambda r: r["borders"] and r["labels"], scene_b)
+        out["by_size"][alias] = {
+            f"ts{int(lab)}bd{int(bd)}": {n: sum(correct(recs.get(k), r["truth"]) for k, r in manifest.items()
+                                                if r["n"] == n and r["labels"] == lab and r["borders"] == bd)
+                                         for n in SIZES}
+            for lab in (False, True) for bd in (False, True)}
+        out["h1_right_edge_labels_on"][alias] = paired(
+            recs, manifest, lambda r: r["labels"] and not r["borders"] and right_edge(r),
+            lambda r: r["labels"] and r["borders"] and right_edge(r), scene)
+    for family in ("labels_off", "labels_on"):
+        adj = holm([out["borders_effect"][m][family]["p"] for m in out["models"]])
+        for m, p in zip(out["models"], adj):
+            out["borders_effect"][m][family]["p_holm"] = p
+    adj = holm([out["labels_with_borders"][m]["p"] for m in out["models"]])
+    for m, p in zip(out["models"], adj):
+        out["labels_with_borders"][m]["p_holm"] = p
+    # H1 pooled over models, and a sign test over scenes (net gain summed across models)
+    per_model = out["h1_right_edge_labels_on"].values()
+    gain, loss = sum(x["gain"] for x in per_model), sum(x["loss"] for x in per_model)
+    net = defaultdict(int)
+    for alias in out["models"]:
+        recs = runs[alias]
+        for key, row in manifest.items():
+            if row["labels"] and right_edge(row):
+                s = (row["task"], row["n"], row["seq_index"])
+                net[s] += (1 if row["borders"] else -1) * correct(recs.get(key), row["truth"])
+    better, worse = sum(v > 0 for v in net.values()), sum(v < 0 for v in net.values())
+    out["h1_pooled"] = {"right_edge_scenes": len(net), "pairs": sum(x["pairs"] for x in per_model),
+                        "gain": gain, "loss": loss, "p": mcnemar(gain, loss),
+                        "scene_sign_test": {"better_with_borders": better, "worse_with_borders": worse,
+                                            "p": mcnemar(better, worse)}}
+    return out
+
+
+def main(argv=None):
+    argv = sys.argv[1:] if argv is None else argv
+    if len(argv) != 1:
+        raise SystemExit("usage: python -B -m analysis.round2_layout results/<round2 layout run>")
+    results_dir = Path(argv[0])
+    runs, manifest, problems = load(results_dir)
+    if set(manifest) != set(cases("layout")):
+        raise SystemExit("manifest does not match the layout arm")
+    summary = summarize(runs, manifest)
+    summary["problems"] = problems
+    (results_dir / "round2_layout_summary.json").write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
+    print(json.dumps({"models": summary["models"], "h1_pooled": summary["h1_pooled"],
+                      "problems": len(problems)}))
+
+
+if __name__ == "__main__":
+    main()
