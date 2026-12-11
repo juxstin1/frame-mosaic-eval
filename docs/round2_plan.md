@@ -1,0 +1,169 @@
+# Round 2: what the matched-768 data shows, and the next test round
+
+Status: proposal. Nothing in this document has been run against a model. The offline analysis is
+`python -B -m analysis.round2_review` (writes `analysis/round2_review.json`); the round-2 runner is
+`runner/round2.py`; its analysis is `analysis/round2_layout.py`. Paid runs wait for the owner's go-ahead.
+
+## 1. What the 35 selected runs show
+
+Scope: the 35 cells selected in `analysis/run_index.json` (17 models x integer and/or object
+format, 150 calls each), plus the two verified thinking runs, kept separate. Every JSONL hash was
+checked against the run index before reading.
+
+### Statistical choices (fixed before looking at results)
+
+- Estimand: accuracy over the fixed 150-case design. Cutoffs and invalid output stay in the
+  denominator as wrong.
+- Intervals: stratified group bootstrap, 4,000 resamples, seed 20261211. The resampling unit is
+  the scene (task, n, seq), because the label-off and label-on calls reuse one scene; scenes are
+  drawn within their (task, n) cell.
+- Paired tests: exact two-sided McNemar on discordant pairs, Holm-corrected within each family
+  (format effect across models, label effect across models).
+
+### Findings
+
+1. **The grader is sound for these tables.** An independent strict re-decode of all 5,250
+   selected records matches the stored `correct` flag every time (0 mismatches). The known
+   `eval/score.py` first-integer issue affects the older Gemma position logs only, not the
+   matched-768 tables.
+
+2. **Most models are within each other's error bars, and Opus is at the ceiling.** 95%
+   intervals are about plus or minus 7 calls out of 150. Object format: Opus 5.5 147 [144, 150],
+   Qwen4-Max 138 [131, 144], Kimi 137 [131, 143], Sonnet 5.5 135 [128, 142], Qwen3.5 130
+   [123, 136], Haiku 5.5 124 [115, 132]. On the same calls, Opus is right where each of the others is wrong
+   more often than the reverse (14 vs 2 against Sonnet, 12 vs 3 against Qwen4-Max; uncorrected
+   p 0.004 to 0.035), but Qwen4-Max, Kimi, Sonnet and Qwen3.5 cannot be
+   told apart (every pairwise p > 0.13). Opus alone scores 145 or more, so the current design
+   cannot rank the top models.
+
+3. **The integer-vs-object format gap is almost all output validity.** Large swings come from
+   cutoffs at the 32-token cap (Kimi integer 150 cutoffs, Haiku integer 147, Mistral object 114,
+   Qwen3-30B object 65, Gemma 4 26B integer 52, GLM-Flash 21 and 26). On calls valid in both
+   formats, only Nemotron's gain survives Holm (10 gained, 0 lost, Holm p = 0.03).
+
+4. **Frame labels help weak models a lot and top models not at all.** Gemma 12B object goes from
+   35 to 64 of 75 with labels (29 gained, 0 lost); Opus 72 to 75, Kimi 69 vs 68, Sonnet 69 vs 66,
+   Qwen4-Max 68 vs 70 (all Holm p = 1).
+
+5. **A layout confound sits under many off-by-one misses (strong lead, not yet proof).** Tiles
+   have no borders and the frame label sits in each tile's top-left corner, right next to the
+   previous tile's right edge. When the answer object is in the right third of its own frame and
+   labels are on, object-format models answer frame + 1 in 28% of moving_dot calls and 19% of
+   tile_probe calls; with the object in the left third, 0% for both. Off-by-one is the most
+   common error type overall (moving_dot 190, tile_probe 139), while column-major mix-ups are rare
+   (3 and 19). The three items most models miss with one shared wrong answer all fit this
+   pattern, for example moving_dot n=16 seq 3 with labels (truth 10; 13 of 17 models said 11, and
+   the dot in frame 10 sits beside the "11" label). The caveat: only 5 moving_dot and 9
+   tile_probe scenes have a right-edge object, and all models see the same scenes, so the 17
+   models are not 17 independent tests.
+
+6. **Count errors lean to overcounting** (259 over vs 100 under across object runs), most
+   strongly at n = 4 and 9.
+
+7. **The thinking bundle is large but bundled.** Cap 4096 + high effort + a new system prompt
+   takes GLM-Flash from 123 to 140 and Nemotron from 93 to 138 (48 gained, 3 lost). The three
+   changes are confounded, as HANDOFF.md already says.
+
+### Where the data is too thin
+
+- Five scenes per (task, n) cell is the binding limit. One scene moves a cell by 20 points, and
+  scene content (like where the object sits) explains some cell-level oddities: pooled object
+  accuracy on tile_probe is 0.61 at n = 36 but 0.74 at n = 64.
+- Grid sizes jump from 16 to 36 to 64, so the drop-off point is coarse.
+- Each model ran each case once at temperature 0, so run-to-run flip rate is unknown. Without it, a
+  gap of a few calls between top models cannot be read as real.
+
+## 2. The proposed round
+
+### Arm A, layout (main arm): 600 calls per model
+
+3 tasks x n in {16, 25, 36, 49, 64} x labels {off, on} x borders {off, on} x fresh scenes
+seq 5-14 (10 per cell). Object format, cap 32, temperature 0, same prompts, same 768 x 768 resize.
+Every scene is shown under all four label x border settings, so every contrast is paired.
+Borders are the existing `Condition.borders` option in `mosaic/builder.py`; the prompt text does
+not change.
+
+Pre-registered hypotheses and tests (implemented in `analysis/round2_layout.py`):
+
+- **H1, primary.** With labels on, borders reduce errors on right-edge items (object centre in the
+  right third of its frame). Test: exact McNemar on scene-paired outcomes, pooled over models,
+  plus a sign test over scenes that does not treat models as independent.
+- **H2.** Labels still help once borders are on: per-model McNemar, Holm across models.
+- **H3.** Accuracy by grid size at 16, 25, 36, 49, 64, per model and setting.
+- **Borders overall.** Per-model McNemar, borders off vs on, within each label setting, Holm.
+
+The fresh scenes include 24 right-edge scenes out of 100 position-task scenes (8 moving_dot,
+16 tile_probe), so H1 has about 24 paired scenes per model and about 216 model-scene pairs across
+the panel. If the effect is near the 19-28% seen above, that is enough for the pooled test; it is
+not enough to call H1 for single models. Doubling seqs to 5-24 would double the cost.
+
+### Arm B, replicate: 150 calls per model
+
+The original 150 object cases, run again unchanged with the frozen runner, to measure how often
+a temperature-0 answer flips between runs. This needs no new code:
+`python -B -m runner.matched_768 --answer-object --models ... --out results/round2_replicate_v1`.
+
+### Deferred: stress arm
+
+Grids of 81 and 100 would be the way to separate Opus from the rest, but they need new entries in
+`mosaic.builder.GRIDS`, which also changes `mosaic/make.py`'s budget table and the parametrized
+geometry tests. It is left out of this PR so the change stays additive.
+
+### Model panel
+
+Opus 5.5, Sonnet 5.5, Haiku 5.5, Kimi, Qwen4-Max, Qwen3.5, HY4, Nemotron, Inkling2M; local Gemma
+12B can join when its server is up (no API cost). Left out: Mistral, Qwen3-30B and GLM-Flash
+(object runs mostly or partly cut off at cap 32), Scout and Gemini 3.7 Flash (weakest hosted
+models).
+
+### Cost (estimate, before any run)
+
+From the measured mean object-format tokens per call in the matched-768 runs, times the provider
+prices saved in `results/*/protocol.json` (hosted) and Anthropic list prices (Claude), plus 25%
+margin (`python -B -m runner.round2 --estimate`):
+
+| Model | Layout (600 calls) | Replicate (150 calls) |
+|---|---|---|
+| Opus 5.5 | $3.48 | $0.87 |
+| Sonnet 5.5 | $1.74 | $0.44 |
+| Kimi | $1.55 | $0.39 |
+| Qwen4-Max | $0.82 | $0.21 |
+| HY4 | $0.47 | $0.12 |
+| Qwen3.5 | $0.26 | $0.06 |
+| Haiku 5.5 | $0.09 | $0.02 |
+| Nemotron | $0.08 | $0.02 |
+| Inkling2M | $0.03 | $0.01 |
+| **Total** | **$8.52** (5,400 calls) | **$2.14** (1,350 calls) |
+
+About $10.70 for both arms.
+
+## 3. How the runner stays faithful to the frozen protocol
+
+`runner/round2.py` does not build its own requests. It points `runner.matched_768.run_model` at
+the round-2 case list and, for the bordered half, at a `make_case` that only adds the border flag.
+Tests in `tests/test_round2.py` check that:
+
+- a borders-off case is byte-identical to `matched_768.make_case` (image, truth, prompt, condition);
+- hosted and Claude request bodies are identical to the frozen runner's, except for the image
+  when borders are on (requests are captured and stopped before leaving the machine);
+- the 600 cases use only fresh seeds and each scene appears under all four settings;
+- the committed case manifest `proposals/round2/layout_cases.jsonl` (truth, object position,
+  image and prompt hashes per case) matches regenerated cases; the live runner rechecks all 600
+  before its first call and stops on any drift;
+- the layout analysis recovers a planted right-edge effect from a synthetic run.
+
+Output goes to a new directory under `results/` with `bd0/` and `bd1/` subfolders, a
+`protocol.json` that records both runner hashes and the manifest hash, and copies of both runner
+sources. Records keep the matched-768 object protocol name, with borders in `condition`.
+
+## 4. Running it (after a go-ahead)
+
+```
+python -B -m runner.round2 --dry-run
+python -B -m runner.round2 --models opus55 sonnet55 haiku55 kimi qwen4max qwen35 hy4 nemotron inkling2m --out results/round2_layout_v1
+python -B -m analysis.round2_layout results/round2_layout_v1
+python -B -m runner.matched_768 --answer-object --models opus55 sonnet55 haiku55 kimi qwen4max qwen35 hy4 nemotron inkling2m --out results/round2_replicate_v1
+```
+
+Open items that stay with the owner: the `eval/score.py` bare-answer fix (offered earlier, not
+made here), and whether to add the 81/100 stress grids.
