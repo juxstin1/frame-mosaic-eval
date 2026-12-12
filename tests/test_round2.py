@@ -175,3 +175,82 @@ def test_layout_analysis_on_synthetic_run(tmp_path):
     assert out["h1_pooled"]["scene_sign_test"]["better_with_borders"] == len(right)
     assert out["borders_effect"]["fake"]["labels_off"]["gain"] == 0
     assert out["labels_with_borders"]["fake"]["gain"] == out["labels_with_borders"]["fake"]["loss"] == 0
+
+
+def _fake_sweep(folder, rows, alias, bds=(0, 1), error_at=None):
+    """Write a correct-answer sweep for alias; error_at stops it on that row, as run_model does."""
+    for bd in bds:
+        (folder / f"bd{bd}").mkdir(parents=True, exist_ok=True)
+        lines = []
+        for r in rows:
+            if r["borders"] != bool(bd):
+                continue
+            rec = {"task": r["task"], "n": r["n"], "labels": r["labels"],
+                   "condition": {"borders": r["borders"]}, "seq_index": r["seq_index"],
+                   "image_sha256": r["image_sha256"], "finish_reason": "stop",
+                   "raw_answer": json.dumps({"answer": r["truth"]})}
+            if error_at is not None and len(lines) == error_at:
+                rec["error"] = {"type": "HTTPError", "http_status": 529}
+                lines.append(json.dumps(rec))
+                break
+            lines.append(json.dumps(rec))
+        (folder / f"bd{bd}" / f"{alias}_sweep.jsonl").write_text("\n".join(lines) + "\n")
+
+
+def test_layout_analysis_merges_a_rerun(tmp_path):
+    from analysis import round2_layout as lay
+    rows = [json.loads(line) for line in round2.manifest_path("layout").read_text().splitlines()]
+    first, rerun = tmp_path / "run", tmp_path / "rerun"
+    _fake_sweep(first, rows, "good")
+    _fake_sweep(first, rows, "flaky", bds=(0,), error_at=40)  # stopped in the first half
+    runs, _, problems = lay.load(first)
+    assert {p["model"] for p in problems} == {"flaky"} and len(runs["flaky"]) == 41
+    _fake_sweep(rerun, rows, "flaky")
+    lay.main([str(first), str(rerun)])
+    out = json.loads((first / "round2_layout_summary.json").read_text())
+    assert out["problems"] == []
+    assert out["cells"]["flaky"] == out["cells"]["good"] == {"ts0bd0": 150, "ts0bd1": 150, "ts1bd0": 150, "ts1bd1": 150}
+    assert out["run_folders"] == [first.as_posix(), rerun.as_posix()]
+
+
+def test_live_run_keeps_going_when_one_model_fails(tmp_path, monkeypatch):
+    """A model that errors in the borders-off half sits out the borders-on half; the rest run both."""
+    root = tmp_path / "repo"
+    (root / "results").mkdir(parents=True)
+    manifest = root / "proposals/round2/layout_cases.jsonl"
+    manifest.parent.mkdir(parents=True)
+    manifest.write_text("")
+    key_file = tmp_path / ".env"
+    key_file.write_text("DEEPINFRA_API_KEY=test-not-a-key\n")
+    hosted = ["kimi", "qwen4max", "nemotron"]
+    calls = []
+
+    def fake_group(models, keys, sub, local_url, arm_cases, borders):
+        calls.append((sub.name, list(models)))
+        return {m: not (m == "qwen4max" and not borders) for m in models}
+
+    catalog = io_json({"data": [{"id": m768.MODELS[m]} for m in hosted]})
+    monkeypatch.setattr(round2, "ROOT", root)
+    monkeypatch.setattr(round2, "manifest_path", lambda arm: manifest)
+    monkeypatch.setattr(round2, "check_manifest", lambda arm: "sha")
+    monkeypatch.setattr(round2, "run_group", fake_group)
+    monkeypatch.setattr(round2.urllib.request, "urlopen", lambda *a, **k: catalog)
+    monkeypatch.setattr("sys.argv", ["round2", "--models", *hosted, "--key-file", str(key_file),
+                                     "--out", str(root / "results/r2")])
+    with pytest.raises(SystemExit) as stop:
+        round2.main()
+    assert stop.value.code == 1
+    assert calls == [("bd0", hosted), ("bd1", ["kimi", "nemotron"])]
+
+
+def io_json(obj):
+    import io
+
+    class Response(io.BytesIO):
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *exc):
+            return False
+
+    return Response(json.dumps(obj).encode())

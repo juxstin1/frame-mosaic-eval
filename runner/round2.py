@@ -266,14 +266,22 @@ def main():
     (folder / "protocol.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
     for name, source in sources.items():
         (folder / f"{name}_source.py").write_bytes(source)
-    outcomes = {}
+    outcomes, failed = {}, []
     for borders in spec["borders"]:
         sub = folder / f"bd{int(borders)}"
         sub.mkdir()
-        outcomes[sub.name] = run_group(selected, keys, sub, args.local_url, arm_cases, borders)
+        # A model that stopped on an error is rerun later into a new folder (both halves), so it
+        # sits out the rest of this run; the others carry on instead of losing their second half.
+        group = [m for m in selected if m not in failed]
+        outcomes[sub.name] = run_group(group, keys, sub, args.local_url, arm_cases, borders) if group else {}
+        failed += [m for m, ok in outcomes[sub.name].items() if not ok]
         print(json.dumps({"completed": sub.name, "outcomes": outcomes[sub.name]}), flush=True)
-        if not all(outcomes[sub.name].values()):
-            raise SystemExit(1)
+    if failed:
+        print(json.dumps({"failed": failed,
+                          "rerun": "python -B -m runner.round2 --models " + " ".join(failed)
+                                   + " --out results/<new folder>; then give analysis.round2_layout"
+                                   " both folders, oldest first"}), flush=True)
+        raise SystemExit(1)
 
 
 if __name__ == "__main__":

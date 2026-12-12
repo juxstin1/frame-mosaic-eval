@@ -1,7 +1,9 @@
 """Offline analysis of a round-2 layout run (frame borders x frame labels on fresh scenes).
 
-Run: python -B -m analysis.round2_layout results/round2_layout_v1
-Writes <results dir>/round2_layout_summary.json. No model calls, no network.
+Run: python -B -m analysis.round2_layout results/round2_layout_v1 [results/<rerun> ...]
+Writes round2_layout_summary.json into the first folder. No model calls, no network.
+When a model stopped on an error and was rerun into a new folder, pass the folders oldest first:
+a model found in a later folder replaces that model's records from earlier folders, whole.
 
 The hypotheses and tests below are fixed before any round-2 result exists
 (docs/round2_plan.md has the reasoning):
@@ -33,26 +35,40 @@ def case_key(row):
     return row["task"], row["n"], row["labels"], row["borders"], row["seq_index"]
 
 
-def load(results_dir, arm="layout"):
-    """Return ({alias: {case: record}}, manifest {case: row}, problems list)."""
-    results_dir = Path(results_dir)
+def load(results_dirs, arm="layout"):
+    """Return ({alias: {case: record}}, manifest {case: row}, problems list).
+
+    results_dirs is one run folder or a list of them, oldest first; a model's records in a later
+    folder replace all of that model's records from earlier ones (a rerun covers both halves)."""
+    if isinstance(results_dirs, (str, Path)):
+        results_dirs = [results_dirs]
     manifest = {case_key(r): r for r in map(json.loads, manifest_path(arm).read_text().splitlines())}
-    runs, problems = defaultdict(dict), []
-    for sub in sorted(results_dir.glob("bd*")):
-        for path in sorted(sub.glob("*_sweep.jsonl")):
-            alias = path.name[: -len("_sweep.jsonl")]
-            for line in path.read_text(encoding="utf-8").splitlines():
-                rec = json.loads(line)
-                key = (rec["task"], rec["n"], rec["labels"], rec["condition"]["borders"], rec["seq_index"])
-                expected = manifest.get(key)
-                if expected is None or rec["image_sha256"] != expected["image_sha256"]:
-                    problems.append({"model": alias, "case": key, "issue": "image or case not in manifest"})
-                    continue
-                runs[alias][key] = rec
+    runs, problems = {}, []
+    for results_dir in map(Path, results_dirs):
+        found, found_problems = defaultdict(dict), defaultdict(list)
+        for sub in sorted(results_dir.glob("bd*")):
+            for path in sorted(sub.glob("*_sweep.jsonl")):
+                alias = path.name[: -len("_sweep.jsonl")]
+                found[alias]  # a model whose file exists counts as present in this folder
+                for line in path.read_text(encoding="utf-8").splitlines():
+                    rec = json.loads(line)
+                    key = (rec["task"], rec["n"], rec["labels"], rec["condition"]["borders"], rec["seq_index"])
+                    expected = manifest.get(key)
+                    if expected is None or rec["image_sha256"] != expected["image_sha256"]:
+                        found_problems[alias].append({"model": alias, "case": key,
+                                                      "issue": "image or case not in manifest"})
+                        continue
+                    found[alias][key] = rec
+        for alias, recs in found.items():
+            runs[alias] = recs
+            problems = [p for p in problems if p["model"] != alias] + found_problems[alias]
     for alias, recs in runs.items():
         missing = len(manifest) - len(recs)
         if missing:
             problems.append({"model": alias, "issue": f"{missing} of {len(manifest)} cases missing"})
+        errors = sum("error" in rec for rec in recs.values())
+        if errors:
+            problems.append({"model": alias, "issue": f"{errors} call(s) stopped on an error; rerun this model"})
     return dict(runs), manifest, problems
 
 
@@ -136,14 +152,15 @@ def summarize(runs, manifest):
 
 def main(argv=None):
     argv = sys.argv[1:] if argv is None else argv
-    if len(argv) != 1:
-        raise SystemExit("usage: python -B -m analysis.round2_layout results/<round2 layout run>")
+    if not argv:
+        raise SystemExit("usage: python -B -m analysis.round2_layout results/<round2 layout run> [results/<rerun> ...]")
     results_dir = Path(argv[0])
-    runs, manifest, problems = load(results_dir)
+    runs, manifest, problems = load(argv)
     if set(manifest) != set(cases("layout")):
         raise SystemExit("manifest does not match the layout arm")
     summary = summarize(runs, manifest)
     summary["problems"] = problems
+    summary["run_folders"] = [Path(a).as_posix() for a in argv]
     (results_dir / "round2_layout_summary.json").write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
     print(json.dumps({"models": summary["models"], "h1_pooled": summary["h1_pooled"],
                       "problems": len(problems)}))
