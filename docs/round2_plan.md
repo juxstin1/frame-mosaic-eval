@@ -158,6 +158,24 @@ sources. Records keep the matched-768 object protocol name, with borders in `con
 
 ## 4. Running it (after a go-ahead)
 
+Keys go in `~/.config/frame-mosaic-eval/.env` (on Windows, `C:\Users\<you>\.config\frame-mosaic-eval\.env`),
+one per line:
+
+```
+DEEPINFRA_API_KEY=...
+ANTHROPIC_API_KEY=...
+```
+
+When that file exists, environment variables are ignored, so both keys belong in it. Install the
+requirements first (`pip install -r requirements.txt`; the Claude models need `anthropic`). Before
+any paid call, a live run rechecks all 600 images, reads the DeepInfra catalog and looks up each
+Claude model, and stops if a model id is gone.
+
+If a model stops on an error, the others finish both halves and the run exits 1 naming it. Rerun
+just that model into a new folder and give the analysis both folders, oldest first:
+`python -B -m runner.round2 --models <alias> --out results/round2_layout_v1b`, then
+`python -B -m analysis.round2_layout results/round2_layout_v1 results/round2_layout_v1b`.
+
 ```
 python -B -m runner.round2 --dry-run
 python -B -m runner.round2 --models opus55 sonnet55 haiku55 kimi qwen4max qwen35 hy4 nemotron inkling2m --out results/round2_layout_v1
