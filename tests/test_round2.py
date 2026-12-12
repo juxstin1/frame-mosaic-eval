@@ -149,6 +149,19 @@ def test_estimate(tmp_path):
     assert est["total_usd"] == pytest.approx(3.15)
 
 
+def _protocol(folder, aliases, **changes):
+    """A protocol.json with the fields runner.round2 writes and the analysis checks."""
+    folder.mkdir(parents=True, exist_ok=True)
+    doc = {"protocol": round2.PROTOCOL, "record_protocol": m768.OBJECT_PROTOCOL, "arm": "layout",
+           "response_format": m768.OBJECT_FORMAT, "claude_response_format": m768.CLAUDE_FORMAT,
+           "models": {a: f"org/{a}" for a in aliases}, "system_prompt": m768.SYSTEM,
+           "request_options": {a: {} for a in aliases}, "output_cap": 32, "temperature": 0,
+           "input_size": [768, 768], "case_manifest_sha256": "a" * 64,
+           "runner_sha256": {"round2": "r2", "matched_768": "m768"}}
+    doc.update(changes)
+    (folder / "protocol.json").write_text(json.dumps(doc))
+
+
 def test_layout_analysis_on_synthetic_run(tmp_path):
     from analysis import round2_layout as lay
     rows = [json.loads(line) for line in round2.manifest_path("layout").read_text().splitlines()]
@@ -167,6 +180,7 @@ def test_layout_analysis_on_synthetic_run(tmp_path):
                                      "image_sha256": r["image_sha256"], "finish_reason": "stop",
                                      "raw_answer": json.dumps({"answer": answer})}))
         (tmp_path / f"bd{bd}" / "fake_sweep.jsonl").write_text("\n".join(lines) + "\n")
+    _protocol(tmp_path, ["fake"])
     lay.main([str(tmp_path)])
     out = json.loads((tmp_path / "round2_layout_summary.json").read_text())
     assert out["problems"] == []
@@ -203,14 +217,53 @@ def test_layout_analysis_merges_a_rerun(tmp_path):
     first, rerun = tmp_path / "run", tmp_path / "rerun"
     _fake_sweep(first, rows, "good")
     _fake_sweep(first, rows, "flaky", bds=(0,), error_at=40)  # stopped in the first half
+    _protocol(first, ["good", "flaky"])
     runs, _, problems = lay.load(first)
     assert {p["model"] for p in problems} == {"flaky"} and len(runs["flaky"]) == 41
     _fake_sweep(rerun, rows, "flaky")
+    _protocol(rerun, ["flaky"], runner_sha256={"round2": "other", "matched_768": "m768"})
     lay.main([str(first), str(rerun)])
     out = json.loads((first / "round2_layout_summary.json").read_text())
     assert out["problems"] == []
     assert out["cells"]["flaky"] == out["cells"]["good"] == {"ts0bd0": 150, "ts0bd1": 150, "ts1bd0": 150, "ts1bd1": 150}
     assert out["run_folders"] == [first.as_posix(), rerun.as_posix()]
+
+
+@pytest.mark.parametrize("changes", [
+    {"case_manifest_sha256": "0" * 64},
+    {"models": {"flaky": "org/flaky-v2"}},
+    {"output_cap": 4096},
+    {"system_prompt": "Answer briefly."},
+    {"protocol": "round2_layout_object_v2"},
+    {"runner_sha256": {"round2": "r2", "matched_768": "changed"}},
+])
+def test_layout_analysis_refuses_a_rerun_with_another_protocol(tmp_path, changes):
+    from analysis import round2_layout as lay
+    rows = [json.loads(line) for line in round2.manifest_path("layout").read_text().splitlines()]
+    first, rerun = tmp_path / "run", tmp_path / "rerun"
+    _fake_sweep(first, rows, "flaky", bds=(0,), error_at=40)
+    _protocol(first, ["flaky"])
+    _fake_sweep(rerun, rows, "flaky")
+    _protocol(rerun, ["flaky"], **changes)
+    with pytest.raises(SystemExit, match="refusing to merge"):
+        lay.main([str(first), str(rerun)])
+    assert not (first / "round2_layout_summary.json").exists()
+
+
+def test_layout_analysis_flags_a_missing_protocol(tmp_path):
+    from analysis import round2_layout as lay
+    rows = [json.loads(line) for line in round2.manifest_path("layout").read_text().splitlines()]
+    first, rerun = tmp_path / "run", tmp_path / "rerun"
+    _fake_sweep(first, rows, "good")
+    _, _, problems = lay.load(first)  # a lone folder: listed, not silently accepted
+    assert any("no protocol.json" in p["issue"] for p in problems)
+    _protocol(first, ["good"])
+    _fake_sweep(rerun, rows, "good")  # a rerun folder with no protocol.json cannot be merged
+    with pytest.raises(SystemExit, match="no protocol.json"):
+        lay.load([first, rerun])
+    _protocol(rerun, [])  # and a model the folder's protocol.json does not list is a problem
+    _, _, problems = lay.load([first, rerun])
+    assert any("not listed" in p["issue"] for p in problems)
 
 
 def test_live_run_keeps_going_when_one_model_fails(tmp_path, monkeypatch):

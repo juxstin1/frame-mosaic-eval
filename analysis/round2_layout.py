@@ -4,6 +4,9 @@ Run: python -B -m analysis.round2_layout results/round2_layout_v1 [results/<reru
 Writes round2_layout_summary.json into the first folder. No model calls, no network.
 When a model stopped on an error and was rerun into a new folder, pass the folders oldest first:
 a model found in a later folder replaces that model's records from earlier folders, whole.
+Folders are merged only when their protocol.json files agree on the run protocol (case manifest,
+prompts, response format, output cap, request code) and on each shared model's id and options;
+otherwise the analysis stops instead of mixing runs.
 
 The hypotheses and tests below are fixed before any round-2 result exists
 (docs/round2_plan.md has the reasoning):
@@ -35,16 +38,60 @@ def case_key(row):
     return row["task"], row["n"], row["labels"], row["borders"], row["seq_index"]
 
 
+# protocol.json fields (written by runner.round2) that every merged folder must share.
+SAME_PROTOCOL = ("protocol", "record_protocol", "arm", "response_format", "claude_response_format",
+                 "system_prompt", "output_cap", "temperature", "input_size", "case_manifest_sha256")
+
+
+def read_protocol(results_dir):
+    path = Path(results_dir) / "protocol.json"
+    return json.loads(path.read_text(encoding="utf-8")) if path.exists() else None
+
+
+def protocol_conflicts(first, later):
+    """Ways a later folder's protocol.json differs from the first folder's; empty when they match."""
+    out = [f"{field}: {first.get(field)!r} vs {later.get(field)!r}"
+           for field in SAME_PROTOCOL if first.get(field) != later.get(field)]
+    # the request and decode code; round2.py's own hash is covered by the fields above
+    a = first.get("runner_sha256", {}).get("matched_768")
+    b = later.get("runner_sha256", {}).get("matched_768")
+    if a != b:
+        out.append(f"runner_sha256.matched_768: {a!r} vs {b!r}")
+    for alias in first.get("models", {}).keys() & later.get("models", {}).keys():
+        for field in ("models", "request_options"):
+            a, b = first.get(field, {}).get(alias), later.get(field, {}).get(alias)
+            if a != b:
+                out.append(f"{field}.{alias}: {a!r} vs {b!r}")
+    return out
+
+
 def load(results_dirs, arm="layout"):
     """Return ({alias: {case: record}}, manifest {case: row}, problems list).
 
     results_dirs is one run folder or a list of them, oldest first; a model's records in a later
-    folder replace all of that model's records from earlier ones (a rerun covers both halves)."""
+    folder replace all of that model's records from earlier ones (a rerun covers both halves).
+    Raises SystemExit when folders are to be merged and any lacks protocol.json or differs from
+    the first folder's (protocol_conflicts); a lone folder without one is listed as a problem."""
     if isinstance(results_dirs, (str, Path)):
         results_dirs = [results_dirs]
+    results_dirs = [Path(d) for d in results_dirs]
     manifest = {case_key(r): r for r in map(json.loads, manifest_path(arm).read_text().splitlines())}
+    protocols = {d: read_protocol(d) for d in results_dirs}
+    missing_protocol = [d.as_posix() for d, p in protocols.items() if p is None]
+    if missing_protocol and len(results_dirs) > 1:
+        raise SystemExit("refusing to merge: no protocol.json in " + ", ".join(missing_protocol)
+                         + "; cannot check these runs used the same protocol")
+    first = protocols[results_dirs[0]]
+    for d in results_dirs[1:]:
+        conflicts = protocol_conflicts(first, protocols[d])
+        if conflicts:
+            raise SystemExit(f"refusing to merge {d.as_posix()} into {results_dirs[0].as_posix()}: "
+                             "protocol.json differs on " + "; ".join(conflicts))
     runs, problems = {}, []
-    for results_dir in map(Path, results_dirs):
+    if missing_protocol:
+        problems.append({"model": None, "issue": f"no protocol.json in {missing_protocol[0]}; "
+                                                  "run protocol not checked"})
+    for results_dir in results_dirs:
         found, found_problems = defaultdict(dict), defaultdict(list)
         for sub in sorted(results_dir.glob("bd*")):
             for path in sorted(sub.glob("*_sweep.jsonl")):
@@ -59,7 +106,11 @@ def load(results_dirs, arm="layout"):
                                                       "issue": "image or case not in manifest"})
                         continue
                     found[alias][key] = rec
+        declared = (protocols[results_dir] or {}).get("models")
         for alias, recs in found.items():
+            if declared is not None and alias not in declared:
+                found_problems[alias].append({"model": alias, "issue": f"not listed in {results_dir.as_posix()}"
+                                                                        "/protocol.json"})
             runs[alias] = recs
             problems = [p for p in problems if p["model"] != alias] + found_problems[alias]
     for alias, recs in runs.items():

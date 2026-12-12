@@ -166,6 +166,13 @@ DEEPINFRA_API_KEY=...
 ANTHROPIC_API_KEY=...
 ```
 
+Save the file as UTF-8. On Windows PowerShell 5.1, `>` and `Out-File` write UTF-16, which the
+key reader cannot read; write it with `Set-Content` instead:
+
+```
+Set-Content -Encoding utf8 -Path "$HOME\.config\frame-mosaic-eval\.env" -Value "DEEPINFRA_API_KEY=...", "ANTHROPIC_API_KEY=..."
+```
+
 When that file exists, environment variables are ignored, so both keys belong in it. Install the
 requirements first (`pip install -r requirements.txt`; the Claude models need `anthropic`). Before
 any paid call, a live run rechecks all 600 images, reads the DeepInfra catalog and looks up each
@@ -175,6 +182,11 @@ If a model stops on an error, the others finish both halves and the run exits 1 
 just that model into a new folder and give the analysis both folders, oldest first:
 `python -B -m runner.round2 --models <alias> --out results/round2_layout_v1b`, then
 `python -B -m analysis.round2_layout results/round2_layout_v1 results/round2_layout_v1b`.
+A rerun repeats all 600 of that model's calls, both halves, so it costs that model's full
+estimate again: about $3.48 for Opus 5.5 (price table and measured tokens in
+`runner.round2.estimate`, 25% margin included; `--estimate` prints it). The analysis merges the
+folders only when their `protocol.json` files agree (case manifest, prompts, response format, output cap,
+request code, and each model's id and options), so rerun from the same code and manifest.
 
 ```
 python -B -m runner.round2 --dry-run
