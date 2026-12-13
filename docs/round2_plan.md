@@ -103,6 +103,42 @@ The original 150 object cases, run again unchanged with the frozen runner, to me
 a temperature-0 answer flips between runs. This needs no new code:
 `python -B -m runner.matched_768 --answer-object --models ... --out results/round2_replicate_v1`.
 
+### Arm C, colour probes: 360 calls per model
+
+Six four-box probes (2 x 2 grid, boxes numbered 1-4 above each box), one integer answer: the box
+number. Drawn by `gen/probes.py`, run by `runner/probes.py`, analysed by `analysis/probes.py`.
+Same frozen request code, object schema, cap 32, temperature 0 and system prompt as the other arms.
+
+| Probe | Question | Decoys | Levels |
+|---|---|---|---|
+| hex_read | which box is labelled #FFFFFF | random codes, 3+ characters off | code printed 48 / 28 / 16 px |
+| hex_one_char | which box is labelled #FFFFFF | one character off (#FFFFEF, #FFFF0F, #FFFFFE ...) | 48 / 28 / 16 px |
+| white_box | which box is pure white | off-whites, unlabelled | CIEDE2000 20 / 10 / 5 |
+| stroop | which box is pure white | the white_box scene with "#FFFFFF" printed on one off-white | 20 / 10 / 5 |
+| ball_red | which box holds the red ball | 2-5 balls per box, orange and pink decoys | 20 / 10 / 5 |
+| ball_hex | which box holds the #3A7BD5 ball | same crowds as ball_red, decoy blues | 20 / 10 / 5 |
+
+"Three versions" is read as three difficulty levels per probe. For the hex-reading probes the
+boxes share one fill, so Delta E does not apply and the level is the printed text size instead.
+20 scenes per probe and level; the answer box is seq % 4 + 1, so each box is the answer 5 times.
+Every decoy's measured CIEDE2000 (Sharma et al. 2005 formula, checked against their test pairs)
+is within 0.25 of its level. Images are drawn directly at 768 x 768 with no resize, so box and
+ball interiors are exactly their recorded colours. Stroop and white_box with the same level and
+seq are the same image apart from the printed lure, so the Stroop effect is a paired contrast.
+
+The scene list is committed as `proposals/round2/probes_cases.jsonl`; a live run regenerates all
+360 images and stops on any drift. Estimate (`python -B -m runner.probes --estimate`, same token
+means, prices and 25% margin as above): Opus 5.5 $2.09, Sonnet 5.5 $1.04, Kimi $0.93,
+Qwen4-Max $0.49, HY4 $0.28, Qwen3.5 $0.16, Haiku 5.5 $0.05, Nemotron $0.05, Inkling2M $0.02;
+**$5.11 total** for 3,240 calls.
+
+```
+python -B -m runner.probes --dry-run
+python -B -m runner.probes --preview <folder>      # one PNG per probe and level, no calls
+python -B -m runner.probes --models opus55 sonnet55 haiku55 kimi qwen4max qwen35 hy4 nemotron inkling2m --out results/round2_probes_v1
+python -B -m analysis.probes results/round2_probes_v1
+```
+
 ### Deferred: stress arm
 
 Grids of 81 and 100 would be the way to separate Opus from the rest, but they need new entries in
