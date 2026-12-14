@@ -1,0 +1,301 @@
+{
+  "protocol": "round2_layout_object_v1",
+  "record_protocol": "matched768_answer_object_v1",
+  "arm": "layout",
+  "response_format": {
+    "type": "json_schema",
+    "json_schema": {
+      "name": "integer_answer",
+      "strict": true,
+      "schema": {
+        "type": "object",
+        "properties": {
+          "answer": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "answer"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "claude_response_format": {
+    "type": "json_schema",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "answer": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "answer"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "models": {
+    "kimi": "moonshotai/Kimi-K3.1-Pro",
+    "qwen4max": "Qwen/Qwen4-Max",
+    "qwen35": "Qwen/Qwen3.5-397B-A17B",
+    "hy4": "tencent/Hy4",
+    "nemotron": "nvidia/NVIDIA-Nemotron-3.5-Super-VL",
+    "inkling2m": "thinkingmachines/Inkling-2-Mini"
+  },
+  "system_prompt": "Respond with a single integer only. Do not explain or show working.",
+  "request_options": {
+    "kimi": {
+      "reasoning_effort": "none"
+    },
+    "qwen4max": {
+      "reasoning_effort": "none"
+    },
+    "qwen35": {
+      "reasoning_effort": "none"
+    },
+    "hy4": {
+      "reasoning_effort": "none"
+    },
+    "nemotron": {
+      "reasoning_effort": "none"
+    },
+    "inkling2m": {
+      "reasoning_effort": "none"
+    }
+  },
+  "smoke_per_model": 0,
+  "sweep_per_model": 600,
+  "seed": 0,
+  "tasks": [
+    "moving_dot",
+    "tile_probe",
+    "count_events"
+  ],
+  "n": [
+    16,
+    25,
+    36,
+    49,
+    64
+  ],
+  "labels": [
+    false,
+    true
+  ],
+  "borders": [
+    false,
+    true
+  ],
+  "seqs": [
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14
+  ],
+  "output_cap": 32,
+  "temperature": 0,
+  "input_size": [
+    768,
+    768
+  ],
+  "case_manifest": "proposals/round2/layout_cases.jsonl",
+  "case_manifest_sha256": "134c00da4632cbb6b593cbe58a355cf1e7c175e665a82ad86aff99965e10fac4",
+  "server": null,
+  "provider_catalog": {
+    "kimi": {
+      "id": "moonshotai/Kimi-K3.1-Pro",
+      "object": "model",
+      "created": 0,
+      "owned_by": "deepinfra",
+      "root": "moonshotai/Kimi-K3.1-Pro",
+      "parent": null,
+      "metadata": {
+        "description": "Kimi K3.1 Pro is an open-weight, natively multimodal agentic model, post-trained from Kimi K3 with large-scale joint reinforcement learning across hundreds of downstream domains, it is the first model in the K3.1 series. With a 1-million-token context window, Kimi K3.1 Pro delivers substantial improvements in coding, 3D creation, financial research, factual accuracy, and other agentic capabilities.",
+        "context_length": 1048576,
+        "max_tokens": 1048576,
+        "pricing": {
+          "input_tokens": 2.0,
+          "output_tokens": 10.0,
+          "cache_read_tokens": 0.2
+        },
+        "discount": 0.05,
+        "tags": [
+          "chat",
+          "vlm",
+          "vision",
+          "prompt_cache",
+          "reasoning"
+        ],
+        "default_width": null,
+        "default_height": null,
+        "default_iterations": null
+      }
+    },
+    "qwen4max": {
+      "id": "Qwen/Qwen4-Max",
+      "object": "model",
+      "created": 0,
+      "owned_by": "deepinfra",
+      "root": "Qwen/Qwen4-Max",
+      "parent": null,
+      "metadata": {
+        "description": "Qwen's next-generation flagship multimodal model, combining text, image and video understanding with deep reasoning for coding, office work and complex agentic tasks.",
+        "context_length": 1000000,
+        "max_tokens": 1000000,
+        "pricing": {
+          "input_tokens": 1.4129999999999998,
+          "output_tokens": 4.24,
+          "cache_read_tokens": 0.07100000009999999
+        },
+        "discount": null,
+        "tags": [
+          "chat",
+          "vlm",
+          "vision",
+          "prompt_cache",
+          "reasoning"
+        ],
+        "default_width": null,
+        "default_height": null,
+        "default_iterations": null
+      }
+    },
+    "qwen35": {
+      "id": "Qwen/Qwen3.5-397B-A17B",
+      "object": "model",
+      "created": 0,
+      "owned_by": "deepinfra",
+      "root": "Qwen/Qwen3.5-397B-A17B",
+      "parent": null,
+      "metadata": {
+        "description": "Qwen3.5-397B-A17B is Alibaba's most capable Qwen3.5 model, a Mixture-of-Experts architecture with 397B total parameters and 17B activated per token. It features a 262K token context window (extensible to 1M with YaRN), thinking/reasoning mode, tool calling with MCP integration, and support for 201 languages. Sets state-of-the-art results on reasoning, coding, math, and multimodal benchmarks.",
+        "context_length": 262144,
+        "max_tokens": 262144,
+        "pricing": {
+          "input_tokens": 0.45,
+          "output_tokens": 2.9999999999999996,
+          "cache_read_tokens": 0.22000000050000001
+        },
+        "discount": null,
+        "tags": [
+          "chat",
+          "vlm",
+          "vision",
+          "prompt_cache",
+          "reasoning_effort",
+          "reasoning"
+        ],
+        "default_width": null,
+        "default_height": null,
+        "default_iterations": null
+      }
+    },
+    "hy4": {
+      "id": "tencent/Hy4",
+      "object": "model",
+      "created": 0,
+      "owned_by": "deepinfra",
+      "root": "tencent/Hy4",
+      "parent": null,
+      "metadata": {
+        "description": "Hy4 is a 770B-parameter Mixture-of-Experts flagship model from the Tencent Hy Team, with 49B parameters activated per token, a 1M-token context window and image understanding. It uses Gated DeepSeek Sparse Attention with IndexCache, and improves on Hy4 preview in instruction following, long-context reasoning, long-horizon agentic tasks, computer use, coding and deep research.",
+        "context_length": 1048576,
+        "max_tokens": 1048576,
+        "pricing": {
+          "input_tokens": 0.834,
+          "output_tokens": 2.5010000000000003,
+          "cache_read_tokens": 0.04199999814
+        },
+        "discount": null,
+        "tags": [
+          "chat",
+          "vlm",
+          "vision",
+          "prompt_cache",
+          "reasoning"
+        ],
+        "default_width": null,
+        "default_height": null,
+        "default_iterations": null
+      }
+    },
+    "nemotron": {
+      "id": "nvidia/NVIDIA-Nemotron-3.5-Super-VL",
+      "object": "model",
+      "created": 0,
+      "owned_by": "deepinfra",
+      "root": "nvidia/NVIDIA-Nemotron-3.5-Super-VL",
+      "parent": null,
+      "metadata": {
+        "description": "NVIDIA Nemotron 3.5 Super VL is an open multimodal model for agents that see, reason, and act. Its 120B-parameter Mixture-of-Experts design (12B active) understands text, images, documents, GUIs, and video, and adds reasoning and tool use on top.",
+        "context_length": 262144,
+        "max_tokens": 262144,
+        "pricing": {
+          "input_tokens": 0.15,
+          "output_tokens": 0.5,
+          "cache_read_tokens": 0.0199999995
+        },
+        "discount": null,
+        "tags": [
+          "chat",
+          "vlm",
+          "vision",
+          "prompt_cache",
+          "reasoning"
+        ],
+        "default_width": null,
+        "default_height": null,
+        "default_iterations": null
+      }
+    },
+    "inkling2m": {
+      "id": "thinkingmachines/Inkling-2-Mini",
+      "object": "model",
+      "created": 0,
+      "owned_by": "deepinfra",
+      "root": "thinkingmachines/Inkling-2-Mini",
+      "parent": null,
+      "metadata": {
+        "description": "Inkling 2 Mini is a general-purpose multimodal model that accepts text and image inputs and generates text outputs. It is intended for use in English and other languages, and across multiple coding languages.",
+        "context_length": 1048576,
+        "max_tokens": 1048576,
+        "pricing": {
+          "input_tokens": 0.075,
+          "output_tokens": 0.3,
+          "cache_read_tokens": 0.015
+        },
+        "discount": null,
+        "tags": [
+          "chat",
+          "vlm",
+          "vision",
+          "prompt_cache",
+          "reasoning"
+        ],
+        "default_width": null,
+        "default_height": null,
+        "default_iterations": null
+      }
+    }
+  },
+  "runner_sha256": {
+    "round2": "6e41b716c38363e0a32e820fd1785a918a99ea912804b3c8b662d32c2e9fe30c",
+    "matched_768": "eb68cc63596d8fb93c12ec4a4e7cca560f73bc749df17deb3f011fb2245ad8f7"
+  },
+  "deviations": {},
+  "time_utc": "2026-12-14T00:37:07.838474+00:00",
+  "versions": {
+    "python": "3.12.0",
+    "pillow": "11.0.0",
+    "numpy": "2.3.5"
+  },
+  "config_sha256": "904fa64b00daff14704962ac96a5b5497cbbaa475ece833f12e3b3b742287267"
+}
