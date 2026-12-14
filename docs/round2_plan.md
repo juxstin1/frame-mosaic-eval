@@ -425,3 +425,23 @@ scenes. Question: can any of them ignore the label at all?
 - **Reported, not tested:** how often each picked the lying box, the no-label check at gap 4 (a model
   that also fails there cannot see the colours, so its lying-label score says little about the label),
   and paired McNemar against Sonnet 5.5's 93/216.
+
+### 8.3 Result for the DeepInfra models (13 December 2026, night)
+
+Five of six completed, 288 of 288 calls each, no errors. Qwen4-Max timed out twice (after 56 answers
+in `_v1b`, then after 10 in the rerun `_v1c`) and is left out as planned
+(`python -B -m analysis.probes_hard results/round2_hard_confirm_v1 results/round2_hard_confirm_v1b
+results/round2_hard_confirm_v1c --exclude qwen4max`). Cost $0.97.
+
+| | Lying labels, all 216 | Picked the lying box | No labels, gap 4 (check, of 72) | Above chance, Holm p |
+|---|---|---|---|---|
+| Inkling-2-Mini | 19 | 183 | 39 | 1.00 |
+| Kimi-K3.1-Pro | 2 | 214 | 47 | 1.00 |
+| Nemotron-3.5 | 1 | 212 | 26 | 1.00 |
+| Qwen3.5-397B | 0 | 214 | 33 | 1.00 |
+| Hy4 | 0 | 215 | 34 | 1.00 |
+
+- **Confirmatory:** none of the five is above chance (24 of 216). None of them resists the label at all.
+- **Check:** without labels all five find the colour well above chance (26 to 47 of 72, chance 8), so
+  they can see the colours; with a label in the picture they go with the printed code instead.
+- Against Sonnet 5.5's 93/216 every one of them is far behind (paired McNemar p from 4e-16 to 2e-28).

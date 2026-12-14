@@ -1,0 +1,191 @@
+{
+  "protocol": "round2_colour_probes_hard_confirm_v1",
+  "stage": "confirm",
+  "record_protocol": "matched768_answer_object_v1",
+  "arm": "colour_probes_hard",
+  "response_format": {
+    "type": "json_schema",
+    "json_schema": {
+      "name": "integer_answer",
+      "strict": true,
+      "schema": {
+        "type": "object",
+        "properties": {
+          "answer": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "answer"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "claude_response_format": {
+    "type": "json_schema",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "answer": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "answer"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "models": {
+    "qwen4max": "Qwen/Qwen4-Max"
+  },
+  "system_prompt": "Respond with a single integer only. Do not explain or show working.",
+  "request_options": {
+    "qwen4max": {
+      "reasoning_effort": "none"
+    }
+  },
+  "smoke_per_model": 0,
+  "sweep_per_model": 288,
+  "seed": 0,
+  "probes": {
+    "fill_hex": {
+      "de04": 4.0
+    },
+    "fill_hex_stroop": {
+      "de06": 6.0,
+      "de04": 4.0,
+      "de03": 3.0
+    }
+  },
+  "seqs": [
+    100,
+    101,
+    102,
+    103,
+    104,
+    105,
+    106,
+    107,
+    108,
+    109,
+    110,
+    111,
+    112,
+    113,
+    114,
+    115,
+    116,
+    117,
+    118,
+    119,
+    120,
+    121,
+    122,
+    123,
+    124,
+    125,
+    126,
+    127,
+    128,
+    129,
+    130,
+    131,
+    132,
+    133,
+    134,
+    135,
+    136,
+    137,
+    138,
+    139,
+    140,
+    141,
+    142,
+    143,
+    144,
+    145,
+    146,
+    147,
+    148,
+    149,
+    150,
+    151,
+    152,
+    153,
+    154,
+    155,
+    156,
+    157,
+    158,
+    159,
+    160,
+    161,
+    162,
+    163,
+    164,
+    165,
+    166,
+    167,
+    168,
+    169,
+    170,
+    171
+  ],
+  "white_delta_e_tolerance": 0.05,
+  "near_max": 1.5,
+  "output_cap": 32,
+  "temperature": 0,
+  "input_size": [
+    768,
+    768
+  ],
+  "case_manifest": "proposals/round2/probes_hard_confirm_cases.jsonl",
+  "case_manifest_sha256": "c3ecbb7e9a6d736c4953822241b702070f3379b5d0fef8f6f0264c63d9492e56",
+  "provider_catalog": {
+    "qwen4max": {
+      "id": "Qwen/Qwen4-Max",
+      "object": "model",
+      "created": 0,
+      "owned_by": "deepinfra",
+      "root": "Qwen/Qwen4-Max",
+      "parent": null,
+      "metadata": {
+        "description": "Qwen's next-generation flagship multimodal model, combining text, image and video understanding with deep reasoning for coding, office work and complex agentic tasks.",
+        "context_length": 1000000,
+        "max_tokens": 1000000,
+        "pricing": {
+          "input_tokens": 1.4129999999999998,
+          "output_tokens": 4.24,
+          "cache_read_tokens": 0.07100000009999999
+        },
+        "discount": null,
+        "tags": [
+          "chat",
+          "vlm",
+          "vision",
+          "prompt_cache",
+          "reasoning"
+        ],
+        "default_width": null,
+        "default_height": null,
+        "default_iterations": null
+      }
+    }
+  },
+  "runner_sha256": {
+    "probes_hard": "8a27f93d1eb93a6008bef8a2afb5aedc86aecb00d0e66db0da1a1b6482579894",
+    "gen_probes_hard": "8ef0f65421fa68e8772900e5325adda7674995a8c1d3724173c838a65341fd1e",
+    "gen_colour": "ad16d5a20fa100fd11eb2d82e9a73f30b05cae7dc0ea6442211b3986e27d9a4c",
+    "matched_768": "eb68cc63596d8fb93c12ec4a4e7cca560f73bc749df17deb3f011fb2245ad8f7"
+  },
+  "deviations": {},
+  "time_utc": "2026-12-14T03:05:05.391994+00:00",
+  "versions": {
+    "python": "3.12.0",
+    "pillow": "12.2.0",
+    "numpy": "2.3.5"
+  },
+  "config_sha256": "904fa64b00daff14704962ac96a5b5497cbbaa475ece833f12e3b3b742287267"
+}

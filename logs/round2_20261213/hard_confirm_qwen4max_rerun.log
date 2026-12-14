@@ -1,0 +1,3 @@
+{"model": "qwen4max", "done": 9, "error": {"type": "TimeoutError", "http_status": null}}
+{"completed": {"qwen4max": false}}
+{"failed": ["qwen4max"], "rerun": "python -B -m runner.probes_hard --stage confirm --models qwen4max --out results/<new folder>"}

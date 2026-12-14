@@ -10,6 +10,7 @@ import json
 from pathlib import Path
 
 from analysis.probes import answer
+from analysis.probes_hard import binom_tail, load as load_hard
 from analysis.round2_review import holm, mcnemar, strict_value
 from runner.round2 import PRICES
 
@@ -71,6 +72,10 @@ def bars(rows, total, step, label, ref=None, series=None, legend=None):
         out.append(f'<line class="{"base" if t == 0 else "grid"}" x1="{x(t):.1f}" x2="{x(t):.1f}" y1="{top}" '
                    f'y2="{height - 22}"/><text class="tick" x="{x(t):.1f}" y="{height - 6}" text-anchor="middle">{t}</text>')
         t += step
+    if ref is not None:
+        rv, rname = ref
+        out.append(f'<line class="ref" x1="{x(rv):.1f}" x2="{x(rv):.1f}" y1="{top - 2}" y2="{height - 22}"/>'
+                   f'<text class="reflabel" x="{x(rv) + 4:.1f}" y="{height - 24}">{E(rname)}</text>')
     for i, (name, values, tip) in enumerate(rows):
         y0 = top + i * band + (band - nser * bar - (nser - 1) * gap) / 2
         out.append(f'<g class="lane"><title>{E(tip)}</title><rect class="hit" x="0" y="{top + i * band}" '
@@ -85,10 +90,6 @@ def bars(rows, total, step, label, ref=None, series=None, legend=None):
                 out.append(f'<path class="{cls}" d="{bar_path(label_w, y, w, bar)}"/>')
             out.append(f'<text class="val" x="{x(v) + 5:.1f}" y="{y + bar - 2}">{v}</text>')
         out.append("</g>")
-    if ref is not None:
-        rv, rname = ref
-        out.append(f'<line class="ref" x1="{x(rv):.1f}" x2="{x(rv):.1f}" y1="{top - 2}" y2="{height - 22}"/>'
-                   f'<text class="reflabel" x="{x(rv) + 4:.1f}" y="{height - 24}">{E(rname)}</text>')
     out.append("</svg>")
     leg = ""
     if legend:
@@ -183,17 +184,34 @@ def main():
         st = confirm["paired"]["opus55|sonnet55"]["fill_hex_stroop"]
         ck = confirm["paired"]["opus55|sonnet55"]["fill_hex"]
         acc = confirm["accuracy"]
-        cdir = R / "round2_hard_confirm_v1"
-        man = {(r["task"], r["seq_index"]): r for r in map(json.loads, open(ROOT / "proposals/round2/probes_hard_confirm_cases.jsonl", encoding="utf-8"))}
-        recs = {m: [json.loads(line) for line in open(cdir / f"{m}_sweep.jsonl", encoding="utf-8")] for m in ("opus55", "sonnet55")}
-        picked = {m: sum(answer(r) == man[(r["task"], r["seq_index"])]["lure_box"] for r in recs[m]
-                         if r["task"].startswith("fill_hex_stroop:")) for m in recs}
-        cutoffs = {m: sum(r.get("finish_reason") == "length" for r in recs[m]) for m in recs}
+        runs, man, _, _ = load_hard([ROOT / d for d in confirm["run_folders"]])
+        cmodels = [m for m in ALL if m in confirm["models"]]
+        stroop_keys = [k for k in man if k[0].startswith("fill_hex_stroop:")]
+        lying = {m: sum(acc[m]["fill_hex_stroop"].values()) for m in cmodels}
+        picked = {m: sum(answer(runs[m][k]) == man[k]["lure_box"] for k in stroop_keys) for m in cmodels}
+        cutoffs = {m: sum(runs[m][k].get("finish_reason") == "length" for k in stroop_keys) for m in cmodels}
+        others = [m for m in cmodels if m not in CLAUDE]
+        above = dict(zip(others, holm([binom_tail(lying[m], len(stroop_keys)) for m in others])))
+        resisting = [m for m in others if above[m] < 0.05]
+        corder = sorted(cmodels, key=lambda m: -lying[m])
+
+        def vs_sonnet(m):
+            if m == "sonnet55":
+                return '<td class="num">-</td>'
+            key = f"{m}|sonnet55" if f"{m}|sonnet55" in confirm["paired"] else f"sonnet55|{m}"
+            d = confirm["paired"][key]["fill_hex_stroop"]
+            mine, theirs = (d["a_only"], d["b_only"]) if key.startswith(m + "|") else (d["b_only"], d["a_only"])
+            return f'<td class="num">{mine} vs {theirs}<span class="pct">p {p_text(d["p"])}</span></td>'
+
         c_rows = "".join(
             f"<tr>{name_cell(m, ids)}" + "".join(num(acc[m]["fill_hex_stroop"][lv], 72, False) for lv in ("de06", "de04", "de03"))
-            + num(sum(acc[m]["fill_hex_stroop"].values()), 216) + num(acc[m]["fill_hex"]["de04"], 72, False)
-            + num(picked[m], 216, False) + "</tr>"
-            for m in ("opus55", "sonnet55"))
+            + num(lying[m], 216) + num(picked[m], 216, False) + num(acc[m]["fill_hex"]["de04"], 72, False)
+            + (f'<td class="num">{p_text(above[m])}</td>' if m in above else '<td class="num">-</td>')
+            + vs_sonnet(m) + "</tr>" for m in corder)
+        c_chart = bars([(m, [lying[m], picked[m]], f"{m}: right on {lying[m]} of 216 lying-label scenes, "
+                         f"picked the lying box on {picked[m]}") for m in corder], 216, 24,
+                       "Lying-label scenes, out of 216: right answers and picks of the lying box",
+                       ref=(24, "chance: 24"), legend=["Right answer", "Picked the lying box"])
         verdict = ("confirmed" if st["p"] < 0.05 and st["a_only"] > st["b_only"]
                    else "reversed" if st["p"] < 0.05 else "not confirmed")
         if ck["p"] < 0.05:
@@ -203,9 +221,22 @@ def main():
         confirm_find = (f"<li><b>Follow-up on lying labels: {verdict}.</b> On 216 fresh scenes Opus 5.5 was right where "
                         f"Sonnet 5.5 was wrong {st['a_only']} times, the reverse {st['b_only']} times "
                         f"(p = {p_text(st['p'])}); Opus picked the lying box {picked['opus55']} times, Sonnet {picked['sonnet55']}.</li>")
+        if others:
+            best = max(others, key=lambda m: lying[m])
+            if resisting:
+                said = (f"{len(resisting)} of the {len(others)} other models score above chance after correction "
+                        f"({', '.join(resisting)}); the best, {best}, gets {lying[best]} of 216")
+            else:
+                said = (f"none of the {len(others)} other models scores above chance after correction; "
+                        f"the best, {best}, gets {lying[best]} of 216")
+            confirm_find += (f"<li><b>The other models follow the label.</b> On the same scenes {said}, against "
+                             f"Sonnet's {lying['sonnet55']}. They pick the lying box {min(picked[m] for m in others)} to "
+                             f"{max(picked[m] for m in others)} times, yet without labels at gap 4 they score "
+                             f"{min(acc[m]['fill_hex']['de04'] for m in others)} to {max(acc[m]['fill_hex']['de04'] for m in others)} of 72.</li>")
+        reruns = [f for f in confirm["run_folders"][1:]]
         confirm_html = f"""
 <section>
-  <h2>Follow-up: does Opus resist lying labels better than Sonnet?</h2>
+  <h2>Follow-up: who can ignore a lying label?</h2>
   <p class="lede">The main run hinted that Opus 5.5 ignores a wrong printed code more often than Sonnet 5.5
   (12 scenes vs 2), but that was spotted after looking, so it was tested again on 216 fresh lying-label scenes
   at the gaps where they differed, with the test written down and pushed before the run. Result:
@@ -213,12 +244,16 @@ def main():
   where Opus was wrong (exact McNemar p = {p_text(st['p'])}). On the same kind of scenes without labels (gap 4)
   they differ on {ck['a_only'] + ck['b_only']} scenes ({ck['a_only']} vs {ck['b_only']}, p = {p_text(ck['p'])}):
   {check}.</p>
+  {'<p class="lede">The same scenes were then given to the other models, with the rule fixed in advance: a model resists the label at all only if its lying-label score is above chance (24 of 216), one-sided exact test, Holm-corrected over the ' + str(len(others)) + ' models.</p>' if others else ''}
+  <div class="plate">{c_chart}</div>
   <div class="plate"><table><thead><tr><th>Model</th><th class="num">Lying labels, gap 6</th><th class="num">Gap 4</th>
-    <th class="num">Gap 3</th><th class="num">All lying-label scenes</th><th class="num">No labels, gap 4 (check)</th>
-    <th class="num">Picked the lying box</th></tr></thead><tbody>{c_rows}</tbody></table></div>
-  <p class="meta">Opus hit the 32-token cap on {cutoffs['opus55']} lying-label calls and Sonnet on {cutoffs['sonnet55']};
-  those count as wrong, which can only make Opus look worse. 288 calls per model, 72 scenes per step.
-  Folder <code>results/round2_hard_confirm_v1</code>; plan in <code>docs/round2_plan.md</code> section 8.</p>
+    <th class="num">Gap 3</th><th class="num">All lying-label scenes</th><th class="num">Picked the lying box</th>
+    <th class="num">No labels, gap 4 (check)</th><th class="num">Above chance: corrected p</th>
+    <th class="num">Paired with Sonnet: only this right vs only Sonnet right</th></tr></thead><tbody>{c_rows}</tbody></table></div>
+  {'<p class="meta">Left out: ' + ", ".join(E(m) for m in confirm.get("excluded", [])) + '. DeepInfra stopped its run twice (timeouts, after 56 and then 10 answers); the plan allowed one rerun, then leaving the model out.</p>' if confirm.get("excluded") else ''}
+  <p class="meta">Calls that hit the 32-token cap count as wrong: {', '.join(f"{m} {cutoffs[m]}" for m in corder if cutoffs[m]) or 'none'}.
+  288 calls per model, 72 scenes per step. Folders {', '.join(f"<code>{E(f)}</code>" for f in confirm["run_folders"])};
+  plan in <code>docs/round2_plan.md</code> section 8.</p>
 </section>"""
     else:
         confirm_html = confirm_find = ""
@@ -406,7 +441,7 @@ code { font: 0.85em ui-monospace, "Cascadia Mono", Consolas, monospace; backgrou
 .chart .tick { fill: var(--muted); }
 .chart .reflabel { fill: var(--ink-2); }
 .chart .mlabel { fill: var(--ink-2); }
-.chart .val { fill: var(--ink-2); font-variant-numeric: tabular-nums; }
+.chart .val { fill: var(--ink-2); font-variant-numeric: tabular-nums; paint-order: stroke; stroke: var(--surface); stroke-width: 4px; stroke-linejoin: round; }
 .chart .s1 { fill: var(--series-1); } .chart .s2 { fill: var(--series-2); }
 .chart .hit { fill: transparent; }
 .chart .lane:hover .hit { fill: var(--grid); opacity: 0.5; }
