@@ -133,3 +133,35 @@ def hex_code(rgb):
 def parse_hex(code):
     code = code.lstrip("#")
     return tuple(int(code[i:i + 2], 16) for i in (0, 2, 4))
+
+
+def ciede2000_many(lab, labs):
+    """CIEDE2000 from one Lab colour to each row of an (n, 3) array; same formula as ciede2000."""
+    labs = np.atleast_2d(np.asarray(labs, dtype=float))
+    L1, a1, b1 = (float(v) for v in lab)
+    L2, a2, b2 = labs[:, 0], labs[:, 1], labs[:, 2]
+    c_bar = (math.hypot(a1, b1) + np.hypot(a2, b2)) / 2
+    g = 0.5 * (1 - np.sqrt(c_bar ** 7 / (c_bar ** 7 + 25 ** 7)))
+    a1p, a2p = (1 + g) * a1, (1 + g) * a2
+    c1p, c2p = np.hypot(a1p, b1), np.hypot(a2p, b2)
+    h1p = np.where(c1p == 0, 0.0, np.degrees(np.arctan2(b1, a1p)) % 360)
+    h2p = np.where(c2p == 0, 0.0, np.degrees(np.arctan2(b2, a2p)) % 360)
+    dLp, dCp = L2 - L1, c2p - c1p
+    diff = h2p - h1p
+    dhp = np.where(c1p * c2p == 0, 0.0,
+                   np.where(np.abs(diff) <= 180, diff, np.where(diff > 180, diff - 360, diff + 360)))
+    dHp = 2 * np.sqrt(c1p * c2p) * np.sin(np.radians(dhp) / 2)
+    Lp_bar, Cp_bar = (L1 + L2) / 2, (c1p + c2p) / 2
+    hsum = h1p + h2p
+    hp_bar = np.where(c1p * c2p == 0, hsum,
+                      np.where(np.abs(h1p - h2p) <= 180, hsum / 2,
+                               np.where(hsum < 360, (hsum + 360) / 2, (hsum - 360) / 2)))
+    t = (1 - 0.17 * np.cos(np.radians(hp_bar - 30)) + 0.24 * np.cos(np.radians(2 * hp_bar))
+         + 0.32 * np.cos(np.radians(3 * hp_bar + 6)) - 0.20 * np.cos(np.radians(4 * hp_bar - 63)))
+    d_theta = 30 * np.exp(-(((hp_bar - 275) / 25) ** 2))
+    rc = 2 * np.sqrt(Cp_bar ** 7 / (Cp_bar ** 7 + 25 ** 7))
+    sl = 1 + 0.015 * (Lp_bar - 50) ** 2 / np.sqrt(20 + (Lp_bar - 50) ** 2)
+    sc = 1 + 0.045 * Cp_bar
+    sh = 1 + 0.015 * Cp_bar * t
+    rt = -np.sin(np.radians(2 * d_theta)) * rc
+    return np.sqrt((dLp / sl) ** 2 + (dCp / sc) ** 2 + (dHp / sh) ** 2 + rt * (dCp / sc) * (dHp / sh))
