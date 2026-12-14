@@ -410,3 +410,18 @@ Both runs completed, 288 of 288 calls each, no errors. Cost $1.97 (Opus $1.32, S
 - Opus hit the 32-token cap on 12 lying-label calls (6 at gap 3, 4 at gap 4, 2 at gap 6), empty
   answers counted wrong; Sonnet on none. This can only work against Opus.
 - Results page: `docs/round2_results.html`, built by `python -B -m analysis.round2_page`.
+
+### 8.2 The same follow-up on the six DeepInfra models (fixed before running)
+
+In the main hard run every DeepInfra model picked the lying box on 73 to 90 of 90 lying-label
+scenes. Question: can any of them ignore the label at all?
+
+- Same stage, same 288 scenes, same protocol (`--stage confirm --models kimi qwen4max qwen35 hy4
+  nemotron inkling2m --out results/round2_hard_confirm_v1b`), merged with `_v1` by the analysis.
+  Estimate $1.54. A model whose run stops is rerun once into a new folder, then left out.
+- **Confirmatory, per model:** one-sided exact binomial test that its lying-label score over the 216
+  scenes is above chance (1 in 9), Holm's correction over the six models. A model "resists the label
+  at all" only if its corrected p is below 0.05.
+- **Reported, not tested:** how often each picked the lying box, the no-label check at gap 4 (a model
+  that also fails there cannot see the colours, so its lying-label score says little about the label),
+  and paired McNemar against Sonnet 5.5's 93/216.
