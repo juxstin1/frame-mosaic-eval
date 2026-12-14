@@ -233,3 +233,73 @@ python -B -m runner.matched_768 --answer-object --models opus55 sonnet55 haiku55
 
 Open items that stay with the owner: the `eval/score.py` bare-answer fix (offered earlier, not
 made here), and whether to add the 81/100 stress grids.
+
+## 5. What ran on 13 December 2026 (Claude models only)
+
+The DeepInfra key was refused (HTTP 401 on every call, and on a free account lookup), so only
+Opus 5.5, Sonnet 5.5 and Haiku 5.5 ran. The six DeepInfra models stay to run once a working key is
+in place; each refused model left one error record and no answers. Console logs are in
+`logs/round2_20261213/`.
+
+Deviations, all recorded in each folder's `protocol.json`:
+
+- **Pillow 11.0.0 for the layout and colour-probe arms.** The committed manifests were written under
+  Pillow <= 11.0 (classic zlib); Pillow 12.2.0 (zlib-ng) on this machine compresses PNGs differently,
+  so the PNG hashes differ and the pre-run check stops. Decoded pixels of all 960 images were checked
+  identical across Pillow 10.4 to 12.2, so the models saw the same images either way. The replicate
+  arm ran under Pillow 12.2.0, the version recorded by the original matched-768 runs.
+- **Haiku colour probes rerun.** Haiku stopped at call 152 of 360 on an Anthropic timeout (no
+  retries, by design). It was rerun whole into `results/round2_probes_v1b`; the analysis merges the
+  folders (`python -B -m analysis.probes results/round2_probes_v1 results/round2_probes_v1b`).
+- Claude takes no temperature (existing deviation), so "temperature 0" does not hold for Claude.
+
+Results (raw counts; the planned layout analysis waits for the DeepInfra models):
+
+| | Opus 5.5 | Sonnet 5.5 | Haiku 5.5 |
+|---|---|---|---|
+| Layout, borders off (of 300) | 297 | 252 | 218 |
+| Layout, borders on (of 300) | 299 | 273 | 249 |
+| Colour probes (of 360) | 360 | 360 | 352 |
+| Replicate: answers changed vs the original object run (of 150) | 1 | 4 | 23 |
+| Replicate: correct, original / now | 147 / 148 | 135 / 137 | 124 / 117 |
+
+The colour probes hit the ceiling: Haiku's only misses were ball_red at de05 (12/20); the printed
+"#FFFFFF" lure was never picked. A design flaw found afterwards: in ball_red and ball_hex the target
+is the only ball of its colour, and in about half the scenes the only one-off colour at all, so it can
+be found as the odd one out (it does not explain Haiku's misses: 7/12 right with the shortcut, 5/8
+without).
+
+## 6. Arm D, hard colour probes
+
+Because arm C was at ceiling, a harder arm was added: `gen/probes_hard.py`, `runner/probes_hard.py`,
+`analysis/probes_hard.py`, `tests/test_probes_hard.py`. Nine boxes (chance 1 in 9); a random target
+colour per scene given only as a hex code, drawn at random from a cloud of colours that are all at
+least the level's gap apart (no extreme, central or one-off target); look-alike hex codes (8/B, 0/D,
+E/F ...); every ladder run on past the expected breaking point. Five probes: hex_lookalike (text
+12-5 px), fill_hex and fill_hex_stroop (gap 12 to 0.5; the stroop version labels every box with a
+wrong code and one decoy with #T), ball_hex (gap 10 to 1, every ball a different colour) and
+white_jnd (gap 3 to 0.5; 0.5 is the floor, since no 8-bit colour lies near a 0.3 gap from white).
+Manifests hash decoded pixels, not PNG bytes, so they hold across Pillow builds.
+
+- **Pilot** (`results/round2_hard_pilot_v1`, seeds 900-906, 4 scenes per level, Opus and Haiku,
+  $0.45): set the main ladders (dropped px16 and de24, which both passed; added px05 and de005,
+  because Opus was 4/4 at fill_hex de01). Flaw: the pilot's answers were only boxes 1, 3, 5 and 7.
+  Pilot data are not pooled with the main run.
+- **Main** (`results/round2_hard_v1`, seeds 0-17, 18 scenes per level, 432 calls per model, $3.02):
+
+| Hardest steps (of 18; guessing gets about 2) | Opus 5.5 | Sonnet 5.5 | Haiku 5.5 |
+|---|---|---|---|
+| hex_lookalike px06 / px05 | 8 / 8 | 6 / 8 | 1 / 1 |
+| fill_hex de01 / de005 | 8 / 5 | 7 / 6 | 7 / 2 |
+| fill_hex_stroop de03 / de01 | 10 / 0 | 3 / 0 | 0 / 0 |
+| ball_hex de02 / de01 | 5 / 5 | 7 / 4 | 3 / 3 |
+| white_jnd de005 | 4 | 5 | 2 |
+| Total (of 432) | 295 | 281 | 196 |
+
+Haiku picked the lure box in fill_hex_stroop on 15-18 of 18 scenes at every level from de12 down.
+Opus 3 replies hit the 32-token cap (counted wrong). Paired McNemar over all 432 cases: Opus vs
+Sonnet 37 vs 23 discordant, p = 0.09 (not separated); the only per-probe gap is fill_hex_stroop
+(12 vs 2, p = 0.013 uncorrected, 0.065 after Holm over five probes). Sonnet vs Haiku 100 vs 15,
+p < 0.0001. Two pilot readings did not hold at 18 scenes: Opus fill_hex de01 (4/4, now 8/18) and
+Haiku hex px10 (1/4, now 12/18). Opus and Sonnet are still above chance at the hardest hex and
+fill_hex steps, so those ladders can go further.

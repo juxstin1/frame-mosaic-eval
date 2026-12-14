@@ -1,0 +1,287 @@
+{
+  "models": [
+    "haiku55",
+    "opus55",
+    "sonnet55"
+  ],
+  "accuracy": {
+    "haiku55": {
+      "hex_read": {
+        "px48": 20,
+        "px28": 20,
+        "px16": 20
+      },
+      "hex_one_char": {
+        "px48": 20,
+        "px28": 20,
+        "px16": 20
+      },
+      "white_box": {
+        "de20": 20,
+        "de10": 20,
+        "de05": 20
+      },
+      "stroop": {
+        "de20": 20,
+        "de10": 20,
+        "de05": 20
+      },
+      "ball_red": {
+        "de20": 20,
+        "de10": 20,
+        "de05": 12
+      },
+      "ball_hex": {
+        "de20": 20,
+        "de10": 20,
+        "de05": 20
+      }
+    },
+    "opus55": {
+      "hex_read": {
+        "px48": 20,
+        "px28": 20,
+        "px16": 20
+      },
+      "hex_one_char": {
+        "px48": 20,
+        "px28": 20,
+        "px16": 20
+      },
+      "white_box": {
+        "de20": 20,
+        "de10": 20,
+        "de05": 20
+      },
+      "stroop": {
+        "de20": 20,
+        "de10": 20,
+        "de05": 20
+      },
+      "ball_red": {
+        "de20": 20,
+        "de10": 20,
+        "de05": 20
+      },
+      "ball_hex": {
+        "de20": 20,
+        "de10": 20,
+        "de05": 20
+      }
+    },
+    "sonnet55": {
+      "hex_read": {
+        "px48": 20,
+        "px28": 20,
+        "px16": 20
+      },
+      "hex_one_char": {
+        "px48": 20,
+        "px28": 20,
+        "px16": 20
+      },
+      "white_box": {
+        "de20": 20,
+        "de10": 20,
+        "de05": 20
+      },
+      "stroop": {
+        "de20": 20,
+        "de10": 20,
+        "de05": 20
+      },
+      "ball_red": {
+        "de20": 20,
+        "de10": 20,
+        "de05": 20
+      },
+      "ball_hex": {
+        "de20": 20,
+        "de10": 20,
+        "de05": 20
+      }
+    }
+  },
+  "stroop": {
+    "haiku55": {
+      "de20": {
+        "white_box_correct": 20,
+        "stroop_correct": 20,
+        "gain": 0,
+        "loss": 0,
+        "p": 1.0,
+        "stroop_picked_lure": 0,
+        "white_box_picked_same_box": 0
+      },
+      "de10": {
+        "white_box_correct": 20,
+        "stroop_correct": 20,
+        "gain": 0,
+        "loss": 0,
+        "p": 1.0,
+        "stroop_picked_lure": 0,
+        "white_box_picked_same_box": 0
+      },
+      "de05": {
+        "white_box_correct": 20,
+        "stroop_correct": 20,
+        "gain": 0,
+        "loss": 0,
+        "p": 1.0,
+        "stroop_picked_lure": 0,
+        "white_box_picked_same_box": 0
+      },
+      "all_levels": {
+        "gain": 0,
+        "loss": 0,
+        "p": 1.0,
+        "stroop_picked_lure": 0,
+        "white_box_picked_same_box": 0,
+        "p_holm": 1.0
+      }
+    },
+    "opus55": {
+      "de20": {
+        "white_box_correct": 20,
+        "stroop_correct": 20,
+        "gain": 0,
+        "loss": 0,
+        "p": 1.0,
+        "stroop_picked_lure": 0,
+        "white_box_picked_same_box": 0
+      },
+      "de10": {
+        "white_box_correct": 20,
+        "stroop_correct": 20,
+        "gain": 0,
+        "loss": 0,
+        "p": 1.0,
+        "stroop_picked_lure": 0,
+        "white_box_picked_same_box": 0
+      },
+      "de05": {
+        "white_box_correct": 20,
+        "stroop_correct": 20,
+        "gain": 0,
+        "loss": 0,
+        "p": 1.0,
+        "stroop_picked_lure": 0,
+        "white_box_picked_same_box": 0
+      },
+      "all_levels": {
+        "gain": 0,
+        "loss": 0,
+        "p": 1.0,
+        "stroop_picked_lure": 0,
+        "white_box_picked_same_box": 0,
+        "p_holm": 1.0
+      }
+    },
+    "sonnet55": {
+      "de20": {
+        "white_box_correct": 20,
+        "stroop_correct": 20,
+        "gain": 0,
+        "loss": 0,
+        "p": 1.0,
+        "stroop_picked_lure": 0,
+        "white_box_picked_same_box": 0
+      },
+      "de10": {
+        "white_box_correct": 20,
+        "stroop_correct": 20,
+        "gain": 0,
+        "loss": 0,
+        "p": 1.0,
+        "stroop_picked_lure": 0,
+        "white_box_picked_same_box": 0
+      },
+      "de05": {
+        "white_box_correct": 20,
+        "stroop_correct": 20,
+        "gain": 0,
+        "loss": 0,
+        "p": 1.0,
+        "stroop_picked_lure": 0,
+        "white_box_picked_same_box": 0
+      },
+      "all_levels": {
+        "gain": 0,
+        "loss": 0,
+        "p": 1.0,
+        "stroop_picked_lure": 0,
+        "white_box_picked_same_box": 0,
+        "p_holm": 1.0
+      }
+    }
+  },
+  "ball_crowds": {
+    "haiku55": {
+      "de20": {
+        "ball_red": 20,
+        "ball_hex": 20
+      },
+      "de10": {
+        "ball_red": 20,
+        "ball_hex": 20
+      },
+      "de05": {
+        "ball_red": 12,
+        "ball_hex": 20
+      }
+    },
+    "opus55": {
+      "de20": {
+        "ball_red": 20,
+        "ball_hex": 20
+      },
+      "de10": {
+        "ball_red": 20,
+        "ball_hex": 20
+      },
+      "de05": {
+        "ball_red": 20,
+        "ball_hex": 20
+      }
+    },
+    "sonnet55": {
+      "de20": {
+        "ball_red": 20,
+        "ball_hex": 20
+      },
+      "de10": {
+        "ball_red": 20,
+        "ball_hex": 20
+      },
+      "de05": {
+        "ball_red": 20,
+        "ball_hex": 20
+      }
+    }
+  },
+  "answer_positions": {
+    "haiku55": {
+      "1": 90,
+      "2": 91,
+      "3": 92,
+      "4": 87
+    },
+    "opus55": {
+      "1": 90,
+      "2": 90,
+      "3": 90,
+      "4": 90
+    },
+    "sonnet55": {
+      "1": 90,
+      "2": 90,
+      "3": 90,
+      "4": 90
+    }
+  },
+  "problems": [],
+  "run_folders": [
+    "results/round2_probes_v1",
+    "results/round2_probes_v1b"
+  ]
+}

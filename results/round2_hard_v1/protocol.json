@@ -1,0 +1,431 @@
+{
+  "protocol": "round2_colour_probes_hard_object_v1",
+  "stage": "main",
+  "record_protocol": "matched768_answer_object_v1",
+  "arm": "colour_probes_hard",
+  "response_format": {
+    "type": "json_schema",
+    "json_schema": {
+      "name": "integer_answer",
+      "strict": true,
+      "schema": {
+        "type": "object",
+        "properties": {
+          "answer": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "answer"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "claude_response_format": {
+    "type": "json_schema",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "answer": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "answer"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "models": {
+    "opus55": "claude-opus-5-5",
+    "sonnet55": "claude-sonnet-5-5",
+    "haiku55": "claude-haiku-5-5"
+  },
+  "system_prompt": "Respond with a single integer only. Do not explain or show working.",
+  "request_options": {
+    "opus55": {
+      "output_config": {
+        "effort": "low"
+      }
+    },
+    "sonnet55": {
+      "thinking": {
+        "type": "between_tools"
+      }
+    },
+    "haiku55": {
+      "thinking": {
+        "type": "disabled"
+      }
+    }
+  },
+  "smoke_per_model": 0,
+  "sweep_per_model": 432,
+  "seed": 0,
+  "probes": {
+    "hex_lookalike": {
+      "px12": 12,
+      "px10": 10,
+      "px08": 8,
+      "px06": 6,
+      "px05": 5
+    },
+    "fill_hex": {
+      "de12": 12.0,
+      "de06": 6.0,
+      "de03": 3.0,
+      "de01": 1.0,
+      "de005": 0.5
+    },
+    "fill_hex_stroop": {
+      "de12": 12.0,
+      "de06": 6.0,
+      "de03": 3.0,
+      "de01": 1.0,
+      "de005": 0.5
+    },
+    "ball_hex": {
+      "de10": 10.0,
+      "de06": 6.0,
+      "de03": 3.0,
+      "de02": 2.0,
+      "de01": 1.0
+    },
+    "white_jnd": {
+      "de03": 3.0,
+      "de02": 2.0,
+      "de01": 1.0,
+      "de005": 0.5
+    }
+  },
+  "seqs": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17
+  ],
+  "white_delta_e_tolerance": 0.05,
+  "near_max": 1.5,
+  "output_cap": 32,
+  "temperature": 0,
+  "input_size": [
+    768,
+    768
+  ],
+  "case_manifest": "proposals/round2/probes_hard_cases.jsonl",
+  "case_manifest_sha256": "54c43d3dab7ab08ecd9da618c077ab367e45f9e869787d9ea2df6e60f5794300",
+  "provider_catalog": {
+    "opus55": {
+      "id": "claude-opus-5-5",
+      "capabilities": {
+        "batch": {
+          "supported": true
+        },
+        "citations": {
+          "supported": true
+        },
+        "code_execution": {
+          "supported": true
+        },
+        "context_management": {
+          "clear_thinking_20251015": {
+            "supported": true
+          },
+          "clear_tool_uses_20250919": {
+            "supported": true
+          },
+          "compact_20260112": {
+            "supported": true
+          },
+          "supported": true
+        },
+        "effort": {
+          "high": {
+            "supported": true
+          },
+          "low": {
+            "supported": true
+          },
+          "max": {
+            "supported": true
+          },
+          "medium": {
+            "supported": true
+          },
+          "supported": true,
+          "xhigh": {
+            "supported": true
+          }
+        },
+        "image_input": {
+          "supported": true
+        },
+        "pdf_input": {
+          "supported": true
+        },
+        "structured_outputs": {
+          "supported": true
+        },
+        "thinking": {
+          "supported": true,
+          "types": {
+            "adaptive": {
+              "supported": true
+            },
+            "enabled": {
+              "supported": false
+            },
+            "disabled": {
+              "supported": false
+            },
+            "between_tools": {
+              "supported": false
+            }
+          }
+        },
+        "async_tools": {
+          "supported": true
+        },
+        "server_tools": {
+          "supported": true,
+          "code_execution": {
+            "supported": true
+          },
+          "web_search": {
+            "supported": true
+          }
+        }
+      },
+      "created_at": "2026-09-21T16:24:00Z",
+      "display_name": "Claude Opus 5.5",
+      "max_input_tokens": 1000000,
+      "max_tokens": 128000,
+      "type": "model",
+      "line": "opus",
+      "lifecycle": "active",
+      "deprecated_at": null,
+      "retires_at": null
+    },
+    "sonnet55": {
+      "id": "claude-sonnet-5-5",
+      "capabilities": {
+        "batch": {
+          "supported": true
+        },
+        "citations": {
+          "supported": true
+        },
+        "code_execution": {
+          "supported": true
+        },
+        "context_management": {
+          "clear_thinking_20251015": {
+            "supported": true
+          },
+          "clear_tool_uses_20250919": {
+            "supported": true
+          },
+          "compact_20260112": {
+            "supported": true
+          },
+          "supported": true
+        },
+        "effort": {
+          "high": {
+            "supported": true
+          },
+          "low": {
+            "supported": true
+          },
+          "max": {
+            "supported": true
+          },
+          "medium": {
+            "supported": true
+          },
+          "supported": true,
+          "xhigh": {
+            "supported": true
+          }
+        },
+        "image_input": {
+          "supported": true
+        },
+        "pdf_input": {
+          "supported": true
+        },
+        "structured_outputs": {
+          "supported": true
+        },
+        "thinking": {
+          "supported": true,
+          "types": {
+            "adaptive": {
+              "supported": true
+            },
+            "enabled": {
+              "supported": false
+            },
+            "disabled": {
+              "supported": false
+            },
+            "between_tools": {
+              "supported": true
+            }
+          }
+        },
+        "async_tools": {
+          "supported": true
+        },
+        "server_tools": {
+          "supported": true,
+          "code_execution": {
+            "supported": true
+          },
+          "web_search": {
+            "supported": true
+          }
+        }
+      },
+      "created_at": "2026-09-28T00:00:00Z",
+      "display_name": "Claude Sonnet 5.5",
+      "max_input_tokens": 1000000,
+      "max_tokens": 128000,
+      "type": "model",
+      "line": "sonnet",
+      "lifecycle": "active",
+      "deprecated_at": null,
+      "retires_at": null
+    },
+    "haiku55": {
+      "id": "claude-haiku-5-5",
+      "capabilities": {
+        "batch": {
+          "supported": true
+        },
+        "citations": {
+          "supported": true
+        },
+        "code_execution": {
+          "supported": true
+        },
+        "context_management": {
+          "clear_thinking_20251015": {
+            "supported": true
+          },
+          "clear_tool_uses_20250919": {
+            "supported": true
+          },
+          "compact_20260112": {
+            "supported": true
+          },
+          "supported": true
+        },
+        "effort": {
+          "high": {
+            "supported": true
+          },
+          "low": {
+            "supported": true
+          },
+          "max": {
+            "supported": true
+          },
+          "medium": {
+            "supported": true
+          },
+          "supported": true,
+          "xhigh": {
+            "supported": true
+          }
+        },
+        "image_input": {
+          "supported": true
+        },
+        "pdf_input": {
+          "supported": true
+        },
+        "structured_outputs": {
+          "supported": true
+        },
+        "thinking": {
+          "supported": true,
+          "types": {
+            "adaptive": {
+              "supported": true
+            },
+            "enabled": {
+              "supported": false
+            },
+            "disabled": {
+              "supported": true
+            },
+            "between_tools": {
+              "supported": false
+            }
+          }
+        },
+        "async_tools": {
+          "supported": true
+        },
+        "server_tools": {
+          "supported": true,
+          "code_execution": {
+            "supported": true
+          },
+          "web_search": {
+            "supported": true
+          }
+        }
+      },
+      "created_at": "2026-10-07T18:00:00Z",
+      "display_name": "Claude Haiku 5.5",
+      "max_input_tokens": 1000000,
+      "max_tokens": 128000,
+      "type": "model",
+      "line": "haiku",
+      "lifecycle": "active",
+      "deprecated_at": null,
+      "retires_at": null
+    }
+  },
+  "runner_sha256": {
+    "probes_hard": "aca6702f22d2e836ee0baab704a083917f09850d7fed17076dd4fe27c74ee559",
+    "gen_probes_hard": "570034f0bee2a3fe7498308c1974209f68225f83eb7e19d54986a3fc4366d0df",
+    "gen_colour": "ad16d5a20fa100fd11eb2d82e9a73f30b05cae7dc0ea6442211b3986e27d9a4c",
+    "matched_768": "eb68cc63596d8fb93c12ec4a4e7cca560f73bc749df17deb3f011fb2245ad8f7"
+  },
+  "deviations": {
+    "opus55": [
+      "temperature omitted (current Claude models reject sampling parameters)",
+      "thinking cannot be disabled; adaptive thinking at effort low"
+    ],
+    "sonnet55": [
+      "temperature omitted (current Claude models reject sampling parameters)"
+    ],
+    "haiku55": [
+      "temperature omitted (current Claude models reject sampling parameters)"
+    ]
+  },
+  "time_utc": "2026-12-14T00:18:27.486624+00:00",
+  "versions": {
+    "python": "3.12.0",
+    "pillow": "12.2.0",
+    "numpy": "2.3.5"
+  }
+}

@@ -1,0 +1,401 @@
+{
+  "models": [
+    "haiku55",
+    "opus55"
+  ],
+  "chance": 0.1111111111111111,
+  "scenes_per_level": 4,
+  "accuracy": {
+    "haiku55": {
+      "hex_lookalike": {
+        "px16": 4,
+        "px12": 4,
+        "px10": 1,
+        "px08": 1,
+        "px06": 0
+      },
+      "fill_hex": {
+        "de24": 4,
+        "de12": 4,
+        "de06": 3,
+        "de03": 4,
+        "de01": 2
+      },
+      "fill_hex_stroop": {
+        "de24": 2,
+        "de12": 2,
+        "de06": 0,
+        "de03": 0,
+        "de01": 0
+      },
+      "ball_hex": {
+        "de10": 4,
+        "de06": 3,
+        "de03": 3,
+        "de02": 2,
+        "de01": 0
+      },
+      "white_jnd": {
+        "de03": 4,
+        "de02": 4,
+        "de01": 4,
+        "de005": 0
+      }
+    },
+    "opus55": {
+      "hex_lookalike": {
+        "px16": 4,
+        "px12": 4,
+        "px10": 4,
+        "px08": 3,
+        "px06": 2
+      },
+      "fill_hex": {
+        "de24": 4,
+        "de12": 4,
+        "de06": 4,
+        "de03": 4,
+        "de01": 4
+      },
+      "fill_hex_stroop": {
+        "de24": 4,
+        "de12": 4,
+        "de06": 4,
+        "de03": 2,
+        "de01": 0
+      },
+      "ball_hex": {
+        "de10": 4,
+        "de06": 4,
+        "de03": 2,
+        "de02": 3,
+        "de01": 1
+      },
+      "white_jnd": {
+        "de03": 4,
+        "de02": 4,
+        "de01": 4,
+        "de005": 2
+      }
+    }
+  },
+  "above_chance": {
+    "haiku55": {
+      "hex_lookalike": {
+        "px16": {
+          "p": 0.00015241579027587256,
+          "above": true
+        },
+        "px12": {
+          "p": 0.00015241579027587256,
+          "above": true
+        },
+        "px10": {
+          "p": 0.3757049230300258,
+          "above": false
+        },
+        "px08": {
+          "p": 0.3757049230300258,
+          "above": false
+        },
+        "px06": {
+          "p": 0.9999999999999998,
+          "above": false
+        }
+      },
+      "fill_hex": {
+        "de24": {
+          "p": 0.00015241579027587256,
+          "above": true
+        },
+        "de12": {
+          "p": 0.00015241579027587256,
+          "above": true
+        },
+        "de06": {
+          "p": 0.005029721079103794,
+          "above": true
+        },
+        "de03": {
+          "p": 0.00015241579027587256,
+          "above": true
+        },
+        "de01": {
+          "p": 0.06355738454503886,
+          "above": false
+        }
+      },
+      "fill_hex_stroop": {
+        "de24": {
+          "p": 0.06355738454503886,
+          "above": false
+        },
+        "de12": {
+          "p": 0.06355738454503886,
+          "above": false
+        },
+        "de06": {
+          "p": 0.9999999999999998,
+          "above": false
+        },
+        "de03": {
+          "p": 0.9999999999999998,
+          "above": false
+        },
+        "de01": {
+          "p": 0.9999999999999998,
+          "above": false
+        }
+      },
+      "ball_hex": {
+        "de10": {
+          "p": 0.00015241579027587256,
+          "above": true
+        },
+        "de06": {
+          "p": 0.005029721079103794,
+          "above": true
+        },
+        "de03": {
+          "p": 0.005029721079103794,
+          "above": true
+        },
+        "de02": {
+          "p": 0.06355738454503886,
+          "above": false
+        },
+        "de01": {
+          "p": 0.9999999999999998,
+          "above": false
+        }
+      },
+      "white_jnd": {
+        "de03": {
+          "p": 0.00015241579027587256,
+          "above": true
+        },
+        "de02": {
+          "p": 0.00015241579027587256,
+          "above": true
+        },
+        "de01": {
+          "p": 0.00015241579027587256,
+          "above": true
+        },
+        "de005": {
+          "p": 0.9999999999999998,
+          "above": false
+        }
+      }
+    },
+    "opus55": {
+      "hex_lookalike": {
+        "px16": {
+          "p": 0.00015241579027587256,
+          "above": true
+        },
+        "px12": {
+          "p": 0.00015241579027587256,
+          "above": true
+        },
+        "px10": {
+          "p": 0.00015241579027587256,
+          "above": true
+        },
+        "px08": {
+          "p": 0.005029721079103794,
+          "above": true
+        },
+        "px06": {
+          "p": 0.06355738454503886,
+          "above": false
+        }
+      },
+      "fill_hex": {
+        "de24": {
+          "p": 0.00015241579027587256,
+          "above": true
+        },
+        "de12": {
+          "p": 0.00015241579027587256,
+          "above": true
+        },
+        "de06": {
+          "p": 0.00015241579027587256,
+          "above": true
+        },
+        "de03": {
+          "p": 0.00015241579027587256,
+          "above": true
+        },
+        "de01": {
+          "p": 0.00015241579027587256,
+          "above": true
+        }
+      },
+      "fill_hex_stroop": {
+        "de24": {
+          "p": 0.00015241579027587256,
+          "above": true
+        },
+        "de12": {
+          "p": 0.00015241579027587256,
+          "above": true
+        },
+        "de06": {
+          "p": 0.00015241579027587256,
+          "above": true
+        },
+        "de03": {
+          "p": 0.06355738454503886,
+          "above": false
+        },
+        "de01": {
+          "p": 0.9999999999999998,
+          "above": false
+        }
+      },
+      "ball_hex": {
+        "de10": {
+          "p": 0.00015241579027587256,
+          "above": true
+        },
+        "de06": {
+          "p": 0.00015241579027587256,
+          "above": true
+        },
+        "de03": {
+          "p": 0.06355738454503886,
+          "above": false
+        },
+        "de02": {
+          "p": 0.005029721079103794,
+          "above": true
+        },
+        "de01": {
+          "p": 0.3757049230300258,
+          "above": false
+        }
+      },
+      "white_jnd": {
+        "de03": {
+          "p": 0.00015241579027587256,
+          "above": true
+        },
+        "de02": {
+          "p": 0.00015241579027587256,
+          "above": true
+        },
+        "de01": {
+          "p": 0.00015241579027587256,
+          "above": true
+        },
+        "de005": {
+          "p": 0.06355738454503886,
+          "above": false
+        }
+      }
+    }
+  },
+  "threshold": {
+    "haiku55": {
+      "hex_lookalike": "px12",
+      "fill_hex": "de03",
+      "fill_hex_stroop": null,
+      "ball_hex": "de03",
+      "white_jnd": "de01"
+    },
+    "opus55": {
+      "hex_lookalike": "px08",
+      "fill_hex": "de01",
+      "fill_hex_stroop": "de06",
+      "ball_hex": "de06",
+      "white_jnd": "de01"
+    }
+  },
+  "stroop": {
+    "haiku55": {
+      "de24": {
+        "fill_hex_correct": 4,
+        "stroop_correct": 2,
+        "stroop_picked_lure": 2
+      },
+      "de12": {
+        "fill_hex_correct": 4,
+        "stroop_correct": 2,
+        "stroop_picked_lure": 2
+      },
+      "de06": {
+        "fill_hex_correct": 3,
+        "stroop_correct": 0,
+        "stroop_picked_lure": 4
+      },
+      "de03": {
+        "fill_hex_correct": 4,
+        "stroop_correct": 0,
+        "stroop_picked_lure": 4
+      },
+      "de01": {
+        "fill_hex_correct": 2,
+        "stroop_correct": 0,
+        "stroop_picked_lure": 4
+      }
+    },
+    "opus55": {
+      "de24": {
+        "fill_hex_correct": 4,
+        "stroop_correct": 4,
+        "stroop_picked_lure": 0
+      },
+      "de12": {
+        "fill_hex_correct": 4,
+        "stroop_correct": 4,
+        "stroop_picked_lure": 0
+      },
+      "de06": {
+        "fill_hex_correct": 4,
+        "stroop_correct": 4,
+        "stroop_picked_lure": 0
+      },
+      "de03": {
+        "fill_hex_correct": 4,
+        "stroop_correct": 2,
+        "stroop_picked_lure": 2
+      },
+      "de01": {
+        "fill_hex_correct": 4,
+        "stroop_correct": 0,
+        "stroop_picked_lure": 2
+      }
+    }
+  },
+  "answer_positions": {
+    "haiku55": {
+      "1": 23,
+      "2": 7,
+      "3": 16,
+      "4": 4,
+      "5": 23,
+      "6": 5,
+      "7": 14,
+      "8": 2,
+      "9": 2
+    },
+    "opus55": {
+      "1": 25,
+      "2": 2,
+      "3": 21,
+      "4": 3,
+      "5": 19,
+      "6": 2,
+      "7": 22,
+      "8": 1,
+      "9": 1
+    }
+  },
+  "problems": [],
+  "stage": "pilot",
+  "run_folders": [
+    "results/round2_hard_pilot_v1"
+  ]
+}

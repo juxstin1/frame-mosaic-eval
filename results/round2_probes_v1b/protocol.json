@@ -1,0 +1,226 @@
+{
+  "protocol": "round2_colour_probes_object_v1",
+  "record_protocol": "matched768_answer_object_v1",
+  "arm": "colour_probes",
+  "response_format": {
+    "type": "json_schema",
+    "json_schema": {
+      "name": "integer_answer",
+      "strict": true,
+      "schema": {
+        "type": "object",
+        "properties": {
+          "answer": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "answer"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "claude_response_format": {
+    "type": "json_schema",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "answer": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "answer"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "models": {
+    "haiku55": "claude-haiku-5-5"
+  },
+  "system_prompt": "Respond with a single integer only. Do not explain or show working.",
+  "request_options": {
+    "haiku55": {
+      "thinking": {
+        "type": "disabled"
+      }
+    }
+  },
+  "smoke_per_model": 0,
+  "sweep_per_model": 360,
+  "seed": 0,
+  "probes": {
+    "hex_read": {
+      "px48": 48,
+      "px28": 28,
+      "px16": 16
+    },
+    "hex_one_char": {
+      "px48": 48,
+      "px28": 28,
+      "px16": 16
+    },
+    "white_box": {
+      "de20": 20.0,
+      "de10": 10.0,
+      "de05": 5.0
+    },
+    "stroop": {
+      "de20": 20.0,
+      "de10": 10.0,
+      "de05": 5.0
+    },
+    "ball_red": {
+      "de20": 20.0,
+      "de10": 10.0,
+      "de05": 5.0
+    },
+    "ball_hex": {
+      "de20": 20.0,
+      "de10": 10.0,
+      "de05": 5.0
+    }
+  },
+  "seqs": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+  ],
+  "delta_e_tolerance": 0.25,
+  "output_cap": 32,
+  "temperature": 0,
+  "input_size": [
+    768,
+    768
+  ],
+  "case_manifest": "proposals/round2/probes_cases.jsonl",
+  "case_manifest_sha256": "42ae0d8e81231a69c4a87b792c9f9f1ca91f2e79d854f958b9b42c27578a0a35",
+  "provider_catalog": {
+    "haiku55": {
+      "id": "claude-haiku-5-5",
+      "capabilities": {
+        "batch": {
+          "supported": true
+        },
+        "citations": {
+          "supported": true
+        },
+        "code_execution": {
+          "supported": true
+        },
+        "context_management": {
+          "clear_thinking_20251015": {
+            "supported": true
+          },
+          "clear_tool_uses_20250919": {
+            "supported": true
+          },
+          "compact_20260112": {
+            "supported": true
+          },
+          "supported": true
+        },
+        "effort": {
+          "high": {
+            "supported": true
+          },
+          "low": {
+            "supported": true
+          },
+          "max": {
+            "supported": true
+          },
+          "medium": {
+            "supported": true
+          },
+          "supported": true,
+          "xhigh": {
+            "supported": true
+          }
+        },
+        "image_input": {
+          "supported": true
+        },
+        "pdf_input": {
+          "supported": true
+        },
+        "structured_outputs": {
+          "supported": true
+        },
+        "thinking": {
+          "supported": true,
+          "types": {
+            "adaptive": {
+              "supported": true
+            },
+            "enabled": {
+              "supported": false
+            },
+            "disabled": {
+              "supported": true
+            },
+            "between_tools": {
+              "supported": false
+            }
+          }
+        },
+        "async_tools": {
+          "supported": true
+        },
+        "server_tools": {
+          "supported": true,
+          "code_execution": {
+            "supported": true
+          },
+          "web_search": {
+            "supported": true
+          }
+        }
+      },
+      "created_at": "2026-10-07T18:00:00Z",
+      "display_name": "Claude Haiku 5.5",
+      "max_input_tokens": 1000000,
+      "max_tokens": 128000,
+      "type": "model",
+      "line": "haiku",
+      "lifecycle": "active",
+      "deprecated_at": null,
+      "retires_at": null
+    }
+  },
+  "runner_sha256": {
+    "probes": "fe76ea6935c9db5d553608cdb1fa3d8d4ed31133b7d1d6d51fd37774ff980a3e",
+    "gen_probes": "f056064a2b1374dc05713ff0dcc6c846801fdc4e5b5c3fd9751467cff854bb4c",
+    "gen_colour": "73ecb4b49aef85b1dd9700591454d0271ddc4c0c3061ed60a175bb107ff4a707",
+    "matched_768": "eb68cc63596d8fb93c12ec4a4e7cca560f73bc749df17deb3f011fb2245ad8f7"
+  },
+  "deviations": {
+    "haiku55": [
+      "temperature omitted (current Claude models reject sampling parameters)"
+    ]
+  },
+  "time_utc": "2026-12-13T23:20:01.105033+00:00",
+  "versions": {
+    "python": "3.12.0",
+    "pillow": "11.0.0",
+    "numpy": "2.3.5"
+  }
+}

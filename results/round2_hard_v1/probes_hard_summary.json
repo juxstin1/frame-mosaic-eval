@@ -1,0 +1,593 @@
+{
+  "models": [
+    "haiku55",
+    "opus55",
+    "sonnet55"
+  ],
+  "chance": 0.1111111111111111,
+  "scenes_per_level": 18,
+  "accuracy": {
+    "haiku55": {
+      "hex_lookalike": {
+        "px12": 16,
+        "px10": 12,
+        "px08": 6,
+        "px06": 1,
+        "px05": 1
+      },
+      "fill_hex": {
+        "de12": 18,
+        "de06": 18,
+        "de03": 17,
+        "de01": 7,
+        "de005": 2
+      },
+      "fill_hex_stroop": {
+        "de12": 3,
+        "de06": 0,
+        "de03": 0,
+        "de01": 0,
+        "de005": 0
+      },
+      "ball_hex": {
+        "de10": 18,
+        "de06": 12,
+        "de03": 5,
+        "de02": 3,
+        "de01": 3
+      },
+      "white_jnd": {
+        "de03": 18,
+        "de02": 18,
+        "de01": 16,
+        "de005": 2
+      }
+    },
+    "opus55": {
+      "hex_lookalike": {
+        "px12": 18,
+        "px10": 18,
+        "px08": 15,
+        "px06": 8,
+        "px05": 8
+      },
+      "fill_hex": {
+        "de12": 18,
+        "de06": 18,
+        "de03": 18,
+        "de01": 8,
+        "de005": 5
+      },
+      "fill_hex_stroop": {
+        "de12": 18,
+        "de06": 16,
+        "de03": 10,
+        "de01": 0,
+        "de005": 0
+      },
+      "ball_hex": {
+        "de10": 18,
+        "de06": 16,
+        "de03": 16,
+        "de02": 5,
+        "de01": 5
+      },
+      "white_jnd": {
+        "de03": 18,
+        "de02": 18,
+        "de01": 17,
+        "de005": 4
+      }
+    },
+    "sonnet55": {
+      "hex_lookalike": {
+        "px12": 18,
+        "px10": 18,
+        "px08": 17,
+        "px06": 6,
+        "px05": 8
+      },
+      "fill_hex": {
+        "de12": 18,
+        "de06": 18,
+        "de03": 17,
+        "de01": 7,
+        "de005": 6
+      },
+      "fill_hex_stroop": {
+        "de12": 18,
+        "de06": 13,
+        "de03": 3,
+        "de01": 0,
+        "de005": 0
+      },
+      "ball_hex": {
+        "de10": 18,
+        "de06": 17,
+        "de03": 11,
+        "de02": 7,
+        "de01": 4
+      },
+      "white_jnd": {
+        "de03": 18,
+        "de02": 18,
+        "de01": 16,
+        "de005": 5
+      }
+    }
+  },
+  "above_chance": {
+    "haiku55": {
+      "hex_lookalike": {
+        "px12": {
+          "p": 6.620489786551795e-14,
+          "above": true
+        },
+        "px10": {
+          "p": 3.437936951436907e-08,
+          "above": true
+        },
+        "px08": {
+          "p": 0.010682533319209339,
+          "above": true
+        },
+        "px06": {
+          "p": 0.8799797309621613,
+          "above": false
+        },
+        "px05": {
+          "p": 0.8799797309621613,
+          "above": false
+        }
+      },
+      "fill_hex": {
+        "de12": {
+          "p": 6.66246330537566e-18,
+          "above": true
+        },
+        "de06": {
+          "p": 6.66246330537566e-18,
+          "above": true
+        },
+        "de03": {
+          "p": 9.660571792794707e-16,
+          "above": true
+        },
+        "de01": {
+          "p": 0.002183173141526772,
+          "above": true
+        },
+        "de005": {
+          "p": 0.6099341256270265,
+          "above": false
+        }
+      },
+      "fill_hex_stroop": {
+        "de12": {
+          "p": 0.32301066995844574,
+          "above": false
+        },
+        "de06": {
+          "p": 0.999999999999999,
+          "above": false
+        },
+        "de03": {
+          "p": 0.999999999999999,
+          "above": false
+        },
+        "de01": {
+          "p": 0.999999999999999,
+          "above": false
+        },
+        "de005": {
+          "p": 0.999999999999999,
+          "above": false
+        }
+      },
+      "ball_hex": {
+        "de10": {
+          "p": 6.66246330537566e-18,
+          "above": true
+        },
+        "de06": {
+          "p": 3.437936951436907e-08,
+          "above": true
+        },
+        "de03": {
+          "p": 0.04206478628296036,
+          "above": true
+        },
+        "de02": {
+          "p": 0.32301066995844574,
+          "above": false
+        },
+        "de01": {
+          "p": 0.32301066995844574,
+          "above": false
+        }
+      },
+      "white_jnd": {
+        "de03": {
+          "p": 6.66246330537566e-18,
+          "above": true
+        },
+        "de02": {
+          "p": 6.66246330537566e-18,
+          "above": true
+        },
+        "de01": {
+          "p": 6.620489786551795e-14,
+          "above": true
+        },
+        "de005": {
+          "p": 0.6099341256270265,
+          "above": false
+        }
+      }
+    },
+    "opus55": {
+      "hex_lookalike": {
+        "px12": {
+          "p": 6.66246330537566e-18,
+          "above": true
+        },
+        "px10": {
+          "p": 6.66246330537566e-18,
+          "above": true
+        },
+        "px08": {
+          "p": 2.849728767145026e-12,
+          "above": true
+        },
+        "px06": {
+          "p": 0.00036188167488050726,
+          "above": true
+        },
+        "px05": {
+          "p": 0.00036188167488050726,
+          "above": true
+        }
+      },
+      "fill_hex": {
+        "de12": {
+          "p": 6.66246330537566e-18,
+          "above": true
+        },
+        "de06": {
+          "p": 6.66246330537566e-18,
+          "above": true
+        },
+        "de03": {
+          "p": 6.66246330537566e-18,
+          "above": true
+        },
+        "de01": {
+          "p": 0.00036188167488050726,
+          "above": true
+        },
+        "de005": {
+          "p": 0.04206478628296036,
+          "above": true
+        }
+      },
+      "fill_hex_stroop": {
+        "de12": {
+          "p": 6.66246330537566e-18,
+          "above": true
+        },
+        "de06": {
+          "p": 6.620489786551795e-14,
+          "above": true
+        },
+        "de03": {
+          "p": 5.370194213204597e-06,
+          "above": true
+        },
+        "de01": {
+          "p": 0.999999999999999,
+          "above": false
+        },
+        "de005": {
+          "p": 0.999999999999999,
+          "above": false
+        }
+      },
+      "ball_hex": {
+        "de10": {
+          "p": 6.66246330537566e-18,
+          "above": true
+        },
+        "de06": {
+          "p": 6.620489786551795e-14,
+          "above": true
+        },
+        "de03": {
+          "p": 6.620489786551795e-14,
+          "above": true
+        },
+        "de02": {
+          "p": 0.04206478628296036,
+          "above": true
+        },
+        "de01": {
+          "p": 0.04206478628296036,
+          "above": true
+        }
+      },
+      "white_jnd": {
+        "de03": {
+          "p": 6.66246330537566e-18,
+          "above": true
+        },
+        "de02": {
+          "p": 6.66246330537566e-18,
+          "above": true
+        },
+        "de01": {
+          "p": 9.660571792794707e-16,
+          "above": true
+        },
+        "de005": {
+          "p": 0.13172836617939185,
+          "above": false
+        }
+      }
+    },
+    "sonnet55": {
+      "hex_lookalike": {
+        "px12": {
+          "p": 6.66246330537566e-18,
+          "above": true
+        },
+        "px10": {
+          "p": 6.66246330537566e-18,
+          "above": true
+        },
+        "px08": {
+          "p": 9.660571792794707e-16,
+          "above": true
+        },
+        "px06": {
+          "p": 0.010682533319209339,
+          "above": true
+        },
+        "px05": {
+          "p": 0.00036188167488050726,
+          "above": true
+        }
+      },
+      "fill_hex": {
+        "de12": {
+          "p": 6.66246330537566e-18,
+          "above": true
+        },
+        "de06": {
+          "p": 6.66246330537566e-18,
+          "above": true
+        },
+        "de03": {
+          "p": 9.660571792794707e-16,
+          "above": true
+        },
+        "de01": {
+          "p": 0.002183173141526772,
+          "above": true
+        },
+        "de005": {
+          "p": 0.010682533319209339,
+          "above": true
+        }
+      },
+      "fill_hex_stroop": {
+        "de12": {
+          "p": 6.66246330537566e-18,
+          "above": true
+        },
+        "de06": {
+          "p": 1.9568834850013596e-09,
+          "above": true
+        },
+        "de03": {
+          "p": 0.32301066995844574,
+          "above": false
+        },
+        "de01": {
+          "p": 0.999999999999999,
+          "above": false
+        },
+        "de005": {
+          "p": 0.999999999999999,
+          "above": false
+        }
+      },
+      "ball_hex": {
+        "de10": {
+          "p": 6.66246330537566e-18,
+          "above": true
+        },
+        "de06": {
+          "p": 9.660571792794707e-16,
+          "above": true
+        },
+        "de03": {
+          "p": 4.790306064885548e-07,
+          "above": true
+        },
+        "de02": {
+          "p": 0.002183173141526772,
+          "above": true
+        },
+        "de01": {
+          "p": 0.13172836617939185,
+          "above": false
+        }
+      },
+      "white_jnd": {
+        "de03": {
+          "p": 6.66246330537566e-18,
+          "above": true
+        },
+        "de02": {
+          "p": 6.66246330537566e-18,
+          "above": true
+        },
+        "de01": {
+          "p": 6.620489786551795e-14,
+          "above": true
+        },
+        "de005": {
+          "p": 0.04206478628296036,
+          "above": true
+        }
+      }
+    }
+  },
+  "threshold": {
+    "haiku55": {
+      "hex_lookalike": "px08",
+      "fill_hex": "de01",
+      "fill_hex_stroop": null,
+      "ball_hex": "de03",
+      "white_jnd": "de01"
+    },
+    "opus55": {
+      "hex_lookalike": "px05",
+      "fill_hex": "de005",
+      "fill_hex_stroop": "de03",
+      "ball_hex": "de01",
+      "white_jnd": "de01"
+    },
+    "sonnet55": {
+      "hex_lookalike": "px05",
+      "fill_hex": "de005",
+      "fill_hex_stroop": "de06",
+      "ball_hex": "de02",
+      "white_jnd": "de005"
+    }
+  },
+  "stroop": {
+    "haiku55": {
+      "de12": {
+        "fill_hex_correct": 18,
+        "stroop_correct": 3,
+        "stroop_picked_lure": 15
+      },
+      "de06": {
+        "fill_hex_correct": 18,
+        "stroop_correct": 0,
+        "stroop_picked_lure": 18
+      },
+      "de03": {
+        "fill_hex_correct": 17,
+        "stroop_correct": 0,
+        "stroop_picked_lure": 18
+      },
+      "de01": {
+        "fill_hex_correct": 7,
+        "stroop_correct": 0,
+        "stroop_picked_lure": 17
+      },
+      "de005": {
+        "fill_hex_correct": 2,
+        "stroop_correct": 0,
+        "stroop_picked_lure": 17
+      }
+    },
+    "opus55": {
+      "de12": {
+        "fill_hex_correct": 18,
+        "stroop_correct": 18,
+        "stroop_picked_lure": 0
+      },
+      "de06": {
+        "fill_hex_correct": 18,
+        "stroop_correct": 16,
+        "stroop_picked_lure": 1
+      },
+      "de03": {
+        "fill_hex_correct": 18,
+        "stroop_correct": 10,
+        "stroop_picked_lure": 5
+      },
+      "de01": {
+        "fill_hex_correct": 8,
+        "stroop_correct": 0,
+        "stroop_picked_lure": 15
+      },
+      "de005": {
+        "fill_hex_correct": 5,
+        "stroop_correct": 0,
+        "stroop_picked_lure": 18
+      }
+    },
+    "sonnet55": {
+      "de12": {
+        "fill_hex_correct": 18,
+        "stroop_correct": 18,
+        "stroop_picked_lure": 0
+      },
+      "de06": {
+        "fill_hex_correct": 18,
+        "stroop_correct": 13,
+        "stroop_picked_lure": 5
+      },
+      "de03": {
+        "fill_hex_correct": 17,
+        "stroop_correct": 3,
+        "stroop_picked_lure": 15
+      },
+      "de01": {
+        "fill_hex_correct": 7,
+        "stroop_correct": 0,
+        "stroop_picked_lure": 18
+      },
+      "de005": {
+        "fill_hex_correct": 6,
+        "stroop_correct": 0,
+        "stroop_picked_lure": 18
+      }
+    }
+  },
+  "answer_positions": {
+    "haiku55": {
+      "0": 1,
+      "1": 80,
+      "2": 52,
+      "3": 46,
+      "4": 50,
+      "5": 63,
+      "6": 38,
+      "7": 36,
+      "8": 31,
+      "9": 35
+    },
+    "opus55": {
+      "1": 62,
+      "2": 56,
+      "3": 58,
+      "4": 44,
+      "5": 51,
+      "6": 38,
+      "7": 43,
+      "8": 44,
+      "9": 33,
+      "None": 3
+    },
+    "sonnet55": {
+      "1": 69,
+      "2": 51,
+      "3": 45,
+      "4": 52,
+      "5": 43,
+      "6": 41,
+      "7": 44,
+      "8": 49,
+      "9": 38
+    }
+  },
+  "problems": [],
+  "stage": "main",
+  "run_folders": [
+    "results/round2_hard_v1"
+  ]
+}

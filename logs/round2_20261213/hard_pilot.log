@@ -1,0 +1,19 @@
+{"model": "haiku55", "done": 10, "total": 96}
+{"model": "opus55", "done": 10, "total": 96}
+{"model": "haiku55", "done": 20, "total": 96}
+{"model": "opus55", "done": 20, "total": 96}
+{"model": "haiku55", "done": 30, "total": 96}
+{"model": "opus55", "done": 30, "total": 96}
+{"model": "haiku55", "done": 40, "total": 96}
+{"model": "opus55", "done": 40, "total": 96}
+{"model": "haiku55", "done": 50, "total": 96}
+{"model": "opus55", "done": 50, "total": 96}
+{"model": "haiku55", "done": 60, "total": 96}
+{"model": "opus55", "done": 60, "total": 96}
+{"model": "haiku55", "done": 70, "total": 96}
+{"model": "opus55", "done": 70, "total": 96}
+{"model": "haiku55", "done": 80, "total": 96}
+{"model": "opus55", "done": 80, "total": 96}
+{"model": "haiku55", "done": 90, "total": 96}
+{"model": "opus55", "done": 90, "total": 96}
+{"completed": {"opus55": true, "haiku55": true}}
