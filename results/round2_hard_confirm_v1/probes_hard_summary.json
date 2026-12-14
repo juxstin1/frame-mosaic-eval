@@ -1,0 +1,148 @@
+{
+  "models": [
+    "opus55",
+    "sonnet55"
+  ],
+  "chance": 0.1111111111111111,
+  "scenes_per_level": 72,
+  "accuracy": {
+    "opus55": {
+      "fill_hex": {
+        "de04": 72
+      },
+      "fill_hex_stroop": {
+        "de06": 68,
+        "de04": 62,
+        "de03": 46
+      }
+    },
+    "sonnet55": {
+      "fill_hex": {
+        "de04": 70
+      },
+      "fill_hex_stroop": {
+        "de06": 56,
+        "de04": 27,
+        "de03": 10
+      }
+    }
+  },
+  "above_chance": {
+    "opus55": {
+      "fill_hex": {
+        "de04": {
+          "p": 1.9703315899974165e-69,
+          "above": true
+        }
+      },
+      "fill_hex_stroop": {
+        "de06": {
+          "p": 8.363316126325417e-60,
+          "above": true
+        },
+        "de04": {
+          "p": 1.1573349256756996e-48,
+          "above": true
+        },
+        "de03": {
+          "p": 1.7646860533733765e-26,
+          "above": true
+        }
+      }
+    },
+    "sonnet55": {
+      "fill_hex": {
+        "de04": {
+          "p": 3.2345160414556595e-64,
+          "above": true
+        }
+      },
+      "fill_hex_stroop": {
+        "de06": {
+          "p": 2.3656689541843698e-39,
+          "above": true
+        },
+        "de04": {
+          "p": 5.031804863292979e-09,
+          "above": true
+        },
+        "de03": {
+          "p": 0.2757068349049373,
+          "above": false
+        }
+      }
+    }
+  },
+  "threshold": {
+    "opus55": {
+      "fill_hex": "de04",
+      "fill_hex_stroop": "de03"
+    },
+    "sonnet55": {
+      "fill_hex": "de04",
+      "fill_hex_stroop": "de04"
+    }
+  },
+  "stroop": {
+    "opus55": {
+      "de04": {
+        "fill_hex_correct": 72,
+        "stroop_correct": 62,
+        "stroop_picked_lure": 1
+      }
+    },
+    "sonnet55": {
+      "de04": {
+        "fill_hex_correct": 70,
+        "stroop_correct": 27,
+        "stroop_picked_lure": 43
+      }
+    }
+  },
+  "answer_positions": {
+    "opus55": {
+      "1": 27,
+      "2": 29,
+      "3": 31,
+      "4": 32,
+      "5": 29,
+      "6": 34,
+      "7": 32,
+      "8": 31,
+      "9": 31,
+      "None": 12
+    },
+    "sonnet55": {
+      "1": 22,
+      "2": 30,
+      "3": 37,
+      "4": 30,
+      "5": 34,
+      "6": 41,
+      "7": 29,
+      "8": 33,
+      "9": 32
+    }
+  },
+  "paired": {
+    "opus55|sonnet55": {
+      "fill_hex": {
+        "pairs": 72,
+        "a_only": 2,
+        "b_only": 0,
+        "p": 0.5
+      },
+      "fill_hex_stroop": {
+        "pairs": 216,
+        "a_only": 89,
+        "b_only": 6,
+        "p": 4.697192490523779e-20
+      }
+    }
+  },
+  "problems": [],
+  "stage": "confirm",
+  "run_folders": [
+    "results/round2_hard_confirm_v1"
+  ]
+}

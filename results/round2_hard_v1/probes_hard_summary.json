@@ -1725,6 +1725,1160 @@
       "9": 38
     }
   },
+  "paired": {
+    "haiku55|hy4": {
+      "hex_lookalike": {
+        "pairs": 90,
+        "a_only": 19,
+        "b_only": 6,
+        "p": 0.01463329792022705
+      },
+      "fill_hex": {
+        "pairs": 90,
+        "a_only": 30,
+        "b_only": 0,
+        "p": 1.862645149230957e-09
+      },
+      "fill_hex_stroop": {
+        "pairs": 90,
+        "a_only": 3,
+        "b_only": 2,
+        "p": 1.0
+      },
+      "ball_hex": {
+        "pairs": 90,
+        "a_only": 21,
+        "b_only": 8,
+        "p": 0.0241195447742939
+      },
+      "white_jnd": {
+        "pairs": 72,
+        "a_only": 24,
+        "b_only": 0,
+        "p": 1.1920928955078125e-07
+      }
+    },
+    "haiku55|inkling2m": {
+      "hex_lookalike": {
+        "pairs": 90,
+        "a_only": 21,
+        "b_only": 8,
+        "p": 0.0241195447742939
+      },
+      "fill_hex": {
+        "pairs": 90,
+        "a_only": 22,
+        "b_only": 3,
+        "p": 0.00015652179718017578
+      },
+      "fill_hex_stroop": {
+        "pairs": 90,
+        "a_only": 2,
+        "b_only": 11,
+        "p": 0.0224609375
+      },
+      "ball_hex": {
+        "pairs": 90,
+        "a_only": 13,
+        "b_only": 10,
+        "p": 0.6776394844055176
+      },
+      "white_jnd": {
+        "pairs": 72,
+        "a_only": 16,
+        "b_only": 3,
+        "p": 0.004425048828125
+      }
+    },
+    "haiku55|kimi": {
+      "hex_lookalike": {
+        "pairs": 90,
+        "a_only": 7,
+        "b_only": 13,
+        "p": 0.26317596435546875
+      },
+      "fill_hex": {
+        "pairs": 90,
+        "a_only": 15,
+        "b_only": 2,
+        "p": 0.002349853515625
+      },
+      "fill_hex_stroop": {
+        "pairs": 90,
+        "a_only": 2,
+        "b_only": 11,
+        "p": 0.0224609375
+      },
+      "ball_hex": {
+        "pairs": 90,
+        "a_only": 11,
+        "b_only": 12,
+        "p": 1.0
+      },
+      "white_jnd": {
+        "pairs": 72,
+        "a_only": 15,
+        "b_only": 2,
+        "p": 0.002349853515625
+      }
+    },
+    "haiku55|nemotron": {
+      "hex_lookalike": {
+        "pairs": 90,
+        "a_only": 28,
+        "b_only": 5,
+        "p": 6.618769839406013e-05
+      },
+      "fill_hex": {
+        "pairs": 90,
+        "a_only": 22,
+        "b_only": 2,
+        "p": 3.5881996154785156e-05
+      },
+      "fill_hex_stroop": {
+        "pairs": 90,
+        "a_only": 3,
+        "b_only": 0,
+        "p": 0.25
+      },
+      "ball_hex": {
+        "pairs": 90,
+        "a_only": 24,
+        "b_only": 8,
+        "p": 0.0070003666914999485
+      },
+      "white_jnd": {
+        "pairs": 72,
+        "a_only": 17,
+        "b_only": 2,
+        "p": 0.000728607177734375
+      }
+    },
+    "haiku55|opus55": {
+      "hex_lookalike": {
+        "pairs": 90,
+        "a_only": 1,
+        "b_only": 32,
+        "p": 7.916241884231567e-09
+      },
+      "fill_hex": {
+        "pairs": 90,
+        "a_only": 6,
+        "b_only": 11,
+        "p": 0.332305908203125
+      },
+      "fill_hex_stroop": {
+        "pairs": 90,
+        "a_only": 0,
+        "b_only": 41,
+        "p": 9.094947017729282e-13
+      },
+      "ball_hex": {
+        "pairs": 90,
+        "a_only": 4,
+        "b_only": 23,
+        "p": 0.000310748815536499
+      },
+      "white_jnd": {
+        "pairs": 72,
+        "a_only": 2,
+        "b_only": 5,
+        "p": 0.453125
+      }
+    },
+    "haiku55|qwen35": {
+      "hex_lookalike": {
+        "pairs": 90,
+        "a_only": 19,
+        "b_only": 6,
+        "p": 0.01463329792022705
+      },
+      "fill_hex": {
+        "pairs": 90,
+        "a_only": 21,
+        "b_only": 5,
+        "p": 0.002493917942047119
+      },
+      "fill_hex_stroop": {
+        "pairs": 90,
+        "a_only": 3,
+        "b_only": 1,
+        "p": 0.625
+      },
+      "ball_hex": {
+        "pairs": 90,
+        "a_only": 19,
+        "b_only": 4,
+        "p": 0.002599477767944336
+      },
+      "white_jnd": {
+        "pairs": 72,
+        "a_only": 20,
+        "b_only": 2,
+        "p": 0.00012111663818359375
+      }
+    },
+    "haiku55|qwen4max": {
+      "hex_lookalike": {
+        "pairs": 90,
+        "a_only": 13,
+        "b_only": 7,
+        "p": 0.26317596435546875
+      },
+      "fill_hex": {
+        "pairs": 90,
+        "a_only": 26,
+        "b_only": 3,
+        "p": 1.5236437320709229e-05
+      },
+      "fill_hex_stroop": {
+        "pairs": 90,
+        "a_only": 2,
+        "b_only": 7,
+        "p": 0.1796875
+      },
+      "ball_hex": {
+        "pairs": 90,
+        "a_only": 12,
+        "b_only": 12,
+        "p": 1.0
+      },
+      "white_jnd": {
+        "pairs": 72,
+        "a_only": 6,
+        "b_only": 2,
+        "p": 0.2890625
+      }
+    },
+    "haiku55|sonnet55": {
+      "hex_lookalike": {
+        "pairs": 90,
+        "a_only": 2,
+        "b_only": 33,
+        "p": 3.6729034036397934e-08
+      },
+      "fill_hex": {
+        "pairs": 90,
+        "a_only": 5,
+        "b_only": 9,
+        "p": 0.4239501953125
+      },
+      "fill_hex_stroop": {
+        "pairs": 90,
+        "a_only": 0,
+        "b_only": 31,
+        "p": 9.313225746154785e-10
+      },
+      "ball_hex": {
+        "pairs": 90,
+        "a_only": 6,
+        "b_only": 22,
+        "p": 0.0037191659212112427
+      },
+      "white_jnd": {
+        "pairs": 72,
+        "a_only": 2,
+        "b_only": 5,
+        "p": 0.453125
+      }
+    },
+    "hy4|inkling2m": {
+      "hex_lookalike": {
+        "pairs": 90,
+        "a_only": 11,
+        "b_only": 11,
+        "p": 1.0
+      },
+      "fill_hex": {
+        "pairs": 90,
+        "a_only": 5,
+        "b_only": 16,
+        "p": 0.02660369873046875
+      },
+      "fill_hex_stroop": {
+        "pairs": 90,
+        "a_only": 1,
+        "b_only": 11,
+        "p": 0.00634765625
+      },
+      "ball_hex": {
+        "pairs": 90,
+        "a_only": 10,
+        "b_only": 20,
+        "p": 0.09873714670538902
+      },
+      "white_jnd": {
+        "pairs": 72,
+        "a_only": 3,
+        "b_only": 14,
+        "p": 0.012725830078125
+      }
+    },
+    "hy4|kimi": {
+      "hex_lookalike": {
+        "pairs": 90,
+        "a_only": 3,
+        "b_only": 22,
+        "p": 0.00015652179718017578
+      },
+      "fill_hex": {
+        "pairs": 90,
+        "a_only": 2,
+        "b_only": 19,
+        "p": 0.00022125244140625
+      },
+      "fill_hex_stroop": {
+        "pairs": 90,
+        "a_only": 1,
+        "b_only": 11,
+        "p": 0.00634765625
+      },
+      "ball_hex": {
+        "pairs": 90,
+        "a_only": 6,
+        "b_only": 20,
+        "p": 0.009355306625366211
+      },
+      "white_jnd": {
+        "pairs": 72,
+        "a_only": 4,
+        "b_only": 15,
+        "p": 0.0192108154296875
+      }
+    },
+    "hy4|nemotron": {
+      "hex_lookalike": {
+        "pairs": 90,
+        "a_only": 16,
+        "b_only": 6,
+        "p": 0.052478790283203125
+      },
+      "fill_hex": {
+        "pairs": 90,
+        "a_only": 3,
+        "b_only": 13,
+        "p": 0.021270751953125
+      },
+      "fill_hex_stroop": {
+        "pairs": 90,
+        "a_only": 2,
+        "b_only": 0,
+        "p": 0.5
+      },
+      "ball_hex": {
+        "pairs": 90,
+        "a_only": 17,
+        "b_only": 14,
+        "p": 0.720100131817162
+      },
+      "white_jnd": {
+        "pairs": 72,
+        "a_only": 2,
+        "b_only": 11,
+        "p": 0.0224609375
+      }
+    },
+    "hy4|opus55": {
+      "hex_lookalike": {
+        "pairs": 90,
+        "a_only": 3,
+        "b_only": 47,
+        "p": 3.708322537931963e-11
+      },
+      "fill_hex": {
+        "pairs": 90,
+        "a_only": 1,
+        "b_only": 36,
+        "p": 5.529727786779404e-10
+      },
+      "fill_hex_stroop": {
+        "pairs": 90,
+        "a_only": 0,
+        "b_only": 42,
+        "p": 4.547473508864641e-13
+      },
+      "ball_hex": {
+        "pairs": 90,
+        "a_only": 3,
+        "b_only": 35,
+        "p": 6.677873898297548e-08
+      },
+      "white_jnd": {
+        "pairs": 72,
+        "a_only": 1,
+        "b_only": 28,
+        "p": 1.1175870895385742e-07
+      }
+    },
+    "hy4|qwen35": {
+      "hex_lookalike": {
+        "pairs": 90,
+        "a_only": 13,
+        "b_only": 13,
+        "p": 1.0
+      },
+      "fill_hex": {
+        "pairs": 90,
+        "a_only": 4,
+        "b_only": 18,
+        "p": 0.004343509674072266
+      },
+      "fill_hex_stroop": {
+        "pairs": 90,
+        "a_only": 2,
+        "b_only": 1,
+        "p": 1.0
+      },
+      "ball_hex": {
+        "pairs": 90,
+        "a_only": 11,
+        "b_only": 9,
+        "p": 0.8238029479980469
+      },
+      "white_jnd": {
+        "pairs": 72,
+        "a_only": 3,
+        "b_only": 9,
+        "p": 0.14599609375
+      }
+    },
+    "hy4|qwen4max": {
+      "hex_lookalike": {
+        "pairs": 90,
+        "a_only": 6,
+        "b_only": 13,
+        "p": 0.1670684814453125
+      },
+      "fill_hex": {
+        "pairs": 90,
+        "a_only": 3,
+        "b_only": 10,
+        "p": 0.09228515625
+      },
+      "fill_hex_stroop": {
+        "pairs": 90,
+        "a_only": 2,
+        "b_only": 8,
+        "p": 0.109375
+      },
+      "ball_hex": {
+        "pairs": 90,
+        "a_only": 10,
+        "b_only": 23,
+        "p": 0.03508203336969018
+      },
+      "white_jnd": {
+        "pairs": 72,
+        "a_only": 1,
+        "b_only": 21,
+        "p": 1.0967254638671875e-05
+      }
+    },
+    "hy4|sonnet55": {
+      "hex_lookalike": {
+        "pairs": 90,
+        "a_only": 2,
+        "b_only": 46,
+        "p": 8.363087999896379e-12
+      },
+      "fill_hex": {
+        "pairs": 90,
+        "a_only": 0,
+        "b_only": 34,
+        "p": 1.1641532182693481e-10
+      },
+      "fill_hex_stroop": {
+        "pairs": 90,
+        "a_only": 0,
+        "b_only": 32,
+        "p": 4.656612873077393e-10
+      },
+      "ball_hex": {
+        "pairs": 90,
+        "a_only": 3,
+        "b_only": 32,
+        "p": 4.176981747150421e-07
+      },
+      "white_jnd": {
+        "pairs": 72,
+        "a_only": 1,
+        "b_only": 28,
+        "p": 1.1175870895385742e-07
+      }
+    },
+    "inkling2m|kimi": {
+      "hex_lookalike": {
+        "pairs": 90,
+        "a_only": 6,
+        "b_only": 25,
+        "p": 0.0008779102936387062
+      },
+      "fill_hex": {
+        "pairs": 90,
+        "a_only": 5,
+        "b_only": 11,
+        "p": 0.210113525390625
+      },
+      "fill_hex_stroop": {
+        "pairs": 90,
+        "a_only": 7,
+        "b_only": 7,
+        "p": 1.0
+      },
+      "ball_hex": {
+        "pairs": 90,
+        "a_only": 9,
+        "b_only": 13,
+        "p": 0.5234670639038086
+      },
+      "white_jnd": {
+        "pairs": 72,
+        "a_only": 7,
+        "b_only": 7,
+        "p": 1.0
+      }
+    },
+    "inkling2m|nemotron": {
+      "hex_lookalike": {
+        "pairs": 90,
+        "a_only": 18,
+        "b_only": 8,
+        "p": 0.07551869750022888
+      },
+      "fill_hex": {
+        "pairs": 90,
+        "a_only": 9,
+        "b_only": 8,
+        "p": 1.0
+      },
+      "fill_hex_stroop": {
+        "pairs": 90,
+        "a_only": 12,
+        "b_only": 0,
+        "p": 0.00048828125
+      },
+      "ball_hex": {
+        "pairs": 90,
+        "a_only": 17,
+        "b_only": 4,
+        "p": 0.007197380065917969
+      },
+      "white_jnd": {
+        "pairs": 72,
+        "a_only": 6,
+        "b_only": 4,
+        "p": 0.75390625
+      }
+    },
+    "inkling2m|opus55": {
+      "hex_lookalike": {
+        "pairs": 90,
+        "a_only": 4,
+        "b_only": 48,
+        "p": 1.3065282189472782e-10
+      },
+      "fill_hex": {
+        "pairs": 90,
+        "a_only": 4,
+        "b_only": 28,
+        "p": 1.9301194697618484e-05
+      },
+      "fill_hex_stroop": {
+        "pairs": 90,
+        "a_only": 2,
+        "b_only": 34,
+        "p": 1.941225491464138e-08
+      },
+      "ball_hex": {
+        "pairs": 90,
+        "a_only": 2,
+        "b_only": 24,
+        "p": 1.049041748046875e-05
+      },
+      "white_jnd": {
+        "pairs": 72,
+        "a_only": 1,
+        "b_only": 17,
+        "p": 0.00014495849609375
+      }
+    },
+    "inkling2m|qwen35": {
+      "hex_lookalike": {
+        "pairs": 90,
+        "a_only": 13,
+        "b_only": 13,
+        "p": 1.0
+      },
+      "fill_hex": {
+        "pairs": 90,
+        "a_only": 9,
+        "b_only": 12,
+        "p": 0.6636238098144531
+      },
+      "fill_hex_stroop": {
+        "pairs": 90,
+        "a_only": 11,
+        "b_only": 0,
+        "p": 0.0009765625
+      },
+      "ball_hex": {
+        "pairs": 90,
+        "a_only": 17,
+        "b_only": 5,
+        "p": 0.01690053939819336
+      },
+      "white_jnd": {
+        "pairs": 72,
+        "a_only": 9,
+        "b_only": 4,
+        "p": 0.266845703125
+      }
+    },
+    "inkling2m|qwen4max": {
+      "hex_lookalike": {
+        "pairs": 90,
+        "a_only": 9,
+        "b_only": 16,
+        "p": 0.2295229434967041
+      },
+      "fill_hex": {
+        "pairs": 90,
+        "a_only": 12,
+        "b_only": 8,
+        "p": 0.5034446716308594
+      },
+      "fill_hex_stroop": {
+        "pairs": 90,
+        "a_only": 9,
+        "b_only": 5,
+        "p": 0.4239501953125
+      },
+      "ball_hex": {
+        "pairs": 90,
+        "a_only": 11,
+        "b_only": 14,
+        "p": 0.6900379657745361
+      },
+      "white_jnd": {
+        "pairs": 72,
+        "a_only": 2,
+        "b_only": 11,
+        "p": 0.0224609375
+      }
+    },
+    "inkling2m|sonnet55": {
+      "hex_lookalike": {
+        "pairs": 90,
+        "a_only": 3,
+        "b_only": 47,
+        "p": 3.708322537931963e-11
+      },
+      "fill_hex": {
+        "pairs": 90,
+        "a_only": 1,
+        "b_only": 24,
+        "p": 1.5497207641601562e-06
+      },
+      "fill_hex_stroop": {
+        "pairs": 90,
+        "a_only": 3,
+        "b_only": 25,
+        "p": 2.744048833847046e-05
+      },
+      "ball_hex": {
+        "pairs": 90,
+        "a_only": 3,
+        "b_only": 22,
+        "p": 0.00015652179718017578
+      },
+      "white_jnd": {
+        "pairs": 72,
+        "a_only": 1,
+        "b_only": 17,
+        "p": 0.00014495849609375
+      }
+    },
+    "kimi|nemotron": {
+      "hex_lookalike": {
+        "pairs": 90,
+        "a_only": 33,
+        "b_only": 4,
+        "p": 1.0843941709026694e-06
+      },
+      "fill_hex": {
+        "pairs": 90,
+        "a_only": 14,
+        "b_only": 7,
+        "p": 0.18924713134765625
+      },
+      "fill_hex_stroop": {
+        "pairs": 90,
+        "a_only": 12,
+        "b_only": 0,
+        "p": 0.00048828125
+      },
+      "ball_hex": {
+        "pairs": 90,
+        "a_only": 24,
+        "b_only": 7,
+        "p": 0.003326892852783203
+      },
+      "white_jnd": {
+        "pairs": 72,
+        "a_only": 5,
+        "b_only": 3,
+        "p": 0.7265625
+      }
+    },
+    "kimi|opus55": {
+      "hex_lookalike": {
+        "pairs": 90,
+        "a_only": 3,
+        "b_only": 28,
+        "p": 4.649162292480469e-06
+      },
+      "fill_hex": {
+        "pairs": 90,
+        "a_only": 4,
+        "b_only": 22,
+        "p": 0.0005335211753845215
+      },
+      "fill_hex_stroop": {
+        "pairs": 90,
+        "a_only": 1,
+        "b_only": 33,
+        "p": 4.0745362639427185e-09
+      },
+      "ball_hex": {
+        "pairs": 90,
+        "a_only": 5,
+        "b_only": 23,
+        "p": 0.0009122341871261597
+      },
+      "white_jnd": {
+        "pairs": 72,
+        "a_only": 1,
+        "b_only": 17,
+        "p": 0.00014495849609375
+      }
+    },
+    "kimi|qwen35": {
+      "hex_lookalike": {
+        "pairs": 90,
+        "a_only": 22,
+        "b_only": 3,
+        "p": 0.00015652179718017578
+      },
+      "fill_hex": {
+        "pairs": 90,
+        "a_only": 12,
+        "b_only": 9,
+        "p": 0.6636238098144531
+      },
+      "fill_hex_stroop": {
+        "pairs": 90,
+        "a_only": 11,
+        "b_only": 0,
+        "p": 0.0009765625
+      },
+      "ball_hex": {
+        "pairs": 90,
+        "a_only": 19,
+        "b_only": 3,
+        "p": 0.0008554458618164062
+      },
+      "white_jnd": {
+        "pairs": 72,
+        "a_only": 8,
+        "b_only": 3,
+        "p": 0.2265625
+      }
+    },
+    "kimi|qwen4max": {
+      "hex_lookalike": {
+        "pairs": 90,
+        "a_only": 19,
+        "b_only": 7,
+        "p": 0.028959274291992188
+      },
+      "fill_hex": {
+        "pairs": 90,
+        "a_only": 15,
+        "b_only": 5,
+        "p": 0.04138946533203125
+      },
+      "fill_hex_stroop": {
+        "pairs": 90,
+        "a_only": 6,
+        "b_only": 2,
+        "p": 0.2890625
+      },
+      "ball_hex": {
+        "pairs": 90,
+        "a_only": 12,
+        "b_only": 11,
+        "p": 1.0
+      },
+      "white_jnd": {
+        "pairs": 72,
+        "a_only": 3,
+        "b_only": 12,
+        "p": 0.03515625
+      }
+    },
+    "kimi|sonnet55": {
+      "hex_lookalike": {
+        "pairs": 90,
+        "a_only": 3,
+        "b_only": 28,
+        "p": 4.649162292480469e-06
+      },
+      "fill_hex": {
+        "pairs": 90,
+        "a_only": 2,
+        "b_only": 19,
+        "p": 0.00022125244140625
+      },
+      "fill_hex_stroop": {
+        "pairs": 90,
+        "a_only": 0,
+        "b_only": 22,
+        "p": 4.76837158203125e-07
+      },
+      "ball_hex": {
+        "pairs": 90,
+        "a_only": 6,
+        "b_only": 21,
+        "p": 0.005924612283706665
+      },
+      "white_jnd": {
+        "pairs": 72,
+        "a_only": 2,
+        "b_only": 18,
+        "p": 0.0004024505615234375
+      }
+    },
+    "nemotron|opus55": {
+      "hex_lookalike": {
+        "pairs": 90,
+        "a_only": 2,
+        "b_only": 56,
+        "p": 1.1879386363489175e-14
+      },
+      "fill_hex": {
+        "pairs": 90,
+        "a_only": 3,
+        "b_only": 28,
+        "p": 4.649162292480469e-06
+      },
+      "fill_hex_stroop": {
+        "pairs": 90,
+        "a_only": 0,
+        "b_only": 44,
+        "p": 1.1368683772161603e-13
+      },
+      "ball_hex": {
+        "pairs": 90,
+        "a_only": 3,
+        "b_only": 38,
+        "p": 1.0479197953827679e-08
+      },
+      "white_jnd": {
+        "pairs": 72,
+        "a_only": 1,
+        "b_only": 19,
+        "p": 4.00543212890625e-05
+      }
+    },
+    "nemotron|qwen35": {
+      "hex_lookalike": {
+        "pairs": 90,
+        "a_only": 5,
+        "b_only": 15,
+        "p": 0.04138946533203125
+      },
+      "fill_hex": {
+        "pairs": 90,
+        "a_only": 6,
+        "b_only": 10,
+        "p": 0.454498291015625
+      },
+      "fill_hex_stroop": {
+        "pairs": 90,
+        "a_only": 0,
+        "b_only": 1,
+        "p": 1.0
+      },
+      "ball_hex": {
+        "pairs": 90,
+        "a_only": 10,
+        "b_only": 11,
+        "p": 1.0
+      },
+      "white_jnd": {
+        "pairs": 72,
+        "a_only": 7,
+        "b_only": 4,
+        "p": 0.548828125
+      }
+    },
+    "nemotron|qwen4max": {
+      "hex_lookalike": {
+        "pairs": 90,
+        "a_only": 4,
+        "b_only": 21,
+        "p": 0.0009105205535888672
+      },
+      "fill_hex": {
+        "pairs": 90,
+        "a_only": 10,
+        "b_only": 7,
+        "p": 0.629058837890625
+      },
+      "fill_hex_stroop": {
+        "pairs": 90,
+        "a_only": 0,
+        "b_only": 8,
+        "p": 0.0078125
+      },
+      "ball_hex": {
+        "pairs": 90,
+        "a_only": 4,
+        "b_only": 20,
+        "p": 0.001543879508972168
+      },
+      "white_jnd": {
+        "pairs": 72,
+        "a_only": 2,
+        "b_only": 13,
+        "p": 0.00738525390625
+      }
+    },
+    "nemotron|sonnet55": {
+      "hex_lookalike": {
+        "pairs": 90,
+        "a_only": 3,
+        "b_only": 57,
+        "p": 6.253851603243987e-14
+      },
+      "fill_hex": {
+        "pairs": 90,
+        "a_only": 2,
+        "b_only": 26,
+        "p": 3.032386302947998e-06
+      },
+      "fill_hex_stroop": {
+        "pairs": 90,
+        "a_only": 0,
+        "b_only": 34,
+        "p": 1.1641532182693481e-10
+      },
+      "ball_hex": {
+        "pairs": 90,
+        "a_only": 1,
+        "b_only": 33,
+        "p": 4.0745362639427185e-09
+      },
+      "white_jnd": {
+        "pairs": 72,
+        "a_only": 2,
+        "b_only": 20,
+        "p": 0.00012111663818359375
+      }
+    },
+    "opus55|qwen35": {
+      "hex_lookalike": {
+        "pairs": 90,
+        "a_only": 46,
+        "b_only": 2,
+        "p": 8.363087999896379e-12
+      },
+      "fill_hex": {
+        "pairs": 90,
+        "a_only": 25,
+        "b_only": 4,
+        "p": 0.00010371580719947815
+      },
+      "fill_hex_stroop": {
+        "pairs": 90,
+        "a_only": 43,
+        "b_only": 0,
+        "p": 2.2737367544323206e-13
+      },
+      "ball_hex": {
+        "pairs": 90,
+        "a_only": 35,
+        "b_only": 1,
+        "p": 1.076841726899147e-09
+      },
+      "white_jnd": {
+        "pairs": 72,
+        "a_only": 23,
+        "b_only": 2,
+        "p": 1.9431114196777344e-05
+      }
+    },
+    "opus55|qwen4max": {
+      "hex_lookalike": {
+        "pairs": 90,
+        "a_only": 38,
+        "b_only": 1,
+        "p": 1.4551915228366852e-10
+      },
+      "fill_hex": {
+        "pairs": 90,
+        "a_only": 28,
+        "b_only": 0,
+        "p": 7.450580596923828e-09
+      },
+      "fill_hex_stroop": {
+        "pairs": 90,
+        "a_only": 36,
+        "b_only": 0,
+        "p": 2.9103830456733704e-11
+      },
+      "ball_hex": {
+        "pairs": 90,
+        "a_only": 25,
+        "b_only": 6,
+        "p": 0.0008779102936387062
+      },
+      "white_jnd": {
+        "pairs": 72,
+        "a_only": 9,
+        "b_only": 2,
+        "p": 0.0654296875
+      }
+    },
+    "opus55|sonnet55": {
+      "hex_lookalike": {
+        "pairs": 90,
+        "a_only": 8,
+        "b_only": 8,
+        "p": 1.0
+      },
+      "fill_hex": {
+        "pairs": 90,
+        "a_only": 8,
+        "b_only": 7,
+        "p": 1.0
+      },
+      "fill_hex_stroop": {
+        "pairs": 90,
+        "a_only": 12,
+        "b_only": 2,
+        "p": 0.012939453125
+      },
+      "ball_hex": {
+        "pairs": 90,
+        "a_only": 7,
+        "b_only": 4,
+        "p": 0.548828125
+      },
+      "white_jnd": {
+        "pairs": 72,
+        "a_only": 2,
+        "b_only": 2,
+        "p": 1.0
+      }
+    },
+    "qwen35|qwen4max": {
+      "hex_lookalike": {
+        "pairs": 90,
+        "a_only": 10,
+        "b_only": 17,
+        "p": 0.24778856337070465
+      },
+      "fill_hex": {
+        "pairs": 90,
+        "a_only": 13,
+        "b_only": 6,
+        "p": 0.1670684814453125
+      },
+      "fill_hex_stroop": {
+        "pairs": 90,
+        "a_only": 1,
+        "b_only": 8,
+        "p": 0.0390625
+      },
+      "ball_hex": {
+        "pairs": 90,
+        "a_only": 4,
+        "b_only": 19,
+        "p": 0.002599477767944336
+      },
+      "white_jnd": {
+        "pairs": 72,
+        "a_only": 3,
+        "b_only": 17,
+        "p": 0.0025768280029296875
+      }
+    },
+    "qwen35|sonnet55": {
+      "hex_lookalike": {
+        "pairs": 90,
+        "a_only": 1,
+        "b_only": 45,
+        "p": 1.3358203432289883e-12
+      },
+      "fill_hex": {
+        "pairs": 90,
+        "a_only": 4,
+        "b_only": 24,
+        "p": 0.00017999112606048584
+      },
+      "fill_hex_stroop": {
+        "pairs": 90,
+        "a_only": 0,
+        "b_only": 33,
+        "p": 2.3283064365386963e-10
+      },
+      "ball_hex": {
+        "pairs": 90,
+        "a_only": 1,
+        "b_only": 32,
+        "p": 7.916241884231567e-09
+      },
+      "white_jnd": {
+        "pairs": 72,
+        "a_only": 2,
+        "b_only": 23,
+        "p": 1.9431114196777344e-05
+      }
+    },
+    "qwen4max|sonnet55": {
+      "hex_lookalike": {
+        "pairs": 90,
+        "a_only": 1,
+        "b_only": 38,
+        "p": 1.4551915228366852e-10
+      },
+      "fill_hex": {
+        "pairs": 90,
+        "a_only": 3,
+        "b_only": 30,
+        "p": 1.4011748135089874e-06
+      },
+      "fill_hex_stroop": {
+        "pairs": 90,
+        "a_only": 0,
+        "b_only": 26,
+        "p": 2.9802322387695312e-08
+      },
+      "ball_hex": {
+        "pairs": 90,
+        "a_only": 5,
+        "b_only": 21,
+        "p": 0.002493917942047119
+      },
+      "white_jnd": {
+        "pairs": 72,
+        "a_only": 2,
+        "b_only": 9,
+        "p": 0.0654296875
+      }
+    }
+  },
   "problems": [],
   "stage": "main",
   "run_folders": [

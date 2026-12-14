@@ -1,0 +1,101 @@
+{
+  "opus55": {
+    "original": "results/claude_matched768_opus_object32_v1/opus55_sweep.jsonl",
+    "replicate": "results/round2_replicate_v1/opus55_sweep.jsonl",
+    "cases": 150,
+    "answers_changed": 1,
+    "correct_before": 147,
+    "correct_now": 148,
+    "gained": 1,
+    "lost": 0,
+    "p": 1.0
+  },
+  "sonnet55": {
+    "original": "results/claude_matched768_sonnet_object_v1/sonnet55_sweep.jsonl",
+    "replicate": "results/round2_replicate_v1/sonnet55_sweep.jsonl",
+    "cases": 150,
+    "answers_changed": 4,
+    "correct_before": 135,
+    "correct_now": 137,
+    "gained": 3,
+    "lost": 1,
+    "p": 0.625
+  },
+  "haiku55": {
+    "original": "results/claude_matched768_haiku_object_v1/haiku55_sweep.jsonl",
+    "replicate": "results/round2_replicate_v1/haiku55_sweep.jsonl",
+    "cases": 150,
+    "answers_changed": 23,
+    "correct_before": 124,
+    "correct_now": 117,
+    "gained": 4,
+    "lost": 11,
+    "p": 0.11846923828125
+  },
+  "kimi": {
+    "original": "results/deepinfra_kimi_matched768_object_v1/kimi_sweep.jsonl",
+    "replicate": "results/round2_replicate_v1b/kimi_sweep.jsonl",
+    "cases": 150,
+    "answers_changed": 1,
+    "correct_before": 137,
+    "correct_now": 136,
+    "gained": 0,
+    "lost": 1,
+    "p": 1.0
+  },
+  "qwen4max": {
+    "original": "results/deepinfra_new3_matched768_object_v1/qwen4max_sweep.jsonl",
+    "replicate": "results/round2_replicate_v1b/qwen4max_sweep.jsonl",
+    "cases": 150,
+    "answers_changed": 6,
+    "correct_before": 138,
+    "correct_now": 140,
+    "gained": 4,
+    "lost": 2,
+    "p": 0.6875
+  },
+  "qwen35": {
+    "original": "results/deepinfra_qwen35_matched768_object_retry1/qwen35_sweep.jsonl",
+    "replicate": "results/round2_replicate_v1b/qwen35_sweep.jsonl",
+    "cases": 150,
+    "answers_changed": 5,
+    "correct_before": 130,
+    "correct_now": 130,
+    "gained": 1,
+    "lost": 1,
+    "p": 1.0
+  },
+  "hy4": {
+    "original": "results/deepinfra_new6_matched768_object_v1/hy4_sweep.jsonl",
+    "replicate": "results/round2_replicate_v1b/hy4_sweep.jsonl",
+    "cases": 150,
+    "answers_changed": 17,
+    "correct_before": 119,
+    "correct_now": 125,
+    "gained": 9,
+    "lost": 3,
+    "p": 0.14599609375
+  },
+  "nemotron": {
+    "original": "results/deepinfra_all_matched768_object_v1/nemotron_sweep.jsonl",
+    "replicate": "results/round2_replicate_v1b/nemotron_sweep.jsonl",
+    "cases": 150,
+    "answers_changed": 25,
+    "correct_before": 103,
+    "correct_now": 103,
+    "gained": 7,
+    "lost": 7,
+    "p": 1.0
+  },
+  "inkling2m": {
+    "original": "results/deepinfra_new6_matched768_object_retry1/inkling2m_sweep.jsonl",
+    "replicate": "results/round2_replicate_v1b/inkling2m_sweep.jsonl",
+    "cases": 150,
+    "answers_changed": 23,
+    "correct_before": 108,
+    "correct_now": 105,
+    "gained": 3,
+    "lost": 6,
+    "p": 0.5078125
+  }
+}

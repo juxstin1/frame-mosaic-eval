@@ -393,3 +393,20 @@ found by looking, so it needs fresh data before it counts.
   fill_hex_stroop scenes pooled over the three gaps; alpha 0.05, no correction (one test).
 - **The check:** if the two also differ on the unlabelled fill_hex at gap 4, a stroop gap could be
   colour perception rather than resistance to the label, and will be reported that way.
+
+### 8.1 Result (13 December 2026, evening)
+
+Both runs completed, 288 of 288 calls each, no errors. Cost $1.97 (Opus $1.32, Sonnet $0.65).
+
+| | Lying labels, gap 6 | gap 4 | gap 3 | All 216 | Picked the lying box | No labels, gap 4 (check) |
+|---|---|---|---|---|---|---|
+| Opus 5.5 | 68/72 | 62/72 | 46/72 | **176** | 15 | 72/72 |
+| Sonnet 5.5 | 56/72 | 27/72 | 10/72 | **93** | 120 | 70/72 |
+
+- **Confirmatory test:** Opus right where Sonnet was wrong on 89 scenes, the reverse on 6;
+  exact two-sided McNemar p = 5e-20. Confirmed.
+- **Check:** on the unlabelled scenes at gap 4 they differ on 2 scenes (2 vs 0, p = 0.50), so the
+  gap is about resisting the label, not about seeing the colours.
+- Opus hit the 32-token cap on 12 lying-label calls (6 at gap 3, 4 at gap 4, 2 at gap 6), empty
+  answers counted wrong; Sonnet on none. This can only work against Opus.
+- Results page: `docs/round2_results.html`, built by `python -B -m analysis.round2_page`.
