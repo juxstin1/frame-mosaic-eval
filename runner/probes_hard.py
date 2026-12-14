@@ -14,6 +14,7 @@ python -B -m runner.probes_hard --pilot --dry-run
 python -B -m runner.probes_hard --pilot --write-manifest
 python -B -m runner.probes_hard --preview /some/folder
 python -B -m runner.probes_hard --pilot --models opus55 haiku55 --out results/round2_hard_pilot_v1
+python -B -m runner.probes_hard --stage confirm --models opus55 sonnet55 --out results/round2_hard_confirm_v1
 
 The manifests record a hash of the decoded pixels, not of the PNG file, so the check holds across
 Pillow builds (PNG compression differs between them; the pixels do not). Each run folder also gets
@@ -43,9 +44,12 @@ from runner.round2 import PANEL, estimate
 
 ROOT = Path(__file__).resolve().parents[1]
 MANIFESTS = {"pilot": ROOT / "proposals/round2/probes_hard_pilot_cases.jsonl",
+             "confirm": ROOT / "proposals/round2/probes_hard_confirm_cases.jsonl",
              "main": ROOT / "proposals/round2/probes_hard_cases.jsonl"}
-PROTOCOLS = {"pilot": "round2_colour_probes_hard_pilot_v1", "main": "round2_colour_probes_hard_object_v1"}
-SEQS = {"pilot": [900, 902, 904, 906], "main": list(range(18))}
+PROTOCOLS = {"pilot": "round2_colour_probes_hard_pilot_v1", "main": "round2_colour_probes_hard_object_v1",
+             "confirm": "round2_colour_probes_hard_confirm_v1"}
+# confirm: 72 fresh scenes per level, so each box is the answer 8 times.
+SEQS = {"pilot": [900, 902, 904, 906], "main": list(range(18)), "confirm": list(range(100, 172))}
 N_BOXES = gh.N_BOXES
 
 
@@ -60,7 +64,7 @@ def split_task(task):
 
 def cases(stage="main"):
     levels = gh.STAGE_LEVELS[stage]
-    return [(task_name(p, lv), N_BOXES, True, seq) for p in gh.PROBES for lv in levels[p] for seq in SEQS[stage]]
+    return [(task_name(p, lv), N_BOXES, True, seq) for p in gh.PROBES for lv in levels.get(p, []) for seq in SEQS[stage]]
 
 
 def make_case(task, n, labels, seq):
@@ -153,6 +157,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--models", nargs="+", choices=list(m768.MODELS), default=PANEL)
     parser.add_argument("--pilot", action="store_true", help="the pilot stage: seeds 900-906, its own manifest")
+    parser.add_argument("--stage", choices=list(SEQS), help="pilot, main (default) or confirm")
     parser.add_argument("--out", type=Path)
     parser.add_argument("--key-file", type=Path, default=Path.home() / ".config/frame-mosaic-eval/.env")
     action = parser.add_mutually_exclusive_group()
@@ -161,7 +166,7 @@ def main():
     action.add_argument("--write-manifest", action="store_true")
     action.add_argument("--preview", type=Path, metavar="FOLDER")
     args = parser.parse_args()
-    stage = "pilot" if args.pilot else "main"
+    stage = args.stage or ("pilot" if args.pilot else "main")
     selected = list(dict.fromkeys(args.models))
     arm_cases = cases(stage)
     if args.write_manifest:
@@ -213,7 +218,7 @@ def main():
                 "models": {m: m768.MODELS[m] for m in selected}, "system_prompt": m768.SYSTEM,
                 "request_options": {m: m768.MODEL_OPTIONS.get(m, {}) for m in selected},
                 "smoke_per_model": 0, "sweep_per_model": len(arm_cases), "seed": 0,
-                "probes": {p: {lv: gh.VALUES[p][lv] for lv in gh.STAGE_LEVELS[stage][p]} for p in gh.PROBES},
+                "probes": {p: {lv: gh.VALUES[p][lv] for lv in levels} for p, levels in gh.STAGE_LEVELS[stage].items()},
                 "seqs": SEQS[stage],
                 "white_delta_e_tolerance": gh.DE_TOL, "near_max": gh.NEAR_MAX,
                 "output_cap": 32, "temperature": 0, "input_size": [gh.SIZE, gh.SIZE],
@@ -239,7 +244,7 @@ def main():
     print(json.dumps({"completed": outcomes}), flush=True)
     failed = [m for m, ok in outcomes.items() if not ok]
     if failed:
-        print(json.dumps({"failed": failed, "rerun": "python -B -m runner.probes_hard " + ("--pilot " if args.pilot else "")
+        print(json.dumps({"failed": failed, "rerun": "python -B -m runner.probes_hard --stage " + stage + " "
                           + "--models " + " ".join(failed) + " --out results/<new folder>"}), flush=True)
         raise SystemExit(1)
 

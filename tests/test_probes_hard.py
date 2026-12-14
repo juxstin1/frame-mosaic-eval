@@ -42,7 +42,7 @@ def test_ciede2000_many_matches_scalar():
 
 
 def test_case_grid_is_balanced():
-    for stage in ("pilot", "main"):
+    for stage in ("pilot", "main", "confirm"):
         all_cases = rh.cases(stage)
         assert len(all_cases) == sum(len(v) for v in gh.STAGE_LEVELS[stage].values()) * len(rh.SEQS[stage])
     truths = truth_counts(rh.cases("main"))
@@ -58,7 +58,11 @@ def truth_counts(all_cases):
 
 
 def test_pilot_and_main_seeds_do_not_overlap():
-    assert not set(rh.SEQS["pilot"]) & set(rh.SEQS["main"])
+    for a, b in itertools.combinations(rh.SEQS.values(), 2):
+        assert not set(a) & set(b)
+    confirm = truth_counts(rh.cases("confirm"))
+    assert set(confirm) == {"fill_hex:de04", "fill_hex_stroop:de06", "fill_hex_stroop:de04", "fill_hex_stroop:de03"}
+    assert all(sorted(c.values()) == [8] * 9 for c in confirm.values())  # each box the answer 8 times
     assert sorted(gh.target_box(s) for s in rh.SEQS["pilot"]) == [1, 3, 5, 7]
 
 
@@ -253,8 +257,33 @@ def test_analysis_on_synthetic_pilot(tmp_path):
 
 
 def test_stage_ladders():
-    for stage in ("pilot", "main"):
+    for stage in gh.STAGE_LEVELS:
         for p, levels in gh.STAGE_LEVELS[stage].items():
             values = [gh.VALUES[p][lv] for lv in levels]
             assert values == sorted(values, reverse=True) and len(set(values)) == len(values)  # easiest first
     assert gh.STAGE_LEVELS["main"]["fill_hex"][-1] == "de005" and gh.STAGE_LEVELS["main"]["hex_lookalike"][-1] == "px05"
+
+
+def test_confirm_manifest_and_paired_analysis(tmp_path):
+    """The confirm manifest regenerates, and the paired test sees a model that resists every lie."""
+    rows = [json.loads(line) for line in rh.MANIFESTS["confirm"].read_text(encoding="utf-8").splitlines()]
+    assert [(r["task"], r["n"], r["labels"], r["seq_index"]) for r in rows] == rh.cases("confirm")
+    for row in rows[::23]:
+        assert rh.case_row(row["task"], 9, True, row["seq_index"]) == row
+    images = {f"{r['task']}|{r['seq_index']}": f"img-{r['task']}-{r['seq_index']}" for r in rows}
+    for alias, resists in (("aaa", True), ("bbb", False)):
+        lines = [json.dumps({"task": r["task"], "seq_index": r["seq_index"], "image_sha256": images[f"{r['task']}|{r['seq_index']}"],
+                             "finish_reason": "stop",
+                             "raw_answer": json.dumps({"answer": r["truth"] if resists or r["probe"] == "fill_hex" else r["lure_box"]})})
+                 for r in rows]
+        (tmp_path / f"{alias}_sweep.jsonl").write_text("\n".join(lines) + "\n")
+    (tmp_path / "case_images.json").write_text(json.dumps(images))
+    (tmp_path / "protocol.json").write_text(json.dumps({"protocol": rh.PROTOCOLS["confirm"], "stage": "confirm",
+                                                        "models": {"aaa": "org/a", "bbb": "org/b"}}))
+    ah.main([str(tmp_path)])
+    out = json.loads((tmp_path / "probes_hard_summary.json").read_text())
+    assert out["problems"] == [] and set(out["accuracy"]["aaa"]) == {"fill_hex", "fill_hex_stroop"}
+    pair = out["paired"]["aaa|bbb"]
+    assert pair["fill_hex_stroop"]["a_only"] == 216 and pair["fill_hex_stroop"]["b_only"] == 0
+    assert pair["fill_hex"]["a_only"] == pair["fill_hex"]["b_only"] == 0
+    assert out["stroop"]["bbb"]["de04"]["stroop_picked_lure"] == 72 and "de06" not in out["stroop"]["bbb"]

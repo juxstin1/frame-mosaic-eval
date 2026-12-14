@@ -14,6 +14,10 @@ Fixed before any result exists:
 - Stroop: fill_hex and fill_hex_stroop with the same level and seq share their fills; per level,
   both accuracies and how often the stroop answer is the lure box (the decoy labelled #T).
 - Answer position: how often each box number is given (every box is the truth equally often).
+- Paired: for every pair of models, exact two-sided McNemar on each probe's cases pooled over its
+  levels. For the confirm stage the one confirmatory test, fixed before that run, is Opus 5.5 vs
+  Sonnet 5.5 on fill_hex_stroop (de06, de04, de03 pooled, 216 paired scenes), alpha 0.05; the
+  unlabelled fill_hex at de04 is a check, not a second test.
 Grading is the strict object decode used by analysis.probes; errors, cutoffs and invalid output
 count as wrong and stay in every denominator.
 """
@@ -23,8 +27,11 @@ from math import comb
 from pathlib import Path
 import sys
 
+from itertools import combinations
+
 from analysis.probes import answer
 from analysis.round2_layout import protocol_conflicts, read_protocol
+from analysis.round2_review import mcnemar
 from gen.probes_hard import N_BOXES, PROBES, STAGE_LEVELS
 from runner.probes_hard import MANIFESTS
 
@@ -79,13 +86,15 @@ def summarize(runs, manifest, stage="main"):
     seqs = sorted({s for _, s in manifest})
     models = sorted(runs)
     out = {"models": models, "chance": CHANCE, "scenes_per_level": len(seqs), "accuracy": {}, "above_chance": {},
-           "threshold": {}, "stroop": {}, "answer_positions": {}}
+           "threshold": {}, "stroop": {}, "answer_positions": {}, "paired": {}}
+    oks = {}
     for alias in models:
         recs = runs[alias]
         got = {k: answer(recs.get(k)) for k in manifest}
         ok = {k: got[k] == row["truth"] for k, row in manifest.items()}
         acc, above, thresh = {}, {}, {}
-        for p in PROBES:
+        oks[alias] = ok
+        for p in [p for p in PROBES if p in LEVELS]:
             acc[p], above[p] = {}, {}
             for lv in LEVELS[p]:
                 k = sum(ok[(f"{p}:{lv}", s)] for s in seqs)
@@ -102,8 +111,15 @@ def summarize(runs, manifest, stage="main"):
             lv: {"fill_hex_correct": acc["fill_hex"][lv], "stroop_correct": acc["fill_hex_stroop"][lv],
                  "stroop_picked_lure": sum(got[(f"fill_hex_stroop:{lv}", s)] == manifest[(f"fill_hex_stroop:{lv}", s)]["lure_box"]
                                            for s in seqs)}
-            for lv in LEVELS["fill_hex"]}
+            for lv in LEVELS.get("fill_hex", []) if lv in LEVELS.get("fill_hex_stroop", [])}
         out["answer_positions"][alias] = dict(sorted(Counter(str(v) for v in got.values()).items()))
+    for a, b in combinations(models, 2):
+        out["paired"][f"{a}|{b}"] = {}
+        for p in [p for p in PROBES if p in LEVELS]:
+            keys = [k for k in manifest if k[0].split(":")[0] == p]
+            ga = sum(oks[a][k] and not oks[b][k] for k in keys)
+            gb = sum(oks[b][k] and not oks[a][k] for k in keys)
+            out["paired"][f"{a}|{b}"][p] = {"pairs": len(keys), "a_only": ga, "b_only": gb, "p": mcnemar(ga, gb)}
     return out
 
 

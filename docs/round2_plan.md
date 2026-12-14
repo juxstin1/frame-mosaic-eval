@@ -376,3 +376,20 @@ and across groups are not separated by this test. Every model except Opus and So
 lying label on 73-90 of 90 stroop scenes. Weaker models fall back on a favourite box when unsure
 (Kimi answered box 5 on 105 of 432 calls, Nemotron 101, HY4 box 8 on 91; each box is the truth 48
 times).
+
+## 8. Follow-up: does Opus resist lying labels better than Sonnet? (fixed before running)
+
+In the main hard run, Opus 5.5 was right on 12 fill_hex_stroop scenes where Sonnet 5.5 was wrong,
+and the reverse happened twice (p = 0.013 uncorrected, 0.065 after Holm over five probes). That was
+found by looking, so it needs fresh data before it counts.
+
+- **Stage `confirm`** of the hard arm (`python -B -m runner.probes_hard --stage confirm --models
+  opus55 sonnet55 --out results/round2_hard_confirm_v1`): fill_hex_stroop at gaps 6, 4 and 3 (the
+  range where the two differed; both were 18/18 at 12 and 0/18 at 1 and below), plus the unlabelled
+  fill_hex at gap 4 as a check. 72 fresh scenes per level (seeds 100-171, each box the answer 8
+  times), 288 calls per model, manifest `proposals/round2/probes_hard_confirm_cases.jsonl`.
+  Estimate $2.51.
+- **The one confirmatory test:** exact two-sided McNemar, Opus vs Sonnet, on the 216
+  fill_hex_stroop scenes pooled over the three gaps; alpha 0.05, no correction (one test).
+- **The check:** if the two also differ on the unlabelled fill_hex at gap 4, a stroop gap could be
+  colour perception rather than resistance to the label, and will be reported that way.

@@ -54,7 +54,7 @@ NEAR_MAX = 1.5       # cloud scenes: the target's nearest neighbour is at most t
 
 # Every rung either stage uses, by name. de005 is a gap of 0.5.
 TEXT_LEVELS = {"px16": 16, "px12": 12, "px10": 10, "px08": 8, "px06": 6, "px05": 5}
-CLOUD_LEVELS = {"de24": 24.0, "de12": 12.0, "de06": 6.0, "de03": 3.0, "de01": 1.0, "de005": 0.5}
+CLOUD_LEVELS = {"de24": 24.0, "de12": 12.0, "de06": 6.0, "de04": 4.0, "de03": 3.0, "de01": 1.0, "de005": 0.5}
 BALL_LEVELS = {"de10": 10.0, "de06": 6.0, "de03": 3.0, "de02": 2.0, "de01": 1.0}  # ~18 colours do not pack at 24
 WHITE_LEVELS = {"de03": 3.0, "de02": 2.0, "de01": 1.0, "de005": 0.5}
 VALUES = {"hex_lookalike": TEXT_LEVELS, "fill_hex": CLOUD_LEVELS, "fill_hex_stroop": CLOUD_LEVELS,
@@ -70,6 +70,10 @@ STAGE_LEVELS = {
               "fill_hex_stroop": _FILL_PILOT, "ball_hex": list(BALL_LEVELS), "white_jnd": list(WHITE_LEVELS)},
     "main": {"hex_lookalike": ["px12", "px10", "px08", "px06", "px05"], "fill_hex": _FILL_MAIN,
              "fill_hex_stroop": _FILL_MAIN, "ball_hex": list(BALL_LEVELS), "white_jnd": list(WHITE_LEVELS)},
+    # Follow-up on the main run: Opus beat Sonnet on fill_hex_stroop (12 vs 2 discordant), almost all
+    # at de06 and de03; both were 18/18 at de12 and 0/18 below de03. Fresh scenes at those gaps plus
+    # de04, and the unlabelled fill_hex at de04 as a check that the gap is about the labels.
+    "confirm": {"fill_hex": ["de04"], "fill_hex_stroop": ["de06", "de04", "de03"]},
 }
 LEVELS = STAGE_LEVELS["main"]
 
