@@ -1,7 +1,13 @@
 {
   "models": [
     "haiku55",
+    "hy4",
+    "inkling2m",
+    "kimi",
+    "nemotron",
     "opus55",
+    "qwen35",
+    "qwen4max",
     "sonnet55"
   ],
   "accuracy": {
@@ -37,6 +43,134 @@
         "de05": 20
       }
     },
+    "hy4": {
+      "hex_read": {
+        "px48": 20,
+        "px28": 20,
+        "px16": 20
+      },
+      "hex_one_char": {
+        "px48": 20,
+        "px28": 20,
+        "px16": 20
+      },
+      "white_box": {
+        "de20": 20,
+        "de10": 20,
+        "de05": 20
+      },
+      "stroop": {
+        "de20": 20,
+        "de10": 20,
+        "de05": 20
+      },
+      "ball_red": {
+        "de20": 20,
+        "de10": 19,
+        "de05": 6
+      },
+      "ball_hex": {
+        "de20": 20,
+        "de10": 11,
+        "de05": 10
+      }
+    },
+    "inkling2m": {
+      "hex_read": {
+        "px48": 20,
+        "px28": 20,
+        "px16": 20
+      },
+      "hex_one_char": {
+        "px48": 20,
+        "px28": 20,
+        "px16": 20
+      },
+      "white_box": {
+        "de20": 20,
+        "de10": 20,
+        "de05": 20
+      },
+      "stroop": {
+        "de20": 20,
+        "de10": 20,
+        "de05": 20
+      },
+      "ball_red": {
+        "de20": 20,
+        "de10": 20,
+        "de05": 17
+      },
+      "ball_hex": {
+        "de20": 20,
+        "de10": 19,
+        "de05": 8
+      }
+    },
+    "kimi": {
+      "hex_read": {
+        "px48": 20,
+        "px28": 20,
+        "px16": 20
+      },
+      "hex_one_char": {
+        "px48": 20,
+        "px28": 20,
+        "px16": 20
+      },
+      "white_box": {
+        "de20": 20,
+        "de10": 20,
+        "de05": 20
+      },
+      "stroop": {
+        "de20": 20,
+        "de10": 20,
+        "de05": 20
+      },
+      "ball_red": {
+        "de20": 20,
+        "de10": 20,
+        "de05": 18
+      },
+      "ball_hex": {
+        "de20": 20,
+        "de10": 20,
+        "de05": 15
+      }
+    },
+    "nemotron": {
+      "hex_read": {
+        "px48": 20,
+        "px28": 20,
+        "px16": 20
+      },
+      "hex_one_char": {
+        "px48": 20,
+        "px28": 20,
+        "px16": 19
+      },
+      "white_box": {
+        "de20": 20,
+        "de10": 20,
+        "de05": 20
+      },
+      "stroop": {
+        "de20": 20,
+        "de10": 20,
+        "de05": 20
+      },
+      "ball_red": {
+        "de20": 20,
+        "de10": 20,
+        "de05": 12
+      },
+      "ball_hex": {
+        "de20": 20,
+        "de10": 14,
+        "de05": 7
+      }
+    },
     "opus55": {
       "hex_read": {
         "px48": 20,
@@ -67,6 +201,70 @@
         "de20": 20,
         "de10": 20,
         "de05": 20
+      }
+    },
+    "qwen35": {
+      "hex_read": {
+        "px48": 20,
+        "px28": 20,
+        "px16": 20
+      },
+      "hex_one_char": {
+        "px48": 20,
+        "px28": 20,
+        "px16": 20
+      },
+      "white_box": {
+        "de20": 20,
+        "de10": 20,
+        "de05": 20
+      },
+      "stroop": {
+        "de20": 20,
+        "de10": 20,
+        "de05": 20
+      },
+      "ball_red": {
+        "de20": 20,
+        "de10": 20,
+        "de05": 10
+      },
+      "ball_hex": {
+        "de20": 20,
+        "de10": 17,
+        "de05": 5
+      }
+    },
+    "qwen4max": {
+      "hex_read": {
+        "px48": 20,
+        "px28": 20,
+        "px16": 20
+      },
+      "hex_one_char": {
+        "px48": 20,
+        "px28": 20,
+        "px16": 20
+      },
+      "white_box": {
+        "de20": 20,
+        "de10": 20,
+        "de05": 20
+      },
+      "stroop": {
+        "de20": 20,
+        "de10": 20,
+        "de05": 20
+      },
+      "ball_red": {
+        "de20": 20,
+        "de10": 20,
+        "de05": 20
+      },
+      "ball_hex": {
+        "de20": 20,
+        "de10": 20,
+        "de05": 15
       }
     },
     "sonnet55": {
@@ -140,7 +338,229 @@
         "p_holm": 1.0
       }
     },
+    "hy4": {
+      "de20": {
+        "white_box_correct": 20,
+        "stroop_correct": 20,
+        "gain": 0,
+        "loss": 0,
+        "p": 1.0,
+        "stroop_picked_lure": 0,
+        "white_box_picked_same_box": 0
+      },
+      "de10": {
+        "white_box_correct": 20,
+        "stroop_correct": 20,
+        "gain": 0,
+        "loss": 0,
+        "p": 1.0,
+        "stroop_picked_lure": 0,
+        "white_box_picked_same_box": 0
+      },
+      "de05": {
+        "white_box_correct": 20,
+        "stroop_correct": 20,
+        "gain": 0,
+        "loss": 0,
+        "p": 1.0,
+        "stroop_picked_lure": 0,
+        "white_box_picked_same_box": 0
+      },
+      "all_levels": {
+        "gain": 0,
+        "loss": 0,
+        "p": 1.0,
+        "stroop_picked_lure": 0,
+        "white_box_picked_same_box": 0,
+        "p_holm": 1.0
+      }
+    },
+    "inkling2m": {
+      "de20": {
+        "white_box_correct": 20,
+        "stroop_correct": 20,
+        "gain": 0,
+        "loss": 0,
+        "p": 1.0,
+        "stroop_picked_lure": 0,
+        "white_box_picked_same_box": 0
+      },
+      "de10": {
+        "white_box_correct": 20,
+        "stroop_correct": 20,
+        "gain": 0,
+        "loss": 0,
+        "p": 1.0,
+        "stroop_picked_lure": 0,
+        "white_box_picked_same_box": 0
+      },
+      "de05": {
+        "white_box_correct": 20,
+        "stroop_correct": 20,
+        "gain": 0,
+        "loss": 0,
+        "p": 1.0,
+        "stroop_picked_lure": 0,
+        "white_box_picked_same_box": 0
+      },
+      "all_levels": {
+        "gain": 0,
+        "loss": 0,
+        "p": 1.0,
+        "stroop_picked_lure": 0,
+        "white_box_picked_same_box": 0,
+        "p_holm": 1.0
+      }
+    },
+    "kimi": {
+      "de20": {
+        "white_box_correct": 20,
+        "stroop_correct": 20,
+        "gain": 0,
+        "loss": 0,
+        "p": 1.0,
+        "stroop_picked_lure": 0,
+        "white_box_picked_same_box": 0
+      },
+      "de10": {
+        "white_box_correct": 20,
+        "stroop_correct": 20,
+        "gain": 0,
+        "loss": 0,
+        "p": 1.0,
+        "stroop_picked_lure": 0,
+        "white_box_picked_same_box": 0
+      },
+      "de05": {
+        "white_box_correct": 20,
+        "stroop_correct": 20,
+        "gain": 0,
+        "loss": 0,
+        "p": 1.0,
+        "stroop_picked_lure": 0,
+        "white_box_picked_same_box": 0
+      },
+      "all_levels": {
+        "gain": 0,
+        "loss": 0,
+        "p": 1.0,
+        "stroop_picked_lure": 0,
+        "white_box_picked_same_box": 0,
+        "p_holm": 1.0
+      }
+    },
+    "nemotron": {
+      "de20": {
+        "white_box_correct": 20,
+        "stroop_correct": 20,
+        "gain": 0,
+        "loss": 0,
+        "p": 1.0,
+        "stroop_picked_lure": 0,
+        "white_box_picked_same_box": 0
+      },
+      "de10": {
+        "white_box_correct": 20,
+        "stroop_correct": 20,
+        "gain": 0,
+        "loss": 0,
+        "p": 1.0,
+        "stroop_picked_lure": 0,
+        "white_box_picked_same_box": 0
+      },
+      "de05": {
+        "white_box_correct": 20,
+        "stroop_correct": 20,
+        "gain": 0,
+        "loss": 0,
+        "p": 1.0,
+        "stroop_picked_lure": 0,
+        "white_box_picked_same_box": 0
+      },
+      "all_levels": {
+        "gain": 0,
+        "loss": 0,
+        "p": 1.0,
+        "stroop_picked_lure": 0,
+        "white_box_picked_same_box": 0,
+        "p_holm": 1.0
+      }
+    },
     "opus55": {
+      "de20": {
+        "white_box_correct": 20,
+        "stroop_correct": 20,
+        "gain": 0,
+        "loss": 0,
+        "p": 1.0,
+        "stroop_picked_lure": 0,
+        "white_box_picked_same_box": 0
+      },
+      "de10": {
+        "white_box_correct": 20,
+        "stroop_correct": 20,
+        "gain": 0,
+        "loss": 0,
+        "p": 1.0,
+        "stroop_picked_lure": 0,
+        "white_box_picked_same_box": 0
+      },
+      "de05": {
+        "white_box_correct": 20,
+        "stroop_correct": 20,
+        "gain": 0,
+        "loss": 0,
+        "p": 1.0,
+        "stroop_picked_lure": 0,
+        "white_box_picked_same_box": 0
+      },
+      "all_levels": {
+        "gain": 0,
+        "loss": 0,
+        "p": 1.0,
+        "stroop_picked_lure": 0,
+        "white_box_picked_same_box": 0,
+        "p_holm": 1.0
+      }
+    },
+    "qwen35": {
+      "de20": {
+        "white_box_correct": 20,
+        "stroop_correct": 20,
+        "gain": 0,
+        "loss": 0,
+        "p": 1.0,
+        "stroop_picked_lure": 0,
+        "white_box_picked_same_box": 0
+      },
+      "de10": {
+        "white_box_correct": 20,
+        "stroop_correct": 20,
+        "gain": 0,
+        "loss": 0,
+        "p": 1.0,
+        "stroop_picked_lure": 0,
+        "white_box_picked_same_box": 0
+      },
+      "de05": {
+        "white_box_correct": 20,
+        "stroop_correct": 20,
+        "gain": 0,
+        "loss": 0,
+        "p": 1.0,
+        "stroop_picked_lure": 0,
+        "white_box_picked_same_box": 0
+      },
+      "all_levels": {
+        "gain": 0,
+        "loss": 0,
+        "p": 1.0,
+        "stroop_picked_lure": 0,
+        "white_box_picked_same_box": 0,
+        "p_holm": 1.0
+      }
+    },
+    "qwen4max": {
       "de20": {
         "white_box_correct": 20,
         "stroop_correct": 20,
@@ -230,6 +650,62 @@
         "ball_hex": 20
       }
     },
+    "hy4": {
+      "de20": {
+        "ball_red": 20,
+        "ball_hex": 20
+      },
+      "de10": {
+        "ball_red": 19,
+        "ball_hex": 11
+      },
+      "de05": {
+        "ball_red": 6,
+        "ball_hex": 10
+      }
+    },
+    "inkling2m": {
+      "de20": {
+        "ball_red": 20,
+        "ball_hex": 20
+      },
+      "de10": {
+        "ball_red": 20,
+        "ball_hex": 19
+      },
+      "de05": {
+        "ball_red": 17,
+        "ball_hex": 8
+      }
+    },
+    "kimi": {
+      "de20": {
+        "ball_red": 20,
+        "ball_hex": 20
+      },
+      "de10": {
+        "ball_red": 20,
+        "ball_hex": 20
+      },
+      "de05": {
+        "ball_red": 18,
+        "ball_hex": 15
+      }
+    },
+    "nemotron": {
+      "de20": {
+        "ball_red": 20,
+        "ball_hex": 20
+      },
+      "de10": {
+        "ball_red": 20,
+        "ball_hex": 14
+      },
+      "de05": {
+        "ball_red": 12,
+        "ball_hex": 7
+      }
+    },
     "opus55": {
       "de20": {
         "ball_red": 20,
@@ -242,6 +718,34 @@
       "de05": {
         "ball_red": 20,
         "ball_hex": 20
+      }
+    },
+    "qwen35": {
+      "de20": {
+        "ball_red": 20,
+        "ball_hex": 20
+      },
+      "de10": {
+        "ball_red": 20,
+        "ball_hex": 17
+      },
+      "de05": {
+        "ball_red": 10,
+        "ball_hex": 5
+      }
+    },
+    "qwen4max": {
+      "de20": {
+        "ball_red": 20,
+        "ball_hex": 20
+      },
+      "de10": {
+        "ball_red": 20,
+        "ball_hex": 20
+      },
+      "de05": {
+        "ball_red": 20,
+        "ball_hex": 15
       }
     },
     "sonnet55": {
@@ -266,11 +770,47 @@
       "3": 92,
       "4": 87
     },
+    "hy4": {
+      "1": 90,
+      "2": 89,
+      "3": 91,
+      "4": 90
+    },
+    "inkling2m": {
+      "1": 89,
+      "2": 89,
+      "3": 90,
+      "4": 92
+    },
+    "kimi": {
+      "1": 88,
+      "2": 89,
+      "3": 93,
+      "4": 90
+    },
+    "nemotron": {
+      "1": 94,
+      "2": 85,
+      "3": 85,
+      "4": 96
+    },
     "opus55": {
       "1": 90,
       "2": 90,
       "3": 90,
       "4": 90
+    },
+    "qwen35": {
+      "1": 91,
+      "2": 88,
+      "3": 94,
+      "4": 87
+    },
+    "qwen4max": {
+      "1": 88,
+      "2": 90,
+      "3": 91,
+      "4": 91
     },
     "sonnet55": {
       "1": 90,
@@ -282,6 +822,7 @@
   "problems": [],
   "run_folders": [
     "results/round2_probes_v1",
-    "results/round2_probes_v1b"
+    "results/round2_probes_v1b",
+    "results/round2_probes_v1c"
   ]
 }

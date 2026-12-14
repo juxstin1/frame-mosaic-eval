@@ -1,0 +1,26 @@
+{"model": "qwen4max", "done": 10, "total": 300}
+{"model": "qwen4max", "done": 20, "total": 300}
+{"model": "qwen4max", "done": 30, "total": 300}
+{"model": "qwen4max", "done": 40, "total": 300}
+{"model": "qwen4max", "done": 50, "total": 300}
+{"model": "qwen4max", "done": 60, "total": 300}
+{"model": "qwen4max", "done": 70, "total": 300}
+{"model": "qwen4max", "done": 80, "total": 300}
+{"model": "qwen4max", "done": 90, "total": 300}
+{"model": "qwen4max", "done": 100, "total": 300}
+{"model": "qwen4max", "done": 110, "total": 300}
+{"model": "qwen4max", "done": 120, "total": 300}
+{"model": "qwen4max", "done": 130, "total": 300}
+{"model": "qwen4max", "done": 140, "total": 300}
+{"model": "qwen4max", "done": 150, "total": 300}
+{"model": "qwen4max", "done": 160, "total": 300}
+{"model": "qwen4max", "done": 170, "total": 300}
+{"model": "qwen4max", "done": 180, "total": 300}
+{"model": "qwen4max", "done": 190, "total": 300}
+{"model": "qwen4max", "done": 200, "total": 300}
+{"model": "qwen4max", "done": 210, "total": 300}
+{"model": "qwen4max", "done": 220, "total": 300}
+{"model": "qwen4max", "done": 226, "error": {"type": "HTTPError", "http_status": 500}}
+{"completed": "bd0", "outcomes": {"qwen4max": false}}
+{"completed": "bd1", "outcomes": {}}
+{"failed": ["qwen4max"], "rerun": "python -B -m runner.round2 --models qwen4max --out results/<new folder>; then give analysis.round2_layout both folders, oldest first"}

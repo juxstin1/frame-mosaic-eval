@@ -303,3 +303,76 @@ Sonnet 37 vs 23 discordant, p = 0.09 (not separated); the only per-probe gap is 
 p < 0.0001. Two pilot readings did not hold at 18 scenes: Opus fill_hex de01 (4/4, now 8/18) and
 Haiku hex px10 (1/4, now 12/18). Opus and Sonnet are still above chance at the hardest hex and
 fill_hex steps, so those ladders can go further.
+
+## 7. The six DeepInfra models, 13 December 2026 (evening)
+
+With a new DeepInfra key, Kimi, Qwen4-Max, Qwen3.5, HY4, Nemotron and Inkling2M ran all four
+arms, each into its own rerun folder that the analyses merge with the Claude folders (oldest
+first). The four arms ran at the same time, so each model had up to four calls in flight; that
+probably caused the HTTP 429 that stopped Qwen3.5's layout run. Reruns then went one at a time.
+
+- **Qwen4-Max's layout run failed four times** and is left out of the layout analysis: 90 s
+  timeout at call 65 (`round2_layout_v1b`), HTTP 429 at call 30 (`v1c`), HTTP 500 at call 227
+  (`v1d`), plus the 13 December afternoon attempt refused with HTTP 401. Its probe, replicate and
+  hard runs completed (hard after one timeout, rerun into `round2_hard_v1c`).
+- The layout analysis has no model filter, so the eight-model summary
+  (`results/round2_layout_v1/round2_layout_summary_8models.json`) was made by running it on copies
+  of `round2_layout_v1`, `v1b` and `v1c` without the Qwen4-Max files. The nine-model summary next
+  to it counts Qwen4-Max's missing answers as wrong and lists it under problems; do not read its
+  pooled numbers.
+- Spend for the day, from the saved token counts and prices: Claude $11.30, DeepInfra $6.55,
+  total $17.86 (including failed partial runs and the pilot).
+
+### Layout arm (8 models, 600 calls each, 150 per label x border cell)
+
+**H1 holds.** With frame labels on, borders fixed right-edge items and broke none: pooled over the
+8 models, 43 gained and 0 lost (exact McNemar p = 2e-13); over scenes, 14 better and 0 worse (sign
+test p = 0.0001). Every model except Opus (already 24/24) improved on right-edge items.
+
+| Model | Total of 600 | Labels off: borders off -> on | Labels on: borders off -> on | Right-edge, labels on (of 24) | Labels help once borders are on (Holm p) |
+|---|---|---|---|---|---|
+| Opus 5.5 | 596 | 147 -> 149 | 150 -> 150 | 24 -> 24 | 149 -> 150 (1) |
+| Kimi | 545 | 127 -> 141 | 134 -> 143 | 18 -> 24 | 141 -> 143 (1) |
+| Sonnet 5.5 | 525 | 119 -> 134 | 133 -> 139 | 20 -> 24 | 134 -> 139 (0.91) |
+| Qwen3.5 | 523 | 116 -> 126 | 139 -> 142 | 20 -> 24 | 126 -> 142 (0.004) |
+| HY4 | 498 | 114 -> 128 | 128 -> 128 | 19 -> 23 | 128 -> 128 (1) |
+| Haiku 5.5 | 467 | 90 -> 105 | 128 -> 144 | 17 -> 24 | 105 -> 144 (2e-8) |
+| Nemotron | 417 | 89 -> 88 | 111 -> 129 | 13 -> 24 | 88 -> 129 (2e-9) |
+| Inkling2M | 382 | 69 -> 72 | 117 -> 124 | 16 -> 23 | 72 -> 124 (2e-10) |
+
+Borders overall, Holm across models: significant for Kimi (both label settings) and for Haiku and
+Nemotron with labels on. **H2:** labels still help a lot once borders are on for the weaker models
+(Haiku, Nemotron, Inkling2M, Qwen3.5) and not at all for the top ones.
+
+### Colour probes, arm C (9 models, of 360)
+
+Opus 360, Sonnet 360, Qwen4-Max 355, Kimi 353, Haiku 352, Inkling2M 344, Nemotron 332, Qwen3.5 332,
+HY4 326. The drops are almost all ball_red and ball_hex at de05; no model picked the "#FFFFFF" lure.
+
+### Replicate (9 models, decoded answers that changed vs the selected original object run, of 150)
+
+Opus 1, Kimi 1, Sonnet 4, Qwen3.5 5, Qwen4-Max 6, HY4 17, Haiku 23, Inkling2M 23, Nemotron 25. No
+model's score change is significant (smallest McNemar p = 0.12, Haiku 124 -> 117). Model ids and
+request options matched the original runs for all nine.
+
+### Hard colour probes, arm D (9 models, of 432)
+
+| Model | Total | hex_lookalike (90) | fill_hex (90) | fill_hex_stroop (90) | ball_hex (90) | white_jnd (72) | Stroop lure picked (of 90) |
+|---|---|---|---|---|---|---|---|
+| Opus 5.5 | 295 | 67 | 67 | 44 | 60 | 57 | 39 |
+| Sonnet 5.5 | 281 | 67 | 66 | 34 | 57 | 57 | 56 |
+| Haiku 5.5 | 196 | 36 | 62 | 3 | 41 | 54 | 85 |
+| Kimi | 186 | 42 | 49 | 12 | 42 | 41 | 78 |
+| Qwen4-Max | 168 | 30 | 39 | 8 | 41 | 50 | 81 |
+| Inkling2M | 157 | 23 | 43 | 12 | 38 | 41 | 73 |
+| Qwen3.5 | 132 | 23 | 46 | 1 | 26 | 36 | 89 |
+| Nemotron | 119 | 13 | 42 | 0 | 25 | 39 | 90 |
+| HY4 | 115 | 23 | 32 | 2 | 28 | 30 | 86 |
+
+Adjacent models in this ranking, exact McNemar over all 432 cases with Holm over the 8 pairs: only
+Sonnet vs Haiku is separated (100 vs 15, Holm p = 1e-15). The scores fall into three groups (Opus
+and Sonnet; Haiku, Kimi, Qwen4-Max and Inkling2M; Qwen3.5, Nemotron and HY4), but neighbours within
+and across groups are not separated by this test. Every model except Opus and Sonnet picks the
+lying label on 73-90 of 90 stroop scenes. Weaker models fall back on a favourite box when unsure
+(Kimi answered box 5 on 105 of 432 calls, Nemotron 101, HY4 box 8 on 91; each box is the truth 48
+times).

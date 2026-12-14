@@ -1,0 +1,135 @@
+{
+  "protocol": "round2_layout_object_v1",
+  "record_protocol": "matched768_answer_object_v1",
+  "arm": "layout",
+  "response_format": {
+    "type": "json_schema",
+    "json_schema": {
+      "name": "integer_answer",
+      "strict": true,
+      "schema": {
+        "type": "object",
+        "properties": {
+          "answer": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "answer"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "claude_response_format": {
+    "type": "json_schema",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "answer": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "answer"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "models": {
+    "qwen4max": "Qwen/Qwen4-Max"
+  },
+  "system_prompt": "Respond with a single integer only. Do not explain or show working.",
+  "request_options": {
+    "qwen4max": {
+      "reasoning_effort": "none"
+    }
+  },
+  "smoke_per_model": 0,
+  "sweep_per_model": 600,
+  "seed": 0,
+  "tasks": [
+    "moving_dot",
+    "tile_probe",
+    "count_events"
+  ],
+  "n": [
+    16,
+    25,
+    36,
+    49,
+    64
+  ],
+  "labels": [
+    false,
+    true
+  ],
+  "borders": [
+    false,
+    true
+  ],
+  "seqs": [
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14
+  ],
+  "output_cap": 32,
+  "temperature": 0,
+  "input_size": [
+    768,
+    768
+  ],
+  "case_manifest": "proposals/round2/layout_cases.jsonl",
+  "case_manifest_sha256": "134c00da4632cbb6b593cbe58a355cf1e7c175e665a82ad86aff99965e10fac4",
+  "server": null,
+  "provider_catalog": {
+    "qwen4max": {
+      "id": "Qwen/Qwen4-Max",
+      "object": "model",
+      "created": 0,
+      "owned_by": "deepinfra",
+      "root": "Qwen/Qwen4-Max",
+      "parent": null,
+      "metadata": {
+        "description": "Qwen's next-generation flagship multimodal model, combining text, image and video understanding with deep reasoning for coding, office work and complex agentic tasks.",
+        "context_length": 1000000,
+        "max_tokens": 1000000,
+        "pricing": {
+          "input_tokens": 1.4129999999999998,
+          "output_tokens": 4.24,
+          "cache_read_tokens": 0.07100000009999999
+        },
+        "discount": null,
+        "tags": [
+          "chat",
+          "vlm",
+          "vision",
+          "prompt_cache",
+          "reasoning"
+        ],
+        "default_width": null,
+        "default_height": null,
+        "default_iterations": null
+      }
+    }
+  },
+  "runner_sha256": {
+    "round2": "6e41b716c38363e0a32e820fd1785a918a99ea912804b3c8b662d32c2e9fe30c",
+    "matched_768": "eb68cc63596d8fb93c12ec4a4e7cca560f73bc749df17deb3f011fb2245ad8f7"
+  },
+  "deviations": {},
+  "time_utc": "2026-12-14T01:37:20.897271+00:00",
+  "versions": {
+    "python": "3.12.0",
+    "pillow": "11.0.0",
+    "numpy": "2.3.5"
+  },
+  "config_sha256": "904fa64b00daff14704962ac96a5b5497cbbaa475ece833f12e3b3b742287267"
+}
