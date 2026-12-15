@@ -6,3 +6,5 @@ logs/server/*.log
 logs/server/current.json
 vendor/
 build/
+/Paper Draft/
+/Paper Draft - Before Override Revision/

@@ -1,0 +1,126 @@
+{
+  "checked_date": "2026-12-14",
+  "references": [
+    {
+      "key": "kim2024grid",
+      "type": "misc",
+      "author": "Kim, Wonkyun and Choi, Changin and Lee, Wonseok and Rhee, Wonjong",
+      "year": "2024",
+      "title": "An Image Grid Can Be Worth a Video: Zero-shot Video Question Answering Using a VLM",
+      "url": "https://arxiv.org/abs/2403.18406",
+      "eprint": "2403.18406",
+      "display": "W. Kim, C. Choi, W. Lee, and W. Rhee. An Image Grid Can Be Worth a Video: Zero-shot Video Question Answering Using a VLM. arXiv:2403.18406, 2024."
+    },
+    {
+      "key": "westerhoff2026scam",
+      "type": "misc",
+      "author": "Westerhoff, Justus and Purelku, Erblina and Hackstein, Jakob and Loos, Jonas and Pinetzki, Leo and Rodner, Erik and Hufe, Lorenz",
+      "year": "2026",
+      "title": "SCAM: A Real-World Typographic Robustness Evaluation for Multimodal Foundation Models",
+      "url": "https://arxiv.org/abs/2504.04893v7",
+      "eprint": "2504.04893",
+      "note": "Version 7; originally submitted in 2025",
+      "display": "J. Westerhoff et al. SCAM: A Real-World Typographic Robustness Evaluation for Multimodal Foundation Models. arXiv:2504.04893v7, 2026 (initial version 2025)."
+    },
+    {
+      "key": "teker2026stroop",
+      "type": "misc",
+      "author": "Teker, Nurbüke and Xiao, Rui and Akata, Zeynep and Wu, Shuchen",
+      "year": "2026",
+      "title": "Feature Competition and Its Representational Origins in Vision-Language Models: Evidence from the Stroop Paradigm",
+      "url": "https://arxiv.org/abs/2610.12650",
+      "eprint": "2610.12650",
+      "display": "N. Teker, R. Xiao, Z. Akata, and S. Wu. Feature Competition and Its Representational Origins in Vision–Language Models: Evidence from the Stroop Paradigm. arXiv:2610.12650, 2026."
+    },
+    {
+      "key": "mcnemar1947",
+      "type": "article",
+      "author": "McNemar, Quinn",
+      "year": "1947",
+      "title": "Note on the Sampling Error of the Difference Between Correlated Proportions or Percentages",
+      "journal": "Psychometrika",
+      "volume": "12",
+      "number": "2",
+      "pages": "153--157",
+      "doi": "10.1007/BF02295996",
+      "url": "https://doi.org/10.1007/BF02295996",
+      "display": "Q. McNemar. Note on the Sampling Error of the Difference Between Correlated Proportions or Percentages. Psychometrika 12(2):153–157, 1947."
+    },
+    {
+      "key": "holm1979",
+      "type": "article",
+      "author": "Holm, Sture",
+      "year": "1979",
+      "title": "A Simple Sequentially Rejective Multiple Test Procedure",
+      "journal": "Scandinavian Journal of Statistics",
+      "volume": "6",
+      "number": "2",
+      "pages": "65--70",
+      "url": "https://www.ime.usp.br/~abe/lista/pdf4R8xPVzCnX.pdf",
+      "display": "S. Holm. A Simple Sequentially Rejective Multiple Test Procedure. Scandinavian Journal of Statistics 6(2):65–70, 1979."
+    },
+    {
+      "key": "lakens2017equivalence",
+      "type": "article",
+      "author": "Lakens, Daniël",
+      "year": "2017",
+      "title": "Equivalence Tests: A Practical Primer for t Tests, Correlations, and Meta-Analyses",
+      "journal": "Social Psychological and Personality Science",
+      "volume": "8",
+      "number": "4",
+      "pages": "355--362",
+      "doi": "10.1177/1948550617697177",
+      "url": "https://doi.org/10.1177/1948550617697177",
+      "display": "D. Lakens. Equivalence Tests: A Practical Primer for t Tests, Correlations, and Meta-Analyses. Social Psychological and Personality Science 8(4):355–362, 2017."
+    },
+    {
+      "key": "sharma2005ciede2000",
+      "type": "article",
+      "author": "Sharma, Gaurav and Wu, Wencheng and Dalal, Edul N.",
+      "year": "2005",
+      "title": "The CIEDE2000 Color-Difference Formula: Implementation Notes, Supplementary Test Data, and Mathematical Observations",
+      "journal": "Color Research and Application",
+      "volume": "30",
+      "number": "1",
+      "pages": "21--30",
+      "doi": "10.1002/col.20070",
+      "url": "https://doi.org/10.1002/col.20070",
+      "display": "G. Sharma, W. Wu, and E. N. Dalal. The CIEDE2000 Color-Difference Formula: Implementation Notes, Supplementary Test Data, and Mathematical Observations. Color Research and Application 30(1):21–30, 2005."
+    },
+    {
+      "key": "wilson1927",
+      "type": "article",
+      "author": "Wilson, Edwin B.",
+      "year": "1927",
+      "title": "Probable Inference, the Law of Succession, and Statistical Inference",
+      "journal": "Journal of the American Statistical Association",
+      "volume": "22",
+      "number": "158",
+      "pages": "209--212",
+      "doi": "10.2307/2276774",
+      "url": "https://www.jstor.org/stable/2276774",
+      "display": "E. B. Wilson. Probable Inference, the Law of Succession, and Statistical Inference. Journal of the American Statistical Association 22(158):209–212, 1927."
+    },
+    {
+      "key": "goh2021multimodal",
+      "type": "article",
+      "year": "2021",
+      "author": "Goh, Gabriel and Cammarata, Nick and Voss, Chelsea and Carter, Shan and Petrov, Michael and Schubert, Ludwig and Radford, Alec and Olah, Chris",
+      "title": "Multimodal Neurons in Artificial Neural Networks",
+      "journal": "Distill",
+      "doi": "10.23915/distill.00030",
+      "url": "https://distill.pub/2021/multimodal-neurons/",
+      "display": "G. Goh et al. Multimodal Neurons in Artificial Neural Networks. Distill, 2021. doi:10.23915/distill.00030."
+    },
+    {
+      "key": "anthropic2026sonnet",
+      "type": "misc",
+      "year": "2026",
+      "author": "{Anthropic}",
+      "title": "Claude Sonnet 5.5: Overview",
+      "url": "https://platform.claude.com/docs/en/models/sonnet-5-5/overview",
+      "note": "Documentation accessed 14 December 2026",
+      "display": "Anthropic. Claude Sonnet 5.5: Overview. Platform documentation, accessed 14 December 2026."
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "documents": {
+    "manuscript": {
+      "pages": 8,
+      "expected_pages": 8,
+      "page_text_characters": [
+        3163,
+        3080,
+        3974,
+        2232,
+        2119,
+        1952,
+        1773,
+        4188
+      ],
+      "blank_pages": 0,
+      "page_errors": [],
+      "desktop_and_mobile_overflow": false
+    },
+    "supplement": {
+      "pages": 6,
+      "expected_pages": 6,
+      "page_text_characters": [
+        2272,
+        2342,
+        1527,
+        2392,
+        1219,
+        3733
+      ],
+      "blank_pages": 0,
+      "page_errors": [],
+      "desktop_and_mobile_overflow": false
+    }
+  },
+  "source_hashes_unchanged": true,
+  "claims": 86,
+  "references": 10
+}
