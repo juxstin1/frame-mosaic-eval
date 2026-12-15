@@ -56,6 +56,38 @@ half-patch margin so every tile edge falls mid-patch; one mosaic or separate ima
 Our contribution: the same kind of capacity curve for *time* in an image, with per-position heatmaps.
 Comparing one mosaic with separate images is future work.
 
+## Paper evidence review (14 December 2026)
+
+The [findings page](docs/paper/index.html), [detailed evidence](docs/paper/evidence.html), and
+[methods and claim boundaries](docs/paper/methods.html) reconcile 20,544 selected responses
+across answer-format comparisons, layout interventions, repeats, colour probes, and the
+fresh misleading-label follow-up. They include nine downloadable SVG/PNG/PDF figure sets,
+CSV tables, source hashes, an interactive task-by-grid-size table, and a draft abstract.
+
+The [eight-page manuscript](docs/paper/manuscript/manuscript.html) and
+[six-page supplement](docs/paper/manuscript/supplement.html) are also available as PDFs and
+editable Markdown, with verified references and numerical provenance. Rebuild them with
+`python -B -m analysis.paper_manuscript` after generating the evidence pages.
+
+The revised paper leads with correct-to-lure transitions on the same colour scenes:
+41/70 previously correct answers for Sonnet, 47/47 for Kimi, and 1/72 for Opus at gap 4.
+The [focused control plan](docs/paper/manuscript/CONTROL_PLAN.md) specifies proposed follow-up
+experiments; those additional calls have not been run. `docs/paper/` is the tracked source
+of the paper artifacts. Local `Paper Draft` reading copies are ignored by Git.
+
+To install the tested paper-build dependencies and browser:
+
+```sh
+python -m pip install -r requirements-paper.txt
+python -m playwright install chromium
+```
+
+This requirements file pins Pillow 11.0.0 for historical PNG-byte checks. Use a separate
+environment if another project needs a newer Pillow version.
+
+Regenerate offline with `python -B -m analysis.paper_site`. No benchmark calls are made.
+See [reproduction notes](docs/paper/README.md) for the historical Pillow-version distinction.
+
 ## Matched-768 answer-format comparison
 
 See the [indexed results and token audit](analysis/matched768_results.md),

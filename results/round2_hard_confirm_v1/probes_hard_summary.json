@@ -1,11 +1,56 @@
 {
   "models": [
+    "hy4",
+    "inkling2m",
+    "kimi",
+    "nemotron",
     "opus55",
+    "qwen35",
     "sonnet55"
   ],
   "chance": 0.1111111111111111,
   "scenes_per_level": 72,
   "accuracy": {
+    "hy4": {
+      "fill_hex": {
+        "de04": 34
+      },
+      "fill_hex_stroop": {
+        "de06": 0,
+        "de04": 0,
+        "de03": 0
+      }
+    },
+    "inkling2m": {
+      "fill_hex": {
+        "de04": 39
+      },
+      "fill_hex_stroop": {
+        "de06": 8,
+        "de04": 5,
+        "de03": 6
+      }
+    },
+    "kimi": {
+      "fill_hex": {
+        "de04": 47
+      },
+      "fill_hex_stroop": {
+        "de06": 2,
+        "de04": 0,
+        "de03": 0
+      }
+    },
+    "nemotron": {
+      "fill_hex": {
+        "de04": 26
+      },
+      "fill_hex_stroop": {
+        "de06": 0,
+        "de04": 1,
+        "de03": 0
+      }
+    },
     "opus55": {
       "fill_hex": {
         "de04": 72
@@ -14,6 +59,16 @@
         "de06": 68,
         "de04": 62,
         "de03": 46
+      }
+    },
+    "qwen35": {
+      "fill_hex": {
+        "de04": 33
+      },
+      "fill_hex_stroop": {
+        "de06": 0,
+        "de04": 0,
+        "de03": 0
       }
     },
     "sonnet55": {
@@ -28,6 +83,94 @@
     }
   },
   "above_chance": {
+    "hy4": {
+      "fill_hex": {
+        "de04": {
+          "p": 1.8752370094020726e-14,
+          "above": true
+        }
+      },
+      "fill_hex_stroop": {
+        "de06": {
+          "p": 0.999999999999996,
+          "above": false
+        },
+        "de04": {
+          "p": 0.999999999999996,
+          "above": false
+        },
+        "de03": {
+          "p": 0.999999999999996,
+          "above": false
+        }
+      }
+    },
+    "inkling2m": {
+      "fill_hex": {
+        "de04": {
+          "p": 4.810587274298757e-19,
+          "above": true
+        }
+      },
+      "fill_hex_stroop": {
+        "de06": {
+          "p": 0.5553236983947979,
+          "above": false
+        },
+        "de04": {
+          "p": 0.9133497470545584,
+          "above": false
+        },
+        "de03": {
+          "p": 0.8247496716727285,
+          "above": false
+        }
+      }
+    },
+    "kimi": {
+      "fill_hex": {
+        "de04": {
+          "p": 1.2150225797815407e-27,
+          "above": true
+        }
+      },
+      "fill_hex_stroop": {
+        "de06": {
+          "p": 0.9979249986491002,
+          "above": false
+        },
+        "de04": {
+          "p": 0.999999999999996,
+          "above": false
+        },
+        "de03": {
+          "p": 0.999999999999996,
+          "above": false
+        }
+      }
+    },
+    "nemotron": {
+      "fill_hex": {
+        "de04": {
+          "p": 2.3976424200619474e-08,
+          "above": true
+        }
+      },
+      "fill_hex_stroop": {
+        "de06": {
+          "p": 0.999999999999996,
+          "above": false
+        },
+        "de04": {
+          "p": 0.9997924998649065,
+          "above": false
+        },
+        "de03": {
+          "p": 0.999999999999996,
+          "above": false
+        }
+      }
+    },
     "opus55": {
       "fill_hex": {
         "de04": {
@@ -47,6 +190,28 @@
         "de03": {
           "p": 1.7646860533733765e-26,
           "above": true
+        }
+      }
+    },
+    "qwen35": {
+      "fill_hex": {
+        "de04": {
+          "p": 1.3193347520155046e-13,
+          "above": true
+        }
+      },
+      "fill_hex_stroop": {
+        "de06": {
+          "p": 0.999999999999996,
+          "above": false
+        },
+        "de04": {
+          "p": 0.999999999999996,
+          "above": false
+        },
+        "de03": {
+          "p": 0.999999999999996,
+          "above": false
         }
       }
     },
@@ -74,9 +239,29 @@
     }
   },
   "threshold": {
+    "hy4": {
+      "fill_hex": "de04",
+      "fill_hex_stroop": null
+    },
+    "inkling2m": {
+      "fill_hex": "de04",
+      "fill_hex_stroop": null
+    },
+    "kimi": {
+      "fill_hex": "de04",
+      "fill_hex_stroop": null
+    },
+    "nemotron": {
+      "fill_hex": "de04",
+      "fill_hex_stroop": null
+    },
     "opus55": {
       "fill_hex": "de04",
       "fill_hex_stroop": "de03"
+    },
+    "qwen35": {
+      "fill_hex": "de04",
+      "fill_hex_stroop": null
     },
     "sonnet55": {
       "fill_hex": "de04",
@@ -84,11 +269,46 @@
     }
   },
   "stroop": {
+    "hy4": {
+      "de04": {
+        "fill_hex_correct": 34,
+        "stroop_correct": 0,
+        "stroop_picked_lure": 72
+      }
+    },
+    "inkling2m": {
+      "de04": {
+        "fill_hex_correct": 39,
+        "stroop_correct": 5,
+        "stroop_picked_lure": 62
+      }
+    },
+    "kimi": {
+      "de04": {
+        "fill_hex_correct": 47,
+        "stroop_correct": 0,
+        "stroop_picked_lure": 72
+      }
+    },
+    "nemotron": {
+      "de04": {
+        "fill_hex_correct": 26,
+        "stroop_correct": 1,
+        "stroop_picked_lure": 71
+      }
+    },
     "opus55": {
       "de04": {
         "fill_hex_correct": 72,
         "stroop_correct": 62,
         "stroop_picked_lure": 1
+      }
+    },
+    "qwen35": {
+      "de04": {
+        "fill_hex_correct": 33,
+        "stroop_correct": 0,
+        "stroop_picked_lure": 71
       }
     },
     "sonnet55": {
@@ -100,6 +320,50 @@
     }
   },
   "answer_positions": {
+    "hy4": {
+      "1": 27,
+      "2": 31,
+      "3": 36,
+      "4": 40,
+      "5": 35,
+      "6": 35,
+      "7": 29,
+      "8": 34,
+      "9": 21
+    },
+    "inkling2m": {
+      "1": 22,
+      "2": 28,
+      "3": 27,
+      "4": 35,
+      "5": 44,
+      "6": 45,
+      "7": 18,
+      "8": 42,
+      "9": 27
+    },
+    "kimi": {
+      "1": 20,
+      "2": 31,
+      "3": 35,
+      "4": 35,
+      "5": 33,
+      "6": 37,
+      "7": 29,
+      "8": 35,
+      "9": 33
+    },
+    "nemotron": {
+      "1": 23,
+      "2": 29,
+      "3": 33,
+      "4": 45,
+      "5": 35,
+      "6": 34,
+      "7": 27,
+      "8": 37,
+      "9": 25
+    },
     "opus55": {
       "1": 27,
       "2": 29,
@@ -111,6 +375,17 @@
       "8": 31,
       "9": 31,
       "None": 12
+    },
+    "qwen35": {
+      "1": 25,
+      "2": 35,
+      "3": 29,
+      "4": 49,
+      "5": 38,
+      "6": 41,
+      "7": 24,
+      "8": 27,
+      "9": 20
     },
     "sonnet55": {
       "1": 22,
@@ -125,6 +400,272 @@
     }
   },
   "paired": {
+    "hy4|inkling2m": {
+      "fill_hex": {
+        "pairs": 72,
+        "a_only": 14,
+        "b_only": 19,
+        "p": 0.48685024166479707
+      },
+      "fill_hex_stroop": {
+        "pairs": 216,
+        "a_only": 0,
+        "b_only": 19,
+        "p": 3.814697265625e-06
+      }
+    },
+    "hy4|kimi": {
+      "fill_hex": {
+        "pairs": 72,
+        "a_only": 11,
+        "b_only": 24,
+        "p": 0.04095959151163697
+      },
+      "fill_hex_stroop": {
+        "pairs": 216,
+        "a_only": 0,
+        "b_only": 2,
+        "p": 0.5
+      }
+    },
+    "hy4|nemotron": {
+      "fill_hex": {
+        "pairs": 72,
+        "a_only": 21,
+        "b_only": 13,
+        "p": 0.22948101302608848
+      },
+      "fill_hex_stroop": {
+        "pairs": 216,
+        "a_only": 0,
+        "b_only": 1,
+        "p": 1.0
+      }
+    },
+    "hy4|opus55": {
+      "fill_hex": {
+        "pairs": 72,
+        "a_only": 0,
+        "b_only": 38,
+        "p": 7.275957614183426e-12
+      },
+      "fill_hex_stroop": {
+        "pairs": 216,
+        "a_only": 0,
+        "b_only": 176,
+        "p": 2.088097429759528e-53
+      }
+    },
+    "hy4|qwen35": {
+      "fill_hex": {
+        "pairs": 72,
+        "a_only": 16,
+        "b_only": 15,
+        "p": 1.0
+      },
+      "fill_hex_stroop": {
+        "pairs": 216,
+        "a_only": 0,
+        "b_only": 0,
+        "p": 1.0
+      }
+    },
+    "hy4|sonnet55": {
+      "fill_hex": {
+        "pairs": 72,
+        "a_only": 2,
+        "b_only": 38,
+        "p": 1.4933903003111482e-09
+      },
+      "fill_hex_stroop": {
+        "pairs": 216,
+        "a_only": 0,
+        "b_only": 93,
+        "p": 2.0194839173657902e-28
+      }
+    },
+    "inkling2m|kimi": {
+      "fill_hex": {
+        "pairs": 72,
+        "a_only": 8,
+        "b_only": 16,
+        "p": 0.15158963203430176
+      },
+      "fill_hex_stroop": {
+        "pairs": 216,
+        "a_only": 18,
+        "b_only": 1,
+        "p": 7.62939453125e-05
+      }
+    },
+    "inkling2m|nemotron": {
+      "fill_hex": {
+        "pairs": 72,
+        "a_only": 23,
+        "b_only": 10,
+        "p": 0.03508203336969018
+      },
+      "fill_hex_stroop": {
+        "pairs": 216,
+        "a_only": 19,
+        "b_only": 1,
+        "p": 4.00543212890625e-05
+      }
+    },
+    "inkling2m|opus55": {
+      "fill_hex": {
+        "pairs": 72,
+        "a_only": 0,
+        "b_only": 33,
+        "p": 2.3283064365386963e-10
+      },
+      "fill_hex_stroop": {
+        "pairs": 216,
+        "a_only": 2,
+        "b_only": 159,
+        "p": 8.923698521349738e-45
+      }
+    },
+    "inkling2m|qwen35": {
+      "fill_hex": {
+        "pairs": 72,
+        "a_only": 16,
+        "b_only": 10,
+        "p": 0.32693958282470703
+      },
+      "fill_hex_stroop": {
+        "pairs": 216,
+        "a_only": 19,
+        "b_only": 0,
+        "p": 3.814697265625e-06
+      }
+    },
+    "inkling2m|sonnet55": {
+      "fill_hex": {
+        "pairs": 72,
+        "a_only": 1,
+        "b_only": 32,
+        "p": 7.916241884231567e-09
+      },
+      "fill_hex_stroop": {
+        "pairs": 216,
+        "a_only": 9,
+        "b_only": 83,
+        "p": 3.923298087974169e-16
+      }
+    },
+    "kimi|nemotron": {
+      "fill_hex": {
+        "pairs": 72,
+        "a_only": 31,
+        "b_only": 10,
+        "p": 0.0014504910141113214
+      },
+      "fill_hex_stroop": {
+        "pairs": 216,
+        "a_only": 2,
+        "b_only": 1,
+        "p": 1.0
+      }
+    },
+    "kimi|opus55": {
+      "fill_hex": {
+        "pairs": 72,
+        "a_only": 0,
+        "b_only": 25,
+        "p": 5.960464477539063e-08
+      },
+      "fill_hex_stroop": {
+        "pairs": 216,
+        "a_only": 0,
+        "b_only": 174,
+        "p": 8.352389719038111e-53
+      }
+    },
+    "kimi|qwen35": {
+      "fill_hex": {
+        "pairs": 72,
+        "a_only": 24,
+        "b_only": 10,
+        "p": 0.024306510109454393
+      },
+      "fill_hex_stroop": {
+        "pairs": 216,
+        "a_only": 2,
+        "b_only": 0,
+        "p": 0.5
+      }
+    },
+    "kimi|sonnet55": {
+      "fill_hex": {
+        "pairs": 72,
+        "a_only": 0,
+        "b_only": 23,
+        "p": 2.384185791015625e-07
+      },
+      "fill_hex_stroop": {
+        "pairs": 216,
+        "a_only": 1,
+        "b_only": 92,
+        "p": 1.8983148823238428e-26
+      }
+    },
+    "nemotron|opus55": {
+      "fill_hex": {
+        "pairs": 72,
+        "a_only": 0,
+        "b_only": 46,
+        "p": 2.842170943040401e-14
+      },
+      "fill_hex_stroop": {
+        "pairs": 216,
+        "a_only": 0,
+        "b_only": 175,
+        "p": 4.176194859519056e-53
+      }
+    },
+    "nemotron|qwen35": {
+      "fill_hex": {
+        "pairs": 72,
+        "a_only": 11,
+        "b_only": 18,
+        "p": 0.26493089646101
+      },
+      "fill_hex_stroop": {
+        "pairs": 216,
+        "a_only": 1,
+        "b_only": 0,
+        "p": 1.0
+      }
+    },
+    "nemotron|sonnet55": {
+      "fill_hex": {
+        "pairs": 72,
+        "a_only": 0,
+        "b_only": 44,
+        "p": 1.1368683772161603e-13
+      },
+      "fill_hex_stroop": {
+        "pairs": 216,
+        "a_only": 1,
+        "b_only": 93,
+        "p": 9.592548607487504e-27
+      }
+    },
+    "opus55|qwen35": {
+      "fill_hex": {
+        "pairs": 72,
+        "a_only": 39,
+        "b_only": 0,
+        "p": 3.637978807091713e-12
+      },
+      "fill_hex_stroop": {
+        "pairs": 216,
+        "a_only": 176,
+        "b_only": 0,
+        "p": 2.088097429759528e-53
+      }
+    },
     "opus55|sonnet55": {
       "fill_hex": {
         "pairs": 72,
@@ -138,11 +679,30 @@
         "b_only": 6,
         "p": 4.697192490523779e-20
       }
+    },
+    "qwen35|sonnet55": {
+      "fill_hex": {
+        "pairs": 72,
+        "a_only": 2,
+        "b_only": 39,
+        "p": 7.839844329282641e-10
+      },
+      "fill_hex_stroop": {
+        "pairs": 216,
+        "a_only": 0,
+        "b_only": 93,
+        "p": 2.0194839173657902e-28
+      }
     }
   },
   "problems": [],
   "stage": "confirm",
   "run_folders": [
-    "results/round2_hard_confirm_v1"
+    "results/round2_hard_confirm_v1",
+    "results/round2_hard_confirm_v1b",
+    "results/round2_hard_confirm_v1c"
+  ],
+  "excluded": [
+    "qwen4max"
   ]
 }

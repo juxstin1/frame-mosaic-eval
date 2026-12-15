@@ -3,3 +3,5 @@ Pillow>=10.1
 pytest>=8
 matplotlib>=3.8
 anthropic>=0.107
+Markdown>=3.10,<4
+pypdf>=6.12,<7

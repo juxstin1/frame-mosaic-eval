@@ -287,3 +287,8 @@ def test_confirm_manifest_and_paired_analysis(tmp_path):
     assert pair["fill_hex_stroop"]["a_only"] == 216 and pair["fill_hex_stroop"]["b_only"] == 0
     assert pair["fill_hex"]["a_only"] == pair["fill_hex"]["b_only"] == 0
     assert out["stroop"]["bbb"]["de04"]["stroop_picked_lure"] == 72 and "de06" not in out["stroop"]["bbb"]
+    ah.main([str(tmp_path), "--exclude", "bbb"])
+    out = json.loads((tmp_path / "probes_hard_summary.json").read_text())
+    assert out["models"] == ["aaa"] and out["excluded"] == ["bbb"] and out["paired"] == {}
+    with pytest.raises(SystemExit):
+        ah.main([str(tmp_path), "--exclude", "zzz"])

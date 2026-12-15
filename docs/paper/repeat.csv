@@ -1,0 +1,10 @@
+model,original_of_150,repeat_of_150,changed_answers,gained,lost
+opus55,147,148,1,1,0
+sonnet55,135,137,4,3,1
+haiku55,124,117,23,4,11
+kimi,137,136,1,0,1
+qwen4max,138,140,6,4,2
+qwen35,130,130,5,1,1
+hy4,119,125,17,9,3
+nemotron,103,103,25,7,7
+inkling2m,108,105,23,3,6

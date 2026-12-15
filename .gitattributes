@@ -5,3 +5,13 @@ logs/server/gemma_object_20261124-223126.json -text
 logs/server/gemma_object_20261124-223126.log.err -text
 results/round2_*/** -text
 logs/round2_*/** -text
+
+# Canonical text inputs and paper files must hash identically after checkout.
+analysis/run_index.json text eol=lf
+proposals/round2/*_cases.jsonl text eol=lf
+docs/paper/**/*.md text eol=lf
+docs/paper/**/*.html text eol=lf
+docs/paper/**/*.json text eol=lf
+docs/paper/**/*.bib text eol=lf
+docs/paper/**/*.csv text eol=lf
+docs/paper/**/*.svg text eol=lf

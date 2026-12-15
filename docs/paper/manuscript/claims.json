@@ -1,0 +1,623 @@
+{
+  "schema_version": 1,
+  "analysis_date": "2026-12-14",
+  "evidence_file": "docs/paper/data.json",
+  "evidence_sha256": "3b59b1acc7f3e5b005c942a524ff529f802bbaffe1df309cbe16cec83fb7a017",
+  "raw_source_count": 225,
+  "claims": {
+    "total_responses": {
+      "value": 20544,
+      "display": "20,544",
+      "evidence_paths": [
+        "/selected_responses"
+      ]
+    },
+    "edge_gain": {
+      "value": 43,
+      "display": "43",
+      "evidence_paths": [
+        "/layout/h1_pooled/gain"
+      ]
+    },
+    "edge_loss": {
+      "value": 0,
+      "display": "0",
+      "evidence_paths": [
+        "/layout/h1_pooled/loss"
+      ]
+    },
+    "edge_better": {
+      "value": 14,
+      "display": "14",
+      "evidence_paths": [
+        "/layout/h1_pooled/scene_sign_test/better_with_borders"
+      ]
+    },
+    "edge_scene_p": {
+      "value": 0.0001220703125,
+      "display": "1.22e-04",
+      "evidence_paths": [
+        "/layout/h1_pooled/scene_sign_test/p"
+      ]
+    },
+    "edge_difference_pp": {
+      "value": 0.22395833333333334,
+      "display": "22.4",
+      "evidence_paths": [
+        "/layout/scene_bootstrap/estimate"
+      ]
+    },
+    "edge_ci_pp": {
+      "value": [
+        0.11979166666666667,
+        0.3385416666666667
+      ],
+      "display": "12.0–33.9",
+      "evidence_paths": [
+        "/layout/scene_bootstrap/ci95"
+      ]
+    },
+    "opus_confirm": {
+      "value": 176,
+      "display": "176",
+      "evidence_paths": [
+        "/confirm/model_details/opus55/correct"
+      ]
+    },
+    "opus_plain": {
+      "value": 72,
+      "display": "72",
+      "evidence_paths": [
+        "/confirm/model_details/opus55/gap4/a"
+      ]
+    },
+    "opus_labelled": {
+      "value": 62,
+      "display": "62",
+      "evidence_paths": [
+        "/confirm/model_details/opus55/gap4/b"
+      ]
+    },
+    "opus_losses": {
+      "value": 10,
+      "display": "10",
+      "evidence_paths": [
+        "/confirm/model_details/opus55/gap4/loss"
+      ]
+    },
+    "opus_lure_losses": {
+      "value": 1,
+      "display": "1",
+      "evidence_paths": [
+        "/confirm/model_details/opus55/correct_to_lure_gap4"
+      ]
+    },
+    "opus_layout": {
+      "value": 596,
+      "display": "596",
+      "evidence_paths": [
+        "/layout/cells/opus55"
+      ]
+    },
+    "opus_override_percent": {
+      "value": 0.013888888888888888,
+      "display": "1.4",
+      "evidence_paths": [
+        "/confirm/label_transitions/opus55/de04/override_rate"
+      ]
+    },
+    "sonnet_confirm": {
+      "value": 93,
+      "display": "93",
+      "evidence_paths": [
+        "/confirm/model_details/sonnet55/correct"
+      ]
+    },
+    "sonnet_plain": {
+      "value": 70,
+      "display": "70",
+      "evidence_paths": [
+        "/confirm/model_details/sonnet55/gap4/a"
+      ]
+    },
+    "sonnet_labelled": {
+      "value": 27,
+      "display": "27",
+      "evidence_paths": [
+        "/confirm/model_details/sonnet55/gap4/b"
+      ]
+    },
+    "sonnet_losses": {
+      "value": 43,
+      "display": "43",
+      "evidence_paths": [
+        "/confirm/model_details/sonnet55/gap4/loss"
+      ]
+    },
+    "sonnet_lure_losses": {
+      "value": 41,
+      "display": "41",
+      "evidence_paths": [
+        "/confirm/model_details/sonnet55/correct_to_lure_gap4"
+      ]
+    },
+    "sonnet_layout": {
+      "value": 525,
+      "display": "525",
+      "evidence_paths": [
+        "/layout/cells/sonnet55"
+      ]
+    },
+    "sonnet_override_percent": {
+      "value": 0.5857142857142857,
+      "display": "58.6",
+      "evidence_paths": [
+        "/confirm/label_transitions/sonnet55/de04/override_rate"
+      ]
+    },
+    "kimi_confirm": {
+      "value": 2,
+      "display": "2",
+      "evidence_paths": [
+        "/confirm/model_details/kimi/correct"
+      ]
+    },
+    "kimi_plain": {
+      "value": 47,
+      "display": "47",
+      "evidence_paths": [
+        "/confirm/model_details/kimi/gap4/a"
+      ]
+    },
+    "kimi_labelled": {
+      "value": 0,
+      "display": "0",
+      "evidence_paths": [
+        "/confirm/model_details/kimi/gap4/b"
+      ]
+    },
+    "kimi_losses": {
+      "value": 47,
+      "display": "47",
+      "evidence_paths": [
+        "/confirm/model_details/kimi/gap4/loss"
+      ]
+    },
+    "kimi_lure_losses": {
+      "value": 47,
+      "display": "47",
+      "evidence_paths": [
+        "/confirm/model_details/kimi/correct_to_lure_gap4"
+      ]
+    },
+    "kimi_layout": {
+      "value": 545,
+      "display": "545",
+      "evidence_paths": [
+        "/layout/cells/kimi"
+      ]
+    },
+    "kimi_override_percent": {
+      "value": 1.0,
+      "display": "100.0",
+      "evidence_paths": [
+        "/confirm/label_transitions/kimi/de04/override_rate"
+      ]
+    },
+    "confirm_gain": {
+      "value": 89,
+      "display": "89",
+      "evidence_paths": [
+        "/confirm/opus_minus_sonnet/gain"
+      ]
+    },
+    "confirm_loss": {
+      "value": 6,
+      "display": "6",
+      "evidence_paths": [
+        "/confirm/opus_minus_sonnet/loss"
+      ]
+    },
+    "confirm_p": {
+      "value": 4.697192490523779e-20,
+      "display": "4.70e-20",
+      "evidence_paths": [
+        "/confirm/opus_minus_sonnet/p"
+      ]
+    },
+    "confirm_difference_pp": {
+      "value": 0.3842592592592592,
+      "display": "38.4",
+      "evidence_paths": [
+        "/confirm/opus_minus_sonnet/delta"
+      ]
+    },
+    "confirm_ci_pp": {
+      "value": [
+        0.324074074074074,
+        0.4444444444444444
+      ],
+      "display": "32.4–44.4",
+      "evidence_paths": [
+        "/confirm/opus_minus_sonnet/ci95"
+      ]
+    },
+    "interaction_pp": {
+      "value": 0.4583333333333333,
+      "display": "45.8",
+      "evidence_paths": [
+        "/confirm/opus_minus_sonnet/gap4_interaction/estimate"
+      ]
+    },
+    "sequence_sign_positive": {
+      "value": 58,
+      "display": "58",
+      "evidence_paths": [
+        "/confirm/opus_minus_sonnet/sequence_sign_test/positive"
+      ]
+    },
+    "sequence_sign_negative": {
+      "value": 3,
+      "display": "3",
+      "evidence_paths": [
+        "/confirm/opus_minus_sonnet/sequence_sign_test/negative"
+      ]
+    },
+    "sequence_sign_ties": {
+      "value": 11,
+      "display": "11",
+      "evidence_paths": [
+        "/confirm/opus_minus_sonnet/sequence_sign_test/ties"
+      ]
+    },
+    "sequence_sign_p": {
+      "value": 3.2857397358476703e-14,
+      "display": "3.29e-14",
+      "evidence_paths": [
+        "/confirm/opus_minus_sonnet/sequence_sign_test/p"
+      ]
+    },
+    "interaction_ci_pp": {
+      "value": [
+        0.3333333333333333,
+        0.5694444444444444
+      ],
+      "display": "33.3–56.9",
+      "evidence_paths": [
+        "/confirm/opus_minus_sonnet/gap4_interaction/ci95"
+      ]
+    },
+    "kimi_integer": {
+      "value": 0,
+      "display": "0",
+      "evidence_paths": [
+        "/formats/kimi/a"
+      ]
+    },
+    "kimi_object": {
+      "value": 137,
+      "display": "137",
+      "evidence_paths": [
+        "/formats/kimi/b"
+      ]
+    },
+    "kimi_rescued": {
+      "value": 137,
+      "display": "137",
+      "evidence_paths": [
+        "/formats/kimi/rescued_invalid"
+      ]
+    },
+    "kimi_lost_invalid": {
+      "value": 0,
+      "display": "0",
+      "evidence_paths": [
+        "/formats/kimi/lost_invalid"
+      ]
+    },
+    "haiku_integer": {
+      "value": 3,
+      "display": "3",
+      "evidence_paths": [
+        "/formats/haiku55/a"
+      ]
+    },
+    "haiku_object": {
+      "value": 124,
+      "display": "124",
+      "evidence_paths": [
+        "/formats/haiku55/b"
+      ]
+    },
+    "haiku_rescued": {
+      "value": 121,
+      "display": "121",
+      "evidence_paths": [
+        "/formats/haiku55/rescued_invalid"
+      ]
+    },
+    "haiku_lost_invalid": {
+      "value": 0,
+      "display": "0",
+      "evidence_paths": [
+        "/formats/haiku55/lost_invalid"
+      ]
+    },
+    "sonnet_integer": {
+      "value": 0,
+      "display": "0",
+      "evidence_paths": [
+        "/formats/sonnet55/a"
+      ]
+    },
+    "sonnet_object": {
+      "value": 135,
+      "display": "135",
+      "evidence_paths": [
+        "/formats/sonnet55/b"
+      ]
+    },
+    "sonnet_rescued": {
+      "value": 134,
+      "display": "134",
+      "evidence_paths": [
+        "/formats/sonnet55/rescued_invalid"
+      ]
+    },
+    "sonnet_lost_invalid": {
+      "value": 0,
+      "display": "0",
+      "evidence_paths": [
+        "/formats/sonnet55/lost_invalid"
+      ]
+    },
+    "mistral_integer": {
+      "value": 88,
+      "display": "88",
+      "evidence_paths": [
+        "/formats/mistral/a"
+      ]
+    },
+    "mistral_object": {
+      "value": 21,
+      "display": "21",
+      "evidence_paths": [
+        "/formats/mistral/b"
+      ]
+    },
+    "mistral_rescued": {
+      "value": 0,
+      "display": "0",
+      "evidence_paths": [
+        "/formats/mistral/rescued_invalid"
+      ]
+    },
+    "mistral_lost_invalid": {
+      "value": 68,
+      "display": "68",
+      "evidence_paths": [
+        "/formats/mistral/lost_invalid"
+      ]
+    },
+    "mimo_change": {
+      "value": -10,
+      "display": "-10",
+      "evidence_paths": [
+        "/formats/mimo26pro"
+      ]
+    },
+    "full_border_gain": {
+      "value": 99,
+      "display": "99",
+      "evidence_paths": [
+        "/layout/full_labels_on/gain"
+      ]
+    },
+    "full_border_loss": {
+      "value": 40,
+      "display": "40",
+      "evidence_paths": [
+        "/layout/full_labels_on/loss"
+      ]
+    },
+    "full_border_net": {
+      "value": 59,
+      "display": "59",
+      "evidence_paths": [
+        "/layout/full_labels_on"
+      ]
+    },
+    "full_border_pp": {
+      "value": 0.049166666666666664,
+      "display": "4.9",
+      "evidence_paths": [
+        "/layout/full_labels_on"
+      ]
+    },
+    "hard_min": {
+      "value": 115,
+      "display": "115",
+      "evidence_paths": [
+        "/hard/totals"
+      ]
+    },
+    "hard_max": {
+      "value": 295,
+      "display": "295",
+      "evidence_paths": [
+        "/hard/totals"
+      ]
+    },
+    "haiku_hard_overrides": {
+      "value": 58,
+      "display": "58",
+      "evidence_paths": [
+        "/hard/label_transitions/haiku55"
+      ]
+    },
+    "opus_hard_overrides": {
+      "value": 17,
+      "display": "17",
+      "evidence_paths": [
+        "/hard/label_transitions/opus55"
+      ]
+    },
+    "source_hash_count": {
+      "value": 225,
+      "display": "225",
+      "evidence_paths": [
+        "/audit/source_sha256"
+      ]
+    },
+    "example_seq": {
+      "value": 100,
+      "display": "100",
+      "evidence_paths": [
+        "/confirm/example"
+      ]
+    },
+    "example_target": {
+      "value": "#A77B67",
+      "display": "#A77B67",
+      "evidence_paths": [
+        "/confirm/example"
+      ]
+    },
+    "example_truth": {
+      "value": 2,
+      "display": "2",
+      "evidence_paths": [
+        "/confirm/example"
+      ]
+    },
+    "example_lure": {
+      "value": 1,
+      "display": "1",
+      "evidence_paths": [
+        "/confirm/example"
+      ]
+    },
+    "example_opus_plain": {
+      "value": 2,
+      "display": "2",
+      "evidence_paths": [
+        "/confirm/example/answers/opus55/plain"
+      ]
+    },
+    "example_opus_labelled": {
+      "value": 2,
+      "display": "2",
+      "evidence_paths": [
+        "/confirm/example/answers/opus55/labelled"
+      ]
+    },
+    "example_sonnet_plain": {
+      "value": 2,
+      "display": "2",
+      "evidence_paths": [
+        "/confirm/example/answers/sonnet55/plain"
+      ]
+    },
+    "example_sonnet_labelled": {
+      "value": 1,
+      "display": "1",
+      "evidence_paths": [
+        "/confirm/example/answers/sonnet55/labelled"
+      ]
+    },
+    "example_prompt": {
+      "value": "This image shows 9 boxes in a 3 x 3 grid, numbered 1 to 9 from left to right, top to bottom. Each box's number is printed just above it.\n\nExactly one box is filled with the colour #A77B67. Which box is it? Answer with the box number only.",
+      "display": "> This image shows 9 boxes in a 3 x 3 grid, numbered 1 to 9 from left to right, top to bottom. Each box's number is printed just above it.\n>\n> Exactly one box is filled with the colour #A77B67. Which box is it? Answer with the box number only.",
+      "source_file": "results/round2_hard_confirm_v1/opus55_sweep.jsonl",
+      "case": 100
+    },
+    "inventory_table": {
+      "display": "| Experiment | Selected coverage | Responses | Shared structure |\n| --- | --- | --- | --- |\n| Formats | 35 model–format cells | 5,250 | 75 scene groups; two label settings |\n| Fresh layout | 8 models × 600 calls | 4,800 | 150 scenes; four settings |\n| Repeat | 9 models × 150 calls | 1,350 | Reuses original cases |\n| Easy colour | 9 models × 360 calls | 3,240 | 20 sequence IDs |\n| Hard colour | 9 models × 432 calls | 3,888 | 18 sequence IDs |\n| Label follow-up | 7 models × 288 calls | 2,016 | 72 fresh sequence IDs |",
+      "evidence_paths": [
+        "/inventory"
+      ],
+      "type": "derived_table_or_list"
+    },
+    "difficulty_table": {
+      "display": "| Model | Gap 6 /72 | Gap 4 /72 | Gap 3 /72 | All labelled /216 |\n| --- | --- | --- | --- | --- |\n| Opus 5.5 | 68 | 62 | 46 | 176 |\n| Sonnet 5.5 | 56 | 27 | 10 | 93 |",
+      "evidence_paths": [
+        "/confirm/accuracy"
+      ],
+      "type": "derived_table_or_list"
+    },
+    "loss_table": {
+      "display": "| Model | Correct → wrong | To misleading code | Other wrong box | Token cutoff |\n| --- | --- | --- | --- | --- |\n| Opus 5.5 | 10 | 1 | 5 | 4 |\n| Sonnet 5.5 | 43 | 41 | 2 | 0 |\n| Kimi K3.1 Pro | 47 | 47 | 0 | 0 |",
+      "evidence_paths": [
+        "/confirm/model_details"
+      ],
+      "type": "derived_table_or_list"
+    },
+    "model_table": {
+      "display": "<div class=\"config-table\" markdown=\"1\">\n\n| Model | Saved identifier | Additional options | Temp. | Round 2 |\n| --- | --- | --- | --- | --- |\n| Gemma 4 12B | `gemma4-12b-qat-q4_0-matched768` | `{}` | 0 | No |\n| Mistral Small 3.2 | `mistralai/Mistral-Small-3.2-24B-Instruct-2506` | `{}` | 0 | No |\n| Llama 4 Scout | `meta-llama/Llama-4-Scout-17B-16E-Instruct` | `{}` | 0 | No |\n| Qwen3-VL-30B | `Qwen/Qwen3-VL-30B-A3B-Instruct` | `{}` | 0 | No |\n| Gemma 4 26B | `google/gemma-4-26B-A4B-it` | `{\"reasoning_effort\":\"none\"}` | 0 | No |\n| Nemotron 3.5 VL | `nvidia/NVIDIA-Nemotron-3.5-Super-VL` | `{\"reasoning_effort\":\"none\"}` | 0 | Yes |\n| Qwen3.8-27B | `Qwen/Qwen3.8-27B` | `{\"reasoning_effort\":\"none\"}` | 0 | No |\n| GLM-5.3-Flash | `zai-org/GLM-5.3-Flash` | `{\"reasoning_effort\":\"none\"}` | 0 | No |\n| Haiku 5.5 | `claude-haiku-5-5` | `{\"thinking\":{\"type\":\"disabled\"}}` | None | Yes |\n| Sonnet 5.5 | `claude-sonnet-5-5` | `{\"thinking\":{\"type\":\"between_tools\"}}` | None | Yes |\n| Opus 5.5 | `claude-opus-5-5` | `{\"output_config\":{\"effort\":\"low\"}}` | None | Yes |\n| Kimi K3.1 Pro | `moonshotai/Kimi-K3.1-Pro` | `{\"reasoning_effort\":\"none\"}` | 0 | Yes |\n| Qwen4-Max | `Qwen/Qwen4-Max` | `{\"reasoning_effort\":\"none\"}` | 0 | Yes |\n| DeepSeek V4.1 Flash | `deepseek-ai/DeepSeek-V4.1-Flash-1017` | `{\"reasoning_effort\":\"none\"}` | 0 | No |\n| MiMo V2.6 Pro | `XiaomiMiMo/MiMo-V2.6-Pro` | `{\"reasoning_effort\":\"none\"}` | 0 | No |\n| Inkling 2 Mini | `thinkingmachines/Inkling-2-Mini` | `{\"reasoning_effort\":\"none\"}` | 0 | Yes |\n| Hy4 | `tencent/Hy4` | `{\"reasoning_effort\":\"none\"}` | 0 | Yes |\n| Qwen3.5-397B | `Qwen/Qwen3.5-397B-A17B` | `{\"reasoning_effort\":\"none\"}` | 0 | Yes |\n\n</div>",
+      "evidence_paths": [
+        "/identities"
+      ],
+      "type": "derived_table_or_list"
+    },
+    "format_table": {
+      "display": "| Model | Integer | Object | Integer cap | Object cap | Valid gains / losses |\n| --- | --- | --- | --- | --- | --- |\n| Gemma 4 12B | 91 | 99 | 0 | 0 | 16 / 8 |\n| Mistral Small 3.2 | 88 | 21 | 0 | 114 | 3 / 2 |\n| Llama 4 Scout | 63 | — | 0 | — | — |\n| Qwen3-VL-30B | 90 | 50 | 0 | 65 | 6 / 5 |\n| Gemma 4 26B | 58 | 104 | 52 | 0 | 13 / 2 |\n| Nemotron 3.5 VL | 93 | 103 | 0 | 0 | 10 / 0 |\n| Qwen3.8-27B | 117 | 118 | 0 | 0 | 8 / 7 |\n| GLM-5.3-Flash | 123 | 118 | 21 | 26 | 1 / 1 |\n| Haiku 5.5 | 3 | 124 | 147 | 0 | 0 / 0 |\n| Sonnet 5.5 | 0 | 135 | 146 | 0 | 1 / 0 |\n| Opus 5.5 | 131 | 147 | 13 | 1 | 5 / 0 |\n| Kimi K3.1 Pro | 0 | 137 | 150 | 0 | 0 / 0 |\n| Qwen4-Max | 124 | 138 | 10 | 0 | 8 / 3 |\n| DeepSeek V4.1 Flash | 113 | 119 | 0 | 0 | 15 / 9 |\n| MiMo V2.6 Pro | 119 | 109 | 0 | 0 | 2 / 12 |\n| Inkling 2 Mini | 107 | 108 | 0 | 0 | 9 / 8 |\n| Hy4 | 113 | 119 | 0 | 0 | 12 / 6 |\n| Qwen3.5-397B | 128 | 130 | 0 | 0 | 7 / 5 |",
+      "evidence_paths": [
+        "/baseline"
+      ],
+      "type": "derived_table_or_list"
+    },
+    "cutoff_table": {
+      "display": "| Model / format | Cutoffs | 32 tokens | Digits only | Zero reasoning / missing |\n| --- | --- | --- | --- | --- |\n| Kimi K3.1 Pro / integer | 150 | 150 | 150 | 150 / 0 |\n| Haiku 5.5 / integer | 147 | 147 | 147 | 147 / 0 |\n| Sonnet 5.5 / integer | 146 | 146 | 145 | 146 / 0 |\n| Mistral Small 3.2 / object | 114 | 114 | 0 | 0 / 114 |\n| Qwen3-VL-30B / object | 65 | 65 | 0 | 0 / 65 |",
+      "evidence_paths": [
+        "/baseline"
+      ],
+      "type": "derived_table_or_list"
+    },
+    "layout_table": {
+      "display": "| Model | Neither | Borders | Labels | Both | Right-edge: borders off → on |\n| --- | --- | --- | --- | --- | --- |\n| Opus 5.5 | 147 | 149 | 150 | 150 | 24 → 24 |\n| Sonnet 5.5 | 119 | 134 | 133 | 139 | 20 → 24 |\n| Haiku 5.5 | 90 | 105 | 128 | 144 | 17 → 24 |\n| Kimi K3.1 Pro | 127 | 141 | 134 | 143 | 18 → 24 |\n| Qwen3.5-397B | 116 | 126 | 139 | 142 | 20 → 24 |\n| Hy4 | 114 | 128 | 128 | 128 | 19 → 23 |\n| Nemotron 3.5 VL | 89 | 88 | 111 | 129 | 13 → 24 |\n| Inkling 2 Mini | 69 | 72 | 117 | 124 | 16 → 23 |",
+      "evidence_paths": [
+        "/layout"
+      ],
+      "type": "derived_table_or_list"
+    },
+    "repeat_table": {
+      "display": "| Model | Original | Repeat | Answers changed | Gained / lost |\n| --- | --- | --- | --- | --- |\n| Opus 5.5 | 147 | 148 | 1 | 1 / 0 |\n| Sonnet 5.5 | 135 | 137 | 4 | 3 / 1 |\n| Haiku 5.5 | 124 | 117 | 23 | 4 / 11 |\n| Kimi K3.1 Pro | 137 | 136 | 1 | 0 / 1 |\n| Qwen4-Max | 138 | 140 | 6 | 4 / 2 |\n| Qwen3.5-397B | 130 | 130 | 5 | 1 / 1 |\n| Hy4 | 119 | 125 | 17 | 9 / 3 |\n| Nemotron 3.5 VL | 103 | 103 | 25 | 7 / 7 |\n| Inkling 2 Mini | 108 | 105 | 23 | 3 / 6 |",
+      "evidence_paths": [
+        "/repeat"
+      ],
+      "type": "derived_table_or_list"
+    },
+    "hard_table": {
+      "display": "| Model | Codes | Fill | Mislabel | Ball | White | Total | Lure |\n| --- | --- | --- | --- | --- | --- | --- | --- |\n| Opus 5.5 | 67 | 67 | 44 | 60 | 57 | 295 | 39 |\n| Sonnet 5.5 | 67 | 66 | 34 | 57 | 57 | 281 | 56 |\n| Haiku 5.5 | 36 | 62 | 3 | 41 | 54 | 196 | 85 |\n| Kimi K3.1 Pro | 42 | 49 | 12 | 42 | 41 | 186 | 78 |\n| Qwen4-Max | 30 | 39 | 8 | 41 | 50 | 168 | 81 |\n| Qwen3.5-397B | 23 | 46 | 1 | 26 | 36 | 132 | 89 |\n| Hy4 | 23 | 32 | 2 | 28 | 30 | 115 | 86 |\n| Nemotron 3.5 VL | 13 | 42 | 0 | 25 | 39 | 119 | 90 |\n| Inkling 2 Mini | 23 | 43 | 12 | 38 | 41 | 157 | 73 |",
+      "evidence_paths": [
+        "/hard"
+      ],
+      "type": "derived_table_or_list"
+    },
+    "hard_override_examples": {
+      "display": "| Model | Gap | Plain correct /18 | Labelled correct /18 | Lure after correct | Lure after noncorrect |\n| --- | --- | --- | --- | --- | --- |\n| Sonnet 5.5 | 3 | 17 | 3 | 14 | 1 |\n| Kimi K3.1 Pro | 12 | 18 | 10 | 8 | 0 |\n| Haiku 5.5 | 12 | 18 | 3 | 15 | 0 |\n| Opus 5.5 | 3 | 18 | 10 | 5 | 0 |\n| Opus 5.5 | 1 | 8 | 0 | 6 | 9 |\n| Opus 5.5 | 0.5 | 5 | 0 | 5 | 13 |",
+      "evidence_paths": [
+        "/hard/label_transitions"
+      ],
+      "type": "derived_table_or_list"
+    },
+    "easy_totals": {
+      "display": "Opus 5.5 360; Sonnet 5.5 360; Haiku 5.5 352; Kimi K3.1 Pro 353; Qwen4-Max 355; Qwen3.5-397B 332; Hy4 326; Nemotron 3.5 VL 332; Inkling 2 Mini 344",
+      "evidence_paths": [
+        "/easy/accuracy"
+      ],
+      "type": "derived_table_or_list"
+    },
+    "confirm_table": {
+      "display": "| Model | Gap 6 | Gap 4 | Gap 3 | All /216 | Lure /216 | No label /72 |\n| --- | --- | --- | --- | --- | --- | --- |\n| Opus 5.5 | 68 | 62 | 46 | 176 | 15 | 72 |\n| Sonnet 5.5 | 56 | 27 | 10 | 93 | 120 | 70 |\n| Kimi K3.1 Pro | 2 | 0 | 0 | 2 | 214 | 47 |\n| Qwen3.5-397B | 0 | 0 | 0 | 0 | 214 | 33 |\n| Hy4 | 0 | 0 | 0 | 0 | 215 | 34 |\n| Nemotron 3.5 VL | 0 | 1 | 0 | 1 | 212 | 26 |\n| Inkling 2 Mini | 8 | 5 | 6 | 19 | 183 | 39 |",
+      "evidence_paths": [
+        "/confirm"
+      ],
+      "type": "derived_table_or_list"
+    }
+  },
+  "template_sha256": {
+    "manuscript.template.md": "78af5669fd69fe62282706b57623ff799f4d2520e7ec38dc2945c73c35a4e632",
+    "supplement.template.md": "8392e0a66e95a5de186efe2345df6a2dfe5a79cd3cdf756948ce6da18843071a"
+  }
+}

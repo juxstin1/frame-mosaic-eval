@@ -39,7 +39,7 @@ from mosaic.builder import Condition, build
 from eval.questions import prompt
 from eval.score import score, apply_truncation_rule
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]  # proposals/matched768_config/ -> repo root
 CONFIG_PATH = ROOT / "runner/models.toml"
 ANTHROPIC_API = "https://api.anthropic.com"
 FINISH = {"end_turn": "stop", "max_tokens": "length"}  # Claude stop_reason -> finish_reason

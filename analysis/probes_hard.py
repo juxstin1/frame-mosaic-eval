@@ -125,11 +125,21 @@ def summarize(runs, manifest, stage="main"):
 
 def main(argv=None):
     argv = sys.argv[1:] if argv is None else argv
+    excluded = []
+    while "--exclude" in argv:  # --exclude ALIAS: leave out a model whose runs never completed
+        i = argv.index("--exclude")
+        excluded.append(argv[i + 1])
+        argv = argv[:i] + argv[i + 2:]
     if not argv:
-        raise SystemExit("usage: python -B -m analysis.probes_hard results/<run> [results/<rerun> ...]")
+        raise SystemExit("usage: python -B -m analysis.probes_hard results/<run> [results/<rerun> ...] [--exclude ALIAS]")
     runs, manifest, problems, stage = load(argv)
+    unknown = [m for m in excluded if m not in runs]
+    if unknown:
+        raise SystemExit("no runs to exclude for " + ", ".join(unknown))
+    runs = {m: r for m, r in runs.items() if m not in excluded}
+    problems = [p for p in problems if p["model"] not in excluded]
     summary = summarize(runs, manifest, stage)
-    summary.update(problems=problems, stage=stage, run_folders=[Path(a).as_posix() for a in argv])
+    summary.update(problems=problems, stage=stage, run_folders=[Path(a).as_posix() for a in argv], excluded=excluded)
     (Path(argv[0]) / "probes_hard_summary.json").write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
     print(json.dumps({"models": summary["models"], "stage": stage, "problems": len(problems)}))
 

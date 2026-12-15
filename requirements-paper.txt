@@ -1,0 +1,6 @@
+# Tested document build and historical PNG-byte regeneration environment.
+-r requirements.txt
+Pillow==11.0.0
+Markdown==3.10.2
+pypdf==6.12.2
+playwright==1.64.1
